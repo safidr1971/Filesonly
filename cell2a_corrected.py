@@ -1712,6 +1712,7 @@ def gemini_vision_review(
 # ------------------------- SDXL PIPELINE ---------------------------
 
 pipeline = None
+image2image_pipeline = None
 
 
 def load_sdxl_pipeline():
@@ -1814,6 +1815,42 @@ def get_pipeline():
         pipeline = load_sdxl_pipeline()
 
     return pipeline
+
+
+def get_image2image_pipeline():
+
+    global image2image_pipeline
+
+    if image2image_pipeline is None:
+        from diffusers import AutoPipelineForImage2Image
+
+        base = get_pipeline()
+        print("Preparing shared SDXL image-to-image pipeline...")
+        image2image_pipeline = AutoPipelineForImage2Image.from_pipe(base)
+        image2image_pipeline.set_progress_bar_config(disable=False)
+
+    return image2image_pipeline
+
+
+def previous_frame_reference(item):
+    stage_index = STAGES.index(item["stage"])
+    if stage_index == 0:
+        return None, None
+
+    previous_stage = STAGES[stage_index - 1]
+    previous_item = jobs_by_shot[item["shot_id"]][previous_stage]
+    previous_path = image_path_for_job(OUTPUT_DIR, previous_item)
+    expected_hash = previous_item.get("sha256")
+    actual_hash = current_image_hash(previous_item)
+
+    if not expected_hash or actual_hash != expected_hash:
+        raise RuntimeError(
+            f"Sequential conditioning blocked for {item['shot_id']} "
+            f"{item['stage']}: predecessor {previous_stage} is not "
+            "present and hash-verified."
+        )
+
+    return previous_path, actual_hash
 
 
 # ------------------------- PROMPT TOKEN VALIDATION -----------------
@@ -2176,6 +2213,12 @@ for item in all_jobs:
                 "prompt_token_lengths"
             )
 
+            item["conditioning_mode"] = saved.get("conditioning_mode")
+            item["conditioning_source_sha256"] = saved.get(
+                "conditioning_source_sha256"
+            )
+            item["conditioning_strength"] = saved.get("conditioning_strength")
+
             item["prompt_shortened"] = saved.get(
                 "prompt_shortened",
                 False,
@@ -2312,112 +2355,94 @@ def generate_one(
     operation,
 ):
 
-    global pipeline
-
     last_error = None
-
-    path = image_path_for_job(
-        OUTPUT_DIR,
-        item,
-    )
+    path = image_path_for_job(OUTPUT_DIR, item)
 
     for attempt in range(1, attempts + 1):
-
         started = time.time()
 
         try:
-            pipe = get_pipeline()
-
-            safe_prompt, lengths, shortened = (
-                shorten_prompt(
-                    pipe,
-                    prompt,
-                )
-            )
-
-            actual_lengths = prompt_token_lengths(
-                pipe,
-                safe_prompt,
-            )
-
+            base_pipe = get_pipeline()
+            safe_prompt, lengths, shortened = shorten_prompt(base_pipe, prompt)
+            actual_lengths = prompt_token_lengths(base_pipe, safe_prompt)
             limits = {
-                "tokenizer": tokenizer_limit(
-                    pipe.tokenizer
-                ),
-                "tokenizer_2": tokenizer_limit(
-                    pipe.tokenizer_2
-                ),
+                "tokenizer": tokenizer_limit(base_pipe.tokenizer),
+                "tokenizer_2": tokenizer_limit(base_pipe.tokenizer_2),
             }
 
             for name, length in actual_lengths.items():
-
                 if length > limits[name]:
                     raise RuntimeError(
-                        f"{name} prompt length {length} exceeds "
-                        f"limit {limits[name]}."
+                        f"{name} prompt length {length} exceeds limit {limits[name]}."
                     )
 
-            generator = torch.Generator(
-                device=DEVICE
-            ).manual_seed(int(seed))
+            reference_path, reference_hash = previous_frame_reference(item)
+            generator = torch.Generator(device=DEVICE).manual_seed(int(seed))
 
             with torch.inference_mode():
-
-                result = pipe(
-                    prompt=safe_prompt,
-                    prompt_2=safe_prompt,
-                    width=WIDTH,
-                    height=HEIGHT,
-                    num_inference_steps=STEPS,
-                    guidance_scale=GUIDANCE,
-                    generator=generator,
-                )
+                if reference_path is None:
+                    result = base_pipe(
+                        prompt=safe_prompt,
+                        prompt_2=safe_prompt,
+                        width=WIDTH,
+                        height=HEIGHT,
+                        num_inference_steps=STEPS,
+                        guidance_scale=GUIDANCE,
+                        generator=generator,
+                    )
+                    generation_mode = "text_to_image"
+                else:
+                    image_pipe = get_image2image_pipeline()
+                    with Image.open(reference_path) as source_image:
+                        reference_image = source_image.convert("RGB")
+                    result = image_pipe(
+                        prompt=safe_prompt,
+                        prompt_2=safe_prompt,
+                        image=reference_image,
+                        strength=IMG2IMG_STRENGTH,
+                        width=WIDTH,
+                        height=HEIGHT,
+                        num_inference_steps=IMG2IMG_STEPS,
+                        guidance_scale=GUIDANCE,
+                        generator=generator,
+                    )
+                    generation_mode = "image_to_image"
 
             if (
                 not hasattr(result, "images")
                 or not result.images
                 or result.images[0] is None
             ):
-                raise RuntimeError(
-                    "SDXL returned no image."
-                )
+                raise RuntimeError("SDXL returned no image.")
 
             image = result.images[0].convert("RGB")
-
-            image_hash = atomic_image_save(
-                image,
-                path,
-            )
+            image_hash = atomic_image_save(image, path)
 
             return {
                 "success": True,
                 "prompt": safe_prompt,
-                "prompt_token_lengths": lengths,
+                "prompt_token_lengths": actual_lengths,
                 "prompt_shortened": shortened,
                 "seed": int(seed),
                 "sha256": image_hash,
-                "file_size_bytes": path.stat().st_size,
-                "elapsed_seconds": round(
-                    time.time() - started,
-                    3,
+                "conditioning_mode": generation_mode,
+                "conditioning_source_sha256": reference_hash,
+                "conditioning_strength": (
+                    IMG2IMG_STRENGTH if reference_path is not None else None
                 ),
+                "file_size_bytes": path.stat().st_size,
+                "elapsed_seconds": round(time.time() - started, 3),
                 "attempt": attempt,
             }
 
         except Exception as e:
-
             last_error = e
-
             print(
-                f"    {operation} attempt "
-                f"{attempt}/{attempts} failed for "
+                f"    {operation} attempt {attempt}/{attempts} failed for "
                 f"{item['filename']}: {str(e)[:220]}"
             )
-
             if attempt < attempts:
-                time.sleep(
-                    min(2 ** attempt, 12)
-                )
+                time.sleep(min(2 ** attempt, 12))
 
     return {
         "success": False,
@@ -2425,6 +2450,41 @@ def generate_one(
         "attempts": attempts,
     }
 
+
+# Index jobs by shot/stage for predecessor lookup and continuity checks.
+jobs_by_shot = {
+    shot_id: {
+        item["stage"]: item
+        for item in all_jobs
+        if item["shot_id"] == shot_id
+    }
+    for shot_id in shot_ids
+}
+
+# Reuse a downstream image only when its recorded conditioning source
+# still equals the current, verified predecessor hash.
+for shot_id in shot_ids:
+    previous_hash = None
+    chain_valid = True
+    for stage in STAGES:
+        item = jobs_by_shot[shot_id][stage]
+        if item.get("status") == "REUSED_VERIFIED":
+            expected_source = item.get("conditioning_source_sha256")
+            if (
+                not chain_valid
+                or expected_source != previous_hash
+                or current_image_hash(item) != item.get("sha256")
+            ):
+                item["status"] = "PENDING"
+                item.pop("sha256", None)
+                item.pop("reused_from_previous_run", None)
+                chain_valid = False
+                previous_hash = None
+            else:
+                previous_hash = item.get("sha256")
+        else:
+            chain_valid = False
+            previous_hash = None
 
 generation_started = time.time()
 
@@ -2443,7 +2503,7 @@ print(
 
 for item in tqdm(
     generation_jobs,
-    desc="UDE keyframe generation",
+    desc="UDE sequential keyframe generation",
     unit="image",
 ):
 
@@ -2463,6 +2523,10 @@ for item in tqdm(
                 result["prompt_token_lengths"],
             "prompt_shortened":
                 result["prompt_shortened"],
+            "conditioning_mode": result["conditioning_mode"],
+            "conditioning_source_sha256":
+                result["conditioning_source_sha256"],
+            "conditioning_strength": result["conditioning_strength"],
             "seed": result["seed"],
             "sha256": result["sha256"],
             "file_size_bytes":
@@ -2507,8 +2571,11 @@ print(
 
 # ------------------------- RELEASE SDXL BEFORE GEMINI QC ------------
 
-if pipeline is not None:
+if image2image_pipeline is not None:
+    del image2image_pipeline
+    image2image_pipeline = None
 
+if pipeline is not None:
     del pipeline
     pipeline = None
 
@@ -2817,9 +2884,11 @@ def regenerate_one(
         "seed": seed,
         "sha256": result["sha256"],
         "file_size_bytes": result["file_size_bytes"],
-        "prompt_token_lengths":
-            result["prompt_token_lengths"],
+        "prompt_token_lengths": result["prompt_token_lengths"],
         "prompt_shortened": result["prompt_shortened"],
+        "conditioning_mode": result["conditioning_mode"],
+        "conditioning_source_sha256": result["conditioning_source_sha256"],
+        "conditioning_strength": result["conditioning_strength"],
         "status": "REPAIRED_PENDING_REINSPECTION",
     })
 
