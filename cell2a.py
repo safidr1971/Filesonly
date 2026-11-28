@@ -1,7 +1,7 @@
 
 # ================================================================
 # UDE — CELL 2A / PHASE 2A
-# CELL VERSION: 2.5.2
+# CELL VERSION: 2.5.3
 # DYNAMIC KEYFRAME GENERATION + GEMINI VISUAL QC + DYNAMIC REPAIR
 # ================================================================
 # COMPLETE REPLACEMENT — NO CELL 2B
@@ -71,7 +71,7 @@ BASE_SEED = 20361123
 
 GENERATION_PROFILE = "sdxl_turbo_independent_stage_t2i_sequence_qc_v5"
 PROMPT_SCHEMA_VERSION = "content_adaptive_independent_stage_v5"
-SEQUENCE_QC_SCHEMA_VERSION = "explicit_stage_progression_q2"
+SEQUENCE_QC_SCHEMA_VERSION = "explicit_stage_progression_q3"
 PROMPT_OPTIONAL_MARKER = "\n[OPTIONAL_CONTEXT]\n"
 
 # IMPORTANT:
@@ -89,9 +89,9 @@ MAX_GEMINI_ATTEMPTS = 4
 GEMINI_TIMEOUT = 120
 MIN_ACCEPTABLE_SCORE = 60
 
-CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv3.json"
+CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv4.json"
 
-CELL_VERSION = "2.5.2"
+CELL_VERSION = "2.5.3"
 CELL_STARTED = time.time()
 
 
@@ -1071,6 +1071,16 @@ if len(set(shot_orders)) != len(shot_orders):
     )
 
 
+def normalize_rule_list(value):
+    if isinstance(value, str):
+        return [value.strip()] if value.strip() else []
+    if isinstance(value, dict):
+        value = list(value.values())
+    if isinstance(value, list):
+        return [str(x).strip() for x in value if str(x).strip()]
+    return []
+
+
 continuity_registry = production.get("continuity_registry", {})
 if not isinstance(continuity_registry, dict):
     continuity_registry = {}
@@ -1206,29 +1216,23 @@ print(
 
 # ------------------------- JOBS + RUN SIGNATURE --------------------
 
-def normalize_rule_list(value):
-    if isinstance(value, str):
-        return [value.strip()] if value.strip() else []
-    if isinstance(value, dict):
-        value = list(value.values())
-    if isinstance(value, list):
-        return [str(x).strip() for x in value if str(x).strip()]
-    return []
-
-
 PROGRESSION_CUES = (
-    "move", "moving", "moves", "approach", "approaches", "recede",
+    "moving", "moves", "move", "approach", "approaches", "recede",
     "rotate", "rotating", "rotation", "drift", "drifting", "pan",
     "panning", "dolly", "tracking", "crane", "zoom", "pull back",
     "push in", "orbit", "expand", "expands", "spread", "spreads",
-    "merge", "merges", "collide", "collision", "cool", "cooling",
-    "solidify", "solidifies", "form", "forming", "reveal", "reveals",
+    "merge", "merges", "collide", "cool", "cooling", "solidify",
+    "solidifies", "forming", "forms", "reveal", "reveals",
     "transition", "transforms", "transform", "change", "changes",
     "shift", "shifts", "eject", "ejects", "spray", "sprays",
     "flow", "flows", "stream", "streams", "grow", "grows",
     "shrink", "shrinks", "enter", "enters", "exit", "exits",
-    "cross", "crosses", "strike", "strikes", "impact", "fade",
-    "fades", "rise", "rises", "descend", "descends", "break apart",
+    "cross", "crosses", "strike", "strikes", "fade", "fades",
+    "rise", "rises", "descend", "descends", "break apart",
+    "spew", "spews", "fuse", "fuses", "melt", "melts", "crack",
+    "cracks", "dissolve", "dissolves", "scatter", "scatters",
+    "unfold", "unfolds", "open", "opens", "close", "closes",
+    "increase", "increases", "decrease", "decreases",
 )
 
 
@@ -1237,7 +1241,27 @@ def progression_expected_for_record(record):
         "visual_description", "subject_and_action", "camera_plan",
         "animation_instructions",
     )).lower()
-    return any(cue in value for cue in PROGRESSION_CUES)
+
+    # Remove explicitly negated or static-only phrases before looking for
+    # positive motion/action cues. Static cameras can still accompany
+    # subject movement, so other positive cues remain detectable.
+    for pattern in (
+        r"\bno (?:visible )?(?:camera )?movement\b",
+        r"\bno (?:visible )?motion\b",
+        r"\bwithout (?:camera )?movement\b",
+        r"\bwithout motion\b",
+        r"\blocked[- ]off camera\b",
+        r"\bstatic (?:camera|framing|shot)\b",
+        r"\bremains? stationary\b",
+        r"\bremains? still\b",
+        r"\bno subject movement\b",
+    ):
+        value = re.sub(pattern, " ", value)
+
+    cue_pattern = r"\b(?:" + "|".join(
+        re.escape(cue) for cue in PROGRESSION_CUES
+    ) + r")\b"
+    return re.search(cue_pattern, value) is not None
 
 
 def literal_prompt_text(value):
@@ -1398,7 +1422,7 @@ for shot_id in shot_ids:
             "original_prompt": prompt,
             "prompt": prompt,
             "seed": BASE_SEED + serial,
-            "filename": f"keyframe_seqv3_{serial:03d}.png",
+            "filename": f"keyframe_seqv4_{serial:03d}.png",
             "status": "PENDING",
             "visual_repair_history": [],
             "generation_attempts": 0,
@@ -1414,14 +1438,14 @@ if len(all_jobs) != EXPECTED_KEYFRAMES:
     )
 
 
-# New profile artifacts remain separate from the original independent-T2I run.
+# New independent-stage artifacts remain separate from all earlier sequential runs.
 ARTIFACT_START = len(all_jobs) + 1
 
-CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv3_{ARTIFACT_START:03d}.png"
-MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv3_{ARTIFACT_START + 1:03d}.json"
-QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv3_{ARTIFACT_START + 2:03d}.json"
-VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv3_{ARTIFACT_START + 3:03d}.json"
-REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv3_{ARTIFACT_START + 4:03d}.json"
+CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv4_{ARTIFACT_START:03d}.png"
+MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv4_{ARTIFACT_START + 1:03d}.json"
+QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv4_{ARTIFACT_START + 2:03d}.json"
+VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv4_{ARTIFACT_START + 3:03d}.json"
+REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv4_{ARTIFACT_START + 4:03d}.json"
 
 
 production_hash = sha256_file(
@@ -3015,7 +3039,7 @@ def classify_visual_defect(item, review):
 
 
 
-PROMPT_COMPRESSION_STOPWORDSPROMPT_COMPRESSION_STOPWORDS = frozenset("""
+PROMPT_COMPRESSION_STOPWORDS = frozenset("""
 a an the and or but if then than of to in on at by for with from as is are
 was were be been being this that these those it its they them their there
 which who whom whose while during where when into onto upon about across
@@ -4253,12 +4277,12 @@ repair_report = {
         },
         {
             "key": "UDE-P2A-REPAIR-003",
-            "title": "No adaptive escalation for visual composition defects",
-            "cause": "All visual repairs used the same img2img strength regardless of defect class or repair round.",
-            "wrong_assumption": "Repeating the same conditioning strength was sufficient for materially different visual defects.",
-            "correction": "Classify feedback into broad content-agnostic defect classes and apply bounded img2img strength escalation while preserving the verified predecessor chain.",
-            "prevention_check": "Record defect class, requested/effective strength, predecessor hash, new image hash, and require Gemini reinspection.",
-            "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+            "title": "Visual repair retained excessive predecessor composition",
+            "cause": "The earlier repair path used sequential image-to-image conditioning, which could preserve an incorrect composition even after the prompt correction.",
+            "wrong_assumption": "Increasing img2img denoising strength was assumed to be a reliable general repair strategy.",
+            "correction": "Superseded by independent text-to-image repair for each rejected stage, with its own stage description and production-provided continuity/style anchors.",
+            "prevention_check": "Verify repair calls never pass a predecessor image and only explicitly rejected stages are regenerated.",
+            "status": "SUPERSEDED_BY_INDEPENDENT_T2I_NOT_RUNTIME_VERIFIED",
         },
         {
             "key": "UDE-P2A-PROMPT-004",
