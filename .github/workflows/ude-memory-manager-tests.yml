@@ -1,0 +1,34 @@
+name: UDE Memory Manager Tests
+
+on:
+  push:
+    branches:
+      - feature/ude-shared-memory-v1
+    paths:
+      - "ude_memory_manager.py"
+      - ".github/workflows/ude-memory-manager-tests.yml"
+  pull_request:
+    paths:
+      - "ude_memory_manager.py"
+      - ".github/workflows/ude-memory-manager-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  memory-manager:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile
+        run: python -m py_compile ude_memory_manager.py
+
+      - name: Run isolated self-test
+        run: python ude_memory_manager.py
