@@ -1159,12 +1159,11 @@ def build_prompt(description, record, stage):
     # only when both SDXL text encoders have token capacity.
     required = [
         normalize_text(description),
-        "One full-frame continuous composition with the described subjects "
-        "and action clearly visible; no split screen or collage.",
+        "One full-frame continuous image with the described action visible; "
+        "no split screen, collage, repeated panels, or tiled grid.",
     ]
-    required.extend(semantic_composition_guidance(combined))
 
-    optional = [
+    optional = semantic_composition_guidance(combined) + [
         ("Shot visual context: " + visual) if visual else "",
         ("Subject and action: " + subject) if subject else "",
         ("Camera framing: " + camera) if camera else "",
@@ -2935,6 +2934,14 @@ def make_repair_prompt(item, review):
     if suggested and issue_text and issue_text != suggested:
         context.append("Additional observed issues: " + issue_text)
 
+    context.extend(
+        semantic_composition_guidance(" ".join((
+            normalize_text(item.get("original_description", "")),
+            issue_text,
+            suggested,
+            normalize_text(item.get("shot_visual_description", "")),
+        )))
+    )
     context.extend([
         ("Shot context: " + normalize_text(item.get("shot_visual_description", "")))
         if item.get("shot_visual_description") else "",
@@ -2948,12 +2955,6 @@ def make_repair_prompt(item, review):
         if item.get("continuity_references") else "",
         ("Lighting: " + normalize_text(item.get("shot_lighting_and_atmosphere", "")))
         if item.get("shot_lighting_and_atmosphere") else "",
-        *semantic_composition_guidance(" ".join((
-            normalize_text(item.get("original_description", "")),
-            issue_text,
-            suggested,
-            normalize_text(item.get("shot_visual_description", "")),
-        ))),
         STYLE_SUFFIX,
     ])
 
