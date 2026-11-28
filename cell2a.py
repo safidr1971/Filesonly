@@ -4917,10 +4917,12 @@ def sync_phase2a_memory():
                 "visual_rejection_confirmed"
             ),
         }
-        record_phase2a_memory_event(
-            "failure_recorded",
-            payload,
-            entity_id=str(failure.get("shot_id") or "") or None,
+        event_specs.append(
+            _ude_memory_event_spec(
+                "failure_recorded",
+                payload,
+                entity_id=str(failure.get("shot_id") or "") or None,
+            )
         )
 
     # Preserve every repair attempt, including failed and blocked attempts.
@@ -5035,21 +5037,23 @@ def sync_phase2a_memory():
                 metadata={"run_signature": RUN_SIGNATURE},
             )
 
-    record_phase2a_memory_event(
-        "phase_state_recorded",
-        {
-            "status": "QC_PASSED_AWAITING_APPROVAL" if qc_pass else "BLOCKED",
-            "run_signature": RUN_SIGNATURE,
-            "cell_version": CELL_VERSION,
-            "qc_pass": bool(qc_pass),
-            "report_readback_pass": bool(report_readback_pass),
-            "verified_keyframes": verified_count,
-            "expected_keyframes": EXPECTED_KEYFRAMES,
-            "passed_shots": passed_shots,
-            "expected_shots": EXPECTED_SHOTS,
-            "pending_shots": pending_shots,
-            "unresolved_shots": unresolved_shots,
-        },
+    event_specs.append(
+        _ude_memory_event_spec(
+            "phase_state_recorded",
+            {
+                "status": "QC_PASSED_AWAITING_APPROVAL" if qc_pass else "BLOCKED",
+                "run_signature": RUN_SIGNATURE,
+                "cell_version": CELL_VERSION,
+                "qc_pass": bool(qc_pass),
+                "report_readback_pass": bool(report_readback_pass),
+                "verified_keyframes": verified_count,
+                "expected_keyframes": EXPECTED_KEYFRAMES,
+                "passed_shots": passed_shots,
+                "expected_shots": EXPECTED_SHOTS,
+                "pending_shots": pending_shots,
+                "unresolved_shots": unresolved_shots,
+            },
+        )
     )
 
     batch_results = MEMORY.record_events(event_specs)
