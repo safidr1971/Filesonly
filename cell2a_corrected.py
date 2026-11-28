@@ -1657,8 +1657,8 @@ def load_sdxl_pipeline():
     kwargs = {
         "variant": "fp16",
         "use_safetensors": True,
-        "dtype": DTYPE,
     }
+    kwargs["dtype" if supports_dtype else "torch_dtype"] = DTYPE
 
     if HF_TOKEN:
         kwargs["token"] = HF_TOKEN
@@ -3126,13 +3126,13 @@ for shot_number, shot_id in enumerate(
 
                         extra_rejected = (
                             extra.get("decision") == "REGENERATE"
-                            or int(extra.get("score", 0))
+                            or float(extra.get("score") or 0)
                             < MIN_ACCEPTABLE_SCORE
                         )
                         current = review_map[stage]
                         current_rejected = (
                             current.get("decision") == "REGENERATE"
-                            or int(current.get("score", 0))
+                            or float(current.get("score") or 0)
                             < MIN_ACCEPTABLE_SCORE
                         )
 
@@ -3754,95 +3754,112 @@ report_readback_errors = []
 
 try:
 
-    saved_manifest = load_json(
-        MANIFEST_PATH
-    )
+    # Read every report back from disk. This validates persistence and
+    # internal consistency independently of whether visual QC passed.
+    saved_manifest = load_json(MANIFEST_PATH)
+    saved_qc_report = load_json(QC_REPORT_PATH)
+    saved_visual_report = load_json(VISUAL_QC_PATH)
+    saved_repair_report = load_json(REPAIR_LOG_PATH)
 
-    saved_qc_report = load_json(
-        QC_REPORT_PATH
-    )
-
-    if saved_manifest.get("run_signature") != RUN_SIGNATURE:
-        report_readback_errors.append(
-            "Manifest run_signature mismatch."
-        )
-
-    if saved_qc_report.get("run_signature") != RUN_SIGNATURE:
-        report_readback_errors.append(
-            "QC report run_signature mismatch."
-        )
+    for report_name, saved_report in (
+        ("Manifest", saved_manifest),
+        ("QC report", saved_qc_report),
+        ("Visual QC report", saved_visual_report),
+        ("Repair log", saved_repair_report),
+    ):
+        if saved_report.get("run_signature") != RUN_SIGNATURE:
+            report_readback_errors.append(
+                f"{report_name} run_signature mismatch."
+            )
 
     expected_manifest_status = (
         "visual_qc_passed"
         if qc_pass
         else "visual_qc_repair_required"
     )
-
-    expected_report_status = (
-        "PASS"
-        if qc_pass
-        else "REPAIR_REQUIRED"
-    )
+    expected_report_status = "PASS" if qc_pass else "REPAIR_REQUIRED"
 
     if saved_manifest.get("status") != expected_manifest_status:
-        report_readback_errors.append(
-            "Manifest status readback mismatch."
-        )
-
+        report_readback_errors.append("Manifest status readback mismatch.")
     if saved_qc_report.get("status") != expected_report_status:
-        report_readback_errors.append(
-            "QC report status readback mismatch."
-        )
+        report_readback_errors.append("QC report status readback mismatch.")
+    if saved_visual_report.get("status") != expected_report_status:
+        report_readback_errors.append("Visual QC status readback mismatch.")
 
-    if (
-        saved_manifest.get("counts", {}).get(
-            "final_verified_keyframes"
-        ) != verified_count
-    ):
+    expected_structure = {
+        "chapters": EXPECTED_CHAPTERS,
+        "scenes": EXPECTED_SCENES,
+        "shots": EXPECTED_SHOTS,
+        "keyframes_per_shot": KEYFRAMES_PER_SHOT,
+        "total_keyframes": EXPECTED_KEYFRAMES,
+    }
+    if saved_manifest.get("dynamic_structure") != expected_structure:
+        report_readback_errors.append("Manifest dynamic-structure mismatch.")
+    if saved_visual_report.get("dynamic_structure") != expected_structure:
+        report_readback_errors.append("Visual QC dynamic-structure mismatch.")
+
+    if saved_manifest.get("counts", {}).get(
+        "final_verified_keyframes"
+    ) != verified_count:
         report_readback_errors.append(
             "Manifest verified-keyframe count mismatch."
         )
-
-    if (
-        saved_qc_report.get("verified_keyframes")
-        != verified_count
-    ):
+    if saved_qc_report.get("verified_keyframes") != verified_count:
         report_readback_errors.append(
             "QC report verified-keyframe count mismatch."
         )
-
-    if (
-        saved_qc_report.get("expected_shots")
-        != EXPECTED_SHOTS
-    ):
+    if saved_visual_report.get("counts", {}).get(
+        "final_images_verified"
+    ) != verified_count:
         report_readback_errors.append(
-            "QC report expected-shot count mismatch."
+            "Visual QC verified-image count mismatch."
         )
+    if saved_qc_report.get("expected_shots") != EXPECTED_SHOTS:
+        report_readback_errors.append("QC report expected-shot count mismatch.")
+    if saved_qc_report.get("expected_scenes") != EXPECTED_SCENES:
+        report_readback_errors.append("QC report expected-scene count mismatch.")
+    if saved_qc_report.get("expected_keyframes") != EXPECTED_KEYFRAMES:
+        report_readback_errors.append("QC report expected-keyframe count mismatch.")
+    if saved_qc_report.get("passed_shots") != passed_shots:
+        report_readback_errors.append("QC report passed-shot count mismatch.")
+    if saved_repair_report.get("total_repair_events") != len(repair_events):
+        report_readback_errors.append("Repair-log event count mismatch.")
+    if len(saved_manifest.get("keyframes", [])) != EXPECTED_KEYFRAMES:
+        report_readback_errors.append("Manifest keyframe record count mismatch.")
 
-    if (
-        saved_qc_report.get("expected_scenes")
-        != EXPECTED_SCENES
-    ):
+    # Validate persisted identity and hashes against the live verified
+    # jobs; a syntactically valid JSON file alone is not sufficient.
+    saved_jobs_by_serial = {
+        int(job["serial"]): job
+        for job in saved_manifest.get("keyframes", [])
+        if isinstance(job, dict) and "serial" in job
+    }
+    if len(saved_jobs_by_serial) != EXPECTED_KEYFRAMES:
         report_readback_errors.append(
-            "QC report expected-scene count mismatch."
+            "Manifest keyframe serials are missing or duplicated."
         )
+    for item in all_jobs:
+        saved_job = saved_jobs_by_serial.get(int(item["serial"]))
+        if not saved_job:
+            report_readback_errors.append(
+                f"Manifest missing keyframe serial {item['serial']}."
+            )
+            continue
+        for field in ("filename", "shot_id", "stage", "sha256"):
+            if saved_job.get(field) != item.get(field):
+                report_readback_errors.append(
+                    f"Manifest keyframe {item['serial']} {field} mismatch."
+                )
+                break
+        current_hash = current_image_hash(item)
+        if not current_hash or current_hash != saved_job.get("sha256"):
+            report_readback_errors.append(
+                f"Persisted keyframe hash mismatch for serial {item['serial']}."
+            )
 
-    if (
-        saved_qc_report.get("expected_keyframes")
-        != EXPECTED_KEYFRAMES
-    ):
-        report_readback_errors.append(
-            "QC report expected-keyframe count mismatch."
-        )
-
-    if (
-        saved_qc_report.get("passed_shots")
-        != passed_shots
-    ):
-        report_readback_errors.append(
-            "QC report passed-shot count mismatch."
-        )
-
+    # This is deliberately only a persistence/readback result. A correctly
+    # persisted REPAIR_REQUIRED report can pass readback while QC blocks
+    # final approval separately.
     report_readback_pass = not report_readback_errors
 
 except Exception as e:
