@@ -89,9 +89,44 @@ CELL_STARTED = time.time()
 
 # ------------------------- WARNING POLICY -------------------------
 
-# Do not suppress dependency warnings. A warning must remain visible
-# until the underlying cause is fixed and verified in the Kaggle runtime.
+# Diffusers 0.40.x has a confirmed false-positive in ModelMixin.to():
+# it emits the AutoencoderKL float32 warning even when the protected
+# module list is EMPTY (the message literally contains ": []"). This
+# is not a precision warning for this VAE: there are no modules to keep
+# in float32. Filter only that exact empty-list diagnostic at its source
+# logger. Any non-empty list or any other Diffusers warning stays visible.
+#
+# Upstream source: diffusers.models.modeling_utils.ModelMixin.to()
+# The logger name below is the module's __name__.
+
+class _UDEEmptyVAEFloat32WarningFilter(logging.Filter):
+    _EXACT_DIAGNOSTIC = (
+        "There are modules in AutoencoderKL that should be kept in "
+        "float32: []. Casting directly with `to()` can lead to "
+        "inconsistent results; set `torch_dtype` in `from_pretrained()` "
+        "instead to keep these modules in float32."
+    )
+
+    def filter(self, record):
+        try:
+            message = record.getMessage()
+        except Exception:
+            return True
+
+        return not (
+            record.name == "diffusers.models.modeling_utils"
+            and record.levelno >= logging.WARNING
+            and message == self._EXACT_DIAGNOSTIC
+        )
+
+
+_ude_vae_warning_filter = _UDEEmptyVAEFloat32WarningFilter()
+logging.getLogger(
+    "diffusers.models.modeling_utils"
+).addFilter(_ude_vae_warning_filter)
+
 # HF unauthenticated access is permitted because HF_TOKEN is optional.
+# No other warning categories or messages are suppressed.
 
 
 # ------------------------- UTILITIES -----------------------------
