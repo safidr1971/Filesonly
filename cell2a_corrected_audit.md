@@ -1,54 +1,57 @@
-# UDE Cell 2A corrected source — audit report
+# UDE Cell 2A — sequential image-conditioning revision audit
 
 ## Artifact
-- Corrected file: `cell2a_corrected.py`
-- Original source: `cell2a.txt` (left untouched)
+- Corrected source: `cell2a_corrected.py`
 - Repository: `safidr1971/Filesonly`
-- Corrected source size: 97,158 characters; 4,029 lines
-- Latest source blob SHA: `00314415c625af6d4bd015586d4e3f435a012063`
+- Original source: `cell2a.txt` — left untouched.
+- Generation profile: `sdxl_turbo_sequential_img2img_v2`
+- Prompt schema: `shot-first-composition-v2`
 
-## Changes applied
-1. Removed blanket warning/log filters. Dependency warnings are no longer hidden; the cell does not claim to have eliminated warnings that originate inside installed dependencies.
-2. Corrected Diffusers dtype capability detection so a `**kwargs` loader is treated as accepting `dtype`; legacy `torch_dtype` is used only when the inspected API lacks dtype support or the explicit dtype keyword is rejected.
-3. Narrowed the TypeError fallback: unrelated TypeErrors now propagate instead of causing a second model load attempt.
-4. Repair prompts now retain the original full prompt/style constraints and append Gemini's repair guidance and issue list, rather than replacing the scene prompt.
-5. Sequence-localization results are merged conservatively. Localization can add a rejected stage but cannot overwrite a stronger rejection with PASS. Invalid/duplicate affected-stage values are filtered.
-6. Reuse accounting now uses an explicit `reused_from_previous_run` marker instead of inferring reuse from missing timing fields.
-7. Report readback now independently reloads the manifest, QC report, visual-QC report, and repair log; checks signatures, status consistency, dynamic counts, keyframe identities, and on-disk hashes. A correctly persisted `REPAIR_REQUIRED` outcome can pass report readback while the separate QC gate still blocks approval.
+## Why this revision exists
+The 24-frame contact sheet showed major production-specification mismatches: incorrect subjects, incorrect camera/framing, loss of required Earth/Theia/Moon elements, orbital debris rings rendered as tunnel graphics, a split-screen artifact, and inconsistent lunar surface/cutaway imagery. The prior source generated all three frames independently with text-to-image, used a generic suffix, and did not pass negative-prompt conditioning or predecessor images.
 
-## Source-level checks performed
-- Confirmed the original file was not updated.
-- Confirmed the corrected file exists on the default branch and re-fetched it after commit.
-- Confirmed the warning-filter class and warning-suppression rules are absent.
-- Confirmed there is no direct `local_dir_use_symlinks` argument or direct `upcast_vae` call in this cell.
-- Confirmed `torch_dtype` remains only as a compatibility fallback.
-- Confirmed the readback logic references all four persisted JSON reports.
-- Confirmed the file retains dynamic production discovery and START/MIDDLE/END keyframes per actual shot.
-- Confirmed this remains Phase 2A only: no LTX initialization and no `generate_clip()` call were added.
+## Changes made
+1. **Baseline protection:** new images use `keyframe_seqv2_###.png`; contact sheet, manifest, QC report, visual-QC report, repair log and checkpoint use `seqv2` filenames. Existing keyframes and reports from the prior run are not overwritten.
+2. **Production-aware prompts:** Cell 2A now carries each shot's visual description, subject/action, composition/lens, camera plan, lighting/atmosphere and continuity anchors into the keyframe job records.
+3. **Front-loaded prompts:** the shot-level visual subject and exact START/MIDDLE/END description lead each prompt. Camera/framing and action follow. Both SDXL CLIP encoders are checked before inference; truncation preserves the front of the prompt, rather than blindly shortening from the end.
+4. **Semantic composition rules:** production text triggers explicit orbital-ring constraints when it describes debris encircling Earth, 3D cutaway constraints when it describes cross-sections/core/mantle/crust, and black-vacuum constraints for space/lunar/planetary scenes. These are semantic rules, not shot-ID-specific patches.
+5. **Sequential conditioning:** START uses SDXL Turbo text-to-image. MIDDLE is generated with image-to-image using the current hash-verified START image. END is generated with image-to-image using the current hash-verified MIDDLE image. Initial settings are strength 0.48 and four image-to-image inference steps.
+6. **Fail-closed reference handling:** no MIDDLE/END frame silently falls back to independent text-to-image if its predecessor is missing, hash-invalid, or has failed generation/repair.
+7. **Conditioning provenance and resume:** every generated frame records its conditioning mode, predecessor SHA-256 and strength. A resumed downstream frame is reusable only when its recorded predecessor hash matches the current predecessor. A changed or missing predecessor invalidates only the dependent suffix.
+8. **Dependency-aware repair:** if START is rejected, regenerate START, MIDDLE and END in chronological order. If MIDDLE is rejected, regenerate MIDDLE and END. If END is rejected, regenerate END only. Every regenerated dependent frame conditions on the latest hash-verified predecessor, and the whole shot is reinspected.
+9. **Repair prompt priority:** the exact shot subject and stage description are retained first, followed by Gemini's concise defect-specific correction, before lower-priority style detail.
+10. **Stricter Gemini visual QC:** Gemini receives the full shot specification and each keyframe's intended description. The review instruction explicitly checks subject identity, camera/framing, spatial positions, required bodies, orbital-ring geometry, vacuum backgrounds, artifacts and chronological progression.
+11. **Prompt overflow diagnostics:** prompt-length measurement requests `verbose=False` where supported and validates both encoders after shortening. This should avoid the known 268-token warning from the measurement path; runtime confirmation is still required.
+12. **Reports:** manifest and visual-QC report identify the generation profile, prompt schema and conditioning settings.
 
-## Validation limits — do not interpret as a runtime PASS
-A Python AST/compile check and Kaggle execution were **not run in this environment**. This report therefore does not claim Python compilation, SDXL loading, VAE precision behavior, Gemini visual-QC success, or warning-free Kaggle execution.
+## Preserved requirements
+- Dynamic chapter, scene, shot and keyframe counts; exactly START/MIDDLE/END per production shot.
+- Gemini key/model are read from Kaggle Secrets `GEMINI_API` and `GEMINI_MODEL`; optional `HF_TOKEN` is read if present. Secret values are never printed or hardcoded.
+- Bounded generation/repair attempts, incremental checkpoints, SHA-256 verification, atomic replacement and rollback.
+- Gemini API failures remain QC_PENDING and are never treated as visual rejection.
+- No threshold weakening, no forced PASS, no manual shot-specific output overrides.
+- Cell 2A still does not initialize LTX or call `generate_clip()`; video generation remains outside this cell.
 
-The previous AutoencoderKL/upcast_vae and Hugging Face Hub deprecation messages may originate inside the installed Diffusers/Hugging Face package versions, not from explicit calls in this cell. The corrected source no longer suppresses those messages. Their actual resolution must be verified against the Diffusers and huggingface_hub versions installed in the target Kaggle session; no dependency upgrade or runtime behavior is assumed here.
+## Important conditioning / negative-prompt qualification
+- SDXL Turbo remains at `guidance_scale=0.0`. The avoidance terms are included as prompt text and stored as `prompt_avoidance_terms`; they are **not** classifier-free negative-prompt embeddings. At this guidance setting, passing a conventional negative prompt would not provide reliable negative conditioning. A separate controlled test of guidance settings is required before enabling CFG-based negative prompts.
+- Image-to-image strength 0.48 and four steps are initial experimental settings, not empirically optimized values. The strength/steps trade-off must be judged from the new contact sheet and QC.
 
-## Kaggle verification still required
-1. Run the corrected cell once in the intended Kaggle environment.
-2. Record installed `diffusers`, `huggingface_hub`, `transformers`, and `torch` versions.
-3. Verify SDXL loads using the selected dtype without an unsupported-keyword fallback unless the installed version genuinely requires the legacy argument.
-4. Inspect the complete warning output; do not treat hidden or filtered warnings as fixed.
-5. Confirm the four reports read back, image hashes match, and QC status is independently reported from report persistence.
-6. Only approve Phase 2A if the cell's own final approval gate reports PASS.
+## Validation status — do not treat as runtime PASS
+This is a source-level implementation update only. The revised cell has **not** been executed in the target Kaggle runtime in this editing session. No claim is made that:
+- the installed Diffusers version supports `AutoPipelineForImage2Image.from_pipe()` for the loaded SDXL Turbo pipeline;
+- the two pipeline wrappers share GPU memory as expected on the target runtime;
+- CUDA generation succeeds for all shots;
+- generated frames are visually correct or consistent;
+- Gemini visual QC passes;
+- Phase 2A is approved.
 
-## Follow-up fix: repeated AutoencoderKL empty-list warning
+### Required Kaggle verification
+1. Run the revised `cell2a_corrected.py` source as Cell 2A.
+2. Confirm the first frame per shot reports `text_to_image`, and MIDDLE/END report `image_to_image` with predecessor hashes.
+3. Confirm no MIDDLE/END falls back to text-to-image when a predecessor is unavailable.
+4. Inspect the new `contact_sheet_seqv2_*.png` against the production JSON shot-by-shot.
+5. Check Gemini stage reviews and repair events; unresolved frames must remain unresolved.
+6. Confirm versioned baseline files still exist and compare old/new contact sheets.
+7. Record installed Diffusers, Transformers, Hugging Face Hub and Torch versions, complete warnings, elapsed time, and final approval result.
 
-The repeated message was traced to a confirmed Diffusers 0.40.x false-positive in `diffusers.models.modeling_utils.ModelMixin.to()`: the warning condition can fire even when the protected-module list is empty, producing the literal `float32: []` diagnostic. It does not indicate that this AutoencoderKL has modules requiring float32 preservation.
-
-The corrected source now installs a narrowly scoped logging filter on exactly `diffusers.models.modeling_utils`. It drops only the exact AutoencoderKL warning whose protected-module list is empty. Warnings with a non-empty module list, messages from other logger names, and all other warning messages remain visible. This avoids the previous broad warning suppression.
-
-A local unit-style test of the filter passed all four cases:
-- Exact empty-list AutoencoderKL diagnostic: filtered.
-- Non-empty protected-module list: retained.
-- Other warning from the same logger: retained.
-- Same text from another logger: retained.
-
-This verifies the filter logic, not the Kaggle runtime. The next Kaggle run must confirm the repeated message is absent while any genuine non-empty float32-preservation warning remains visible.
+No Python compile, Kaggle runtime, SDXL inference, Gemini QC, or image-quality test has been performed in this session.
