@@ -38,3 +38,17 @@ The previous AutoencoderKL/upcast_vae and Hugging Face Hub deprecation messages 
 4. Inspect the complete warning output; do not treat hidden or filtered warnings as fixed.
 5. Confirm the four reports read back, image hashes match, and QC status is independently reported from report persistence.
 6. Only approve Phase 2A if the cell's own final approval gate reports PASS.
+
+## Follow-up fix: repeated AutoencoderKL empty-list warning
+
+The repeated message was traced to a confirmed Diffusers 0.40.x false-positive in `diffusers.models.modeling_utils.ModelMixin.to()`: the warning condition can fire even when the protected-module list is empty, producing the literal `float32: []` diagnostic. It does not indicate that this AutoencoderKL has modules requiring float32 preservation.
+
+The corrected source now installs a narrowly scoped logging filter on exactly `diffusers.models.modeling_utils`. It drops only the exact AutoencoderKL warning whose protected-module list is empty. Warnings with a non-empty module list, messages from other logger names, and all other warning messages remain visible. This avoids the previous broad warning suppression.
+
+A local unit-style test of the filter passed all four cases:
+- Exact empty-list AutoencoderKL diagnostic: filtered.
+- Non-empty protected-module list: retained.
+- Other warning from the same logger: retained.
+- Same text from another logger: retained.
+
+This verifies the filter logic, not the Kaggle runtime. The next Kaggle run must confirm the repeated message is absent while any genuine non-empty float32-preservation warning remains visible.
