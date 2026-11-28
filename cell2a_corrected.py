@@ -1073,12 +1073,23 @@ def build_prompt(description, record, stage):
     visual = record.get("visual_description", "")
     subject = record.get("subject_and_action", "")
     camera = record.get("composition_and_lens", "")
+    camera_plan = record.get("camera_plan", "")
     lighting = record.get("lighting_and_atmosphere", "")
-    combined = " ".join([visual, description, subject, camera, lighting]).lower()
+    continuity = record.get("continuity_references", [])
+    if not isinstance(continuity, list):
+        continuity = [str(continuity)]
+    continuity_text = ", ".join(str(x).strip() for x in continuity if str(x).strip())
+    combined = " ".join([
+        visual, description, subject, camera, camera_plan, lighting, continuity_text
+    ]).lower()
 
     # Subject and intended frame are first. Semantic composition rules
     # are added only when supported by the production description.
-    parts = [visual, description]
+    parts = [
+        visual,
+        description,
+        "One full-frame continuous composition, no split screen or collage."
+    ]
 
     if any(x in combined for x in (
         "debris ring", "orbital ring", "encircled", "ring around earth"
@@ -1109,9 +1120,13 @@ def build_prompt(description, record, stage):
         )
 
     if camera:
-        parts.append("Camera and framing: " + camera)
+        parts.append("Camera angle and framing: " + camera)
+    if camera_plan:
+        parts.append("Viewpoint intent: " + camera_plan)
     if subject:
         parts.append("Physical action: " + subject)
+    if continuity_text:
+        parts.append("Continuity anchors: " + continuity_text)
     if lighting:
         parts.append("Lighting: " + lighting)
 
@@ -2766,13 +2781,13 @@ def make_repair_prompt(item, review):
         or item.get("original_description")
         or ""
     ).strip()
-    suggested = str(review.get("repair_prompt", "")).strip()
+    suggested = str(review.get("repair_prompt", "")).strip()[:320]
     issues = review.get("issues", [])
     if not isinstance(issues, list):
         issues = [str(issues)]
     issue_text = "; ".join(
         str(x).strip() for x in issues if str(x).strip()
-    )
+    )[:320]
     correction = " ".join(
         x for x in (
             "Required visual correction: " + issue_text if issue_text else "",
