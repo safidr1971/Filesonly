@@ -1064,6 +1064,24 @@ STYLE_SUFFIX = (
 )
 
 
+def literal_prompt_text(value):
+    """
+    Remove explanatory analogy/metaphor phrases from visual prompts without
+    naming or special-casing any subject. Production records remain unchanged.
+    """
+    text_value = normalize_text(value)
+    text_value = re.sub(
+        r"\\b(?:[\\w'-]+\\s+){1,8}(?:analogy|metaphor)\\b",
+        "",
+        text_value,
+        flags=re.I,
+    )
+    text_value = re.sub(r"\\s+([,;])", r"\\1", text_value)
+    text_value = re.sub(r"([,;])\\s*[,;]+", r"\\1", text_value)
+    text_value = re.sub(r"\\s{2,}", " ", text_value)
+    return text_value.strip(" ,;")
+
+
 def semantic_composition_guidance(text):
     """
     Derive composition constraints from the actual production language.
@@ -1135,13 +1153,14 @@ def semantic_composition_guidance(text):
 
 
 def build_prompt(description, record, stage):
-    visual = normalize_text(record.get("visual_description", ""))
-    subject = normalize_text(record.get("subject_and_action", ""))
-    camera = normalize_text(record.get("composition_and_lens", ""))
-    camera_plan = normalize_text(record.get("camera_plan", ""))
-    lighting = normalize_text(record.get("lighting_and_atmosphere", ""))
+    visual = literal_prompt_text(record.get("visual_description", ""))
+    subject = literal_prompt_text(record.get("subject_and_action", ""))
+    camera = literal_prompt_text(record.get("composition_and_lens", ""))
+    camera_plan = literal_prompt_text(record.get("camera_plan", ""))
+    lighting = literal_prompt_text(record.get("lighting_and_atmosphere", ""))
     continuity = record.get("continuity_references", [])
-    continuity_text = normalize_text(continuity)
+    continuity_text = literal_prompt_text(continuity)
+    description = literal_prompt_text(description)
 
     combined = " ".join((
         visual, normalize_text(description), subject,
@@ -1158,6 +1177,7 @@ def build_prompt(description, record, stage):
     ]
 
     optional = semantic_composition_guidance(combined) + [
+        "Literal scientific rendering; do not depict metaphors or analogies as objects",
         ("Shot visual context: " + visual) if visual else "",
         ("Subject and action: " + subject) if subject else "",
         ("Camera framing: " + camera) if camera else "",
@@ -2914,10 +2934,12 @@ def make_repair_prompt(item, review):
     # measured two-encoder token budget.
     primary_correction = suggested or issue_text
     required = [
-        normalize_text(item.get("original_description", "")),
+        literal_prompt_text(item.get("original_description", "")),
     ]
     if primary_correction:
-        required.append("Required visual correction: " + primary_correction)
+        required.append(
+            "Required visual correction: " + literal_prompt_text(primary_correction)
+        )
     required.append(
         "One full-frame continuous composition; preserve the described "
         "subject, action, and scientific meaning."
@@ -2929,24 +2951,27 @@ def make_repair_prompt(item, review):
 
     context.extend(
         semantic_composition_guidance(" ".join((
-            normalize_text(item.get("original_description", "")),
-            issue_text,
-            suggested,
-            normalize_text(item.get("shot_visual_description", "")),
+            literal_prompt_text(item.get("original_description", "")),
+            literal_prompt_text(issue_text),
+            literal_prompt_text(suggested),
+            literal_prompt_text(item.get("shot_visual_description", "")),
         )))
     )
+    context.append(
+        "Literal scientific rendering; do not depict metaphors or analogies as objects"
+    )
     context.extend([
-        ("Shot context: " + normalize_text(item.get("shot_visual_description", "")))
+        ("Shot context: " + literal_prompt_text(item.get("shot_visual_description", "")))
         if item.get("shot_visual_description") else "",
-        ("Subject and action: " + normalize_text(item.get("shot_subject_and_action", "")))
+        ("Subject and action: " + literal_prompt_text(item.get("shot_subject_and_action", "")))
         if item.get("shot_subject_and_action") else "",
-        ("Camera framing: " + normalize_text(item.get("shot_composition_and_lens", "")))
+        ("Camera framing: " + literal_prompt_text(item.get("shot_composition_and_lens", "")))
         if item.get("shot_composition_and_lens") else "",
-        ("Viewpoint intent: " + normalize_text(item.get("shot_camera_plan", "")))
+        ("Viewpoint intent: " + literal_prompt_text(item.get("shot_camera_plan", "")))
         if item.get("shot_camera_plan") else "",
-        ("Continuity anchors: " + normalize_text(item.get("continuity_references", [])))
+        ("Continuity anchors: " + literal_prompt_text(item.get("continuity_references", [])))
         if item.get("continuity_references") else "",
-        ("Lighting: " + normalize_text(item.get("shot_lighting_and_atmosphere", "")))
+        ("Lighting: " + literal_prompt_text(item.get("shot_lighting_and_atmosphere", "")))
         if item.get("shot_lighting_and_atmosphere") else "",
         STYLE_SUFFIX,
     ])
