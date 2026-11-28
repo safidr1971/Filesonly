@@ -1,6 +1,6 @@
 """
 UDE Shared Memory Manager
-Version: 1.0.2
+Version: 1.0.3
 
 A dependency-free, restart-safe memory foundation for UDE phases 1, 2A, 2B and 3.
 
@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 
-MEMORY_MANAGER_VERSION = "1.0.2"
+MEMORY_MANAGER_VERSION = "1.0.3"
 SCHEMA_VERSION = "1.0.0"
 
 PHASES = {"phase1", "phase2a", "phase2b", "phase3", "system"}
@@ -506,6 +506,25 @@ class UDEMemoryManager:
         verification: str,
         metadata: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
+        artifact_path = Path(path).expanduser().resolve()
+        if not artifact_path.is_file():
+            raise FileNotFoundError(
+                f"Cannot verify missing artifact: {artifact_path}"
+            )
+
+        digest = hashlib.sha256()
+        with open(artifact_path, "rb") as handle:
+            for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                digest.update(chunk)
+        actual_sha256 = digest.hexdigest()
+        expected_sha256 = str(sha256).strip().lower()
+
+        if actual_sha256 != expected_sha256:
+            raise MemoryValidationError(
+                "Artifact SHA-256 does not match the supplied digest; "
+                "the artifact was not recorded as verified."
+            )
+
         return self.record_event(
             "artifact_verified",
             phase=phase,
@@ -516,8 +535,8 @@ class UDEMemoryManager:
                 "metadata": metadata or {},
             },
             evidence={
-                "path": str(path),
-                "sha256": str(sha256),
+                "path": str(artifact_path),
+                "sha256": actual_sha256,
                 "verification": str(verification),
             },
             actor="verifier",
@@ -950,16 +969,41 @@ def self_test() -> Dict[str, Any]:
             evidence={"qc_report": "self-test", "verification": "test-only"},
         )
 
+        test_artifact = Path(temp_dir) / "verified_test_artifact.txt"
+        test_artifact.write_text("UDE memory self-test artifact", encoding="utf-8")
+        artifact_digest = hashlib.sha256(test_artifact.read_bytes()).hexdigest()
+        manager.record_verified_artifact(
+            phase="phase2a",
+            artifact_id="artifact_test_001",
+            path=str(test_artifact),
+            sha256=artifact_digest,
+            verification="self-test SHA-256 readback",
+        )
+
+        try:
+            manager.record_verified_artifact(
+                phase="phase2a",
+                artifact_id="artifact_test_bad",
+                path=str(test_artifact),
+                sha256="0" * 64,
+                verification="must fail",
+            )
+        except MemoryValidationError:
+            pass
+        else:
+            raise AssertionError("Artifact with an incorrect SHA-256 was accepted.")
+
         manager.create_snapshot("self_test")
         manager.recover()
         report = manager.verify_integrity()
         context = manager.get_context(phase="phase2a", entity_id="shot_test")
 
         assert report["status"] == "PASS", report
-        assert report["event_count"] == 5, report
+        assert report["event_count"] == 6, report
         assert len(context["failures"]) == 1, context
         assert len(context["ai_suggestions"]) == 1, context
         assert context["execution"]["approvals"]["phase2a"]["payload"]["status"] == "BLOCKED"
+        assert manager.load_state()["artifacts"]["artifact_test_001"]["status"] == "VERIFIED"
 
         # Confirm ordinary system events cannot bypass the verifier gate.
         try:
@@ -1002,6 +1046,7 @@ def self_test() -> Dict[str, Any]:
                 "AI_cannot_approve",
                 "recovery_replay",
                 "snapshot_creation",
+                "artifact_file_and_sha256_verification",
                 "context_retrieval",
             ],
             "event_count": report["event_count"],
