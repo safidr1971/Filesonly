@@ -72,12 +72,6 @@ IMG2IMG_STRENGTH = 0.48
 IMG2IMG_STEPS = 4
 PROMPT_SCHEMA_VERSION = "content_adaptive_prompt_repair_v3"
 PROMPT_OPTIONAL_MARKER = "\n[OPTIONAL_CONTEXT]\n"
-PROMPT_AVOIDANCE_TERMS = (
-    "blue terrestrial sky, clouds in vacuum, atmospheric haze in space, "
-    "daylight desert sky, split screen, collage, border, frame, watermark, "
-    "captions, labels, text, tunnel, portal, iris, concentric graphic, "
-    "flat map, top-down map, unrelated landscape"
-)
 
 # IMPORTANT:
 # No fixed chapter, scene, shot, or keyframe counts here.
@@ -1154,9 +1148,9 @@ def build_prompt(description, record, stage):
         camera, camera_plan, lighting, continuity_text,
     ))
 
-    # The stage description and implied composition constraints are
-    # mandatory. Supporting detail is explicitly optional and is admitted
-    # only when both SDXL text encoders have token capacity.
+    # The stage description and single-frame constraint are mandatory.
+    # Content-derived semantic guidance and supporting metadata are optional,
+    # prioritized, and admitted only when both SDXL encoders have capacity.
     required = [
         normalize_text(description),
         "One full-frame continuous image with the described action visible; "
@@ -1246,7 +1240,6 @@ run_signature_payload = {
         "method": "sequential_img2img",
         "strength": IMG2IMG_STRENGTH,
         "steps": IMG2IMG_STEPS,
-        "prompt_avoidance_terms": PROMPT_AVOIDANCE_TERMS,
     },
     "width": WIDTH,
     "height": HEIGHT,
@@ -3932,7 +3925,6 @@ manifest = {
             "optional context is greedily admitted only when both CLIP "
             "tokenizers fit; no tokenizer truncation"
         ),
-        "prompt_avoidance_terms": PROMPT_AVOIDANCE_TERMS,
         "dtype": str(DTYPE),
         "base_seed": BASE_SEED,
         "max_generation_attempts":
