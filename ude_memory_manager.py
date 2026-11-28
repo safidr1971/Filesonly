@@ -1,6 +1,6 @@
 """
 UDE Shared Memory Manager
-Version: 1.0.0
+Version: 1.0.2
 
 A dependency-free, restart-safe memory foundation for UDE phases 1, 2A, 2B and 3.
 
@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 
-MEMORY_MANAGER_VERSION = "1.0.1"
+MEMORY_MANAGER_VERSION = "1.0.2"
 SCHEMA_VERSION = "1.0.0"
 
 PHASES = {"phase1", "phase2a", "phase2b", "phase3", "system"}
@@ -449,6 +449,7 @@ class UDEMemoryManager:
                             raise MemoryValidationError(
                                 "event_id already exists with different event content."
                             )
+                        self._rebuild_materialized_state()
                         return existing
 
                 previous_hash = (
@@ -715,29 +716,32 @@ class UDEMemoryManager:
         }
 
     def load_state(self, rebuild: bool = False) -> Dict[str, Any]:
-        # Always validate the source-of-truth log before trusting a cached view.
-        events = self._read_and_verify_events()
-        expected_count = len(events)
-        expected_hash = events[-1]["event_hash"] if events else ZERO_HASH
+        # Serialize reads against appends so callers never receive a stale
+        # materialized view while another process is committing an event.
+        with self._thread_lock:
+            with _exclusive_file_lock(self.lock_path):
+                events = self._read_and_verify_events()
+                expected_count = len(events)
+                expected_hash = events[-1]["event_hash"] if events else ZERO_HASH
 
-        if rebuild or not self.state_path.exists():
-            return self._rebuild_materialized_state()
+                if rebuild or not self.state_path.exists():
+                    return self._rebuild_materialized_state()
 
-        try:
-            with open(self.state_path, "r", encoding="utf-8") as handle:
-                state = json.load(handle)
-            if (
-                state.get("schema_version") != SCHEMA_VERSION
-                or state.get("event_count") != expected_count
-                or state.get("last_event_hash") != expected_hash
-            ):
-                return self._rebuild_materialized_state()
-            return state
-        except MemoryIntegrityError:
-            raise
-        except Exception:
-            # Derived state is disposable; the event log is authoritative.
-            return self._rebuild_materialized_state()
+                try:
+                    with open(self.state_path, "r", encoding="utf-8") as handle:
+                        state = json.load(handle)
+                    if (
+                        state.get("schema_version") != SCHEMA_VERSION
+                        or state.get("event_count") != expected_count
+                        or state.get("last_event_hash") != expected_hash
+                    ):
+                        return self._rebuild_materialized_state()
+                    return state
+                except MemoryIntegrityError:
+                    raise
+                except Exception:
+                    # Derived state is disposable; the event log is authoritative.
+                    return self._rebuild_materialized_state()
 
     def get_context(
         self,
@@ -822,7 +826,9 @@ class UDEMemoryManager:
         Corrupt/incomplete event logs fail closed and are never silently edited.
         """
         try:
-            state = self._rebuild_materialized_state()
+            with self._thread_lock:
+                with _exclusive_file_lock(self.lock_path):
+                    state = self._rebuild_materialized_state()
             return {
                 "status": "PASS",
                 "recovered_event_count": state["event_count"],
@@ -863,7 +869,7 @@ def self_test() -> Dict[str, Any]:
         manager = UDEMemoryManager(temp_dir, production_id="self-test")
         manager.initialize()
 
-        manager.record_event(
+        fact_event = manager.record_event(
             "fact_recorded",
             phase="phase1",
             entity_id="fact_001",
@@ -873,7 +879,52 @@ def self_test() -> Dict[str, Any]:
             },
             evidence={"source_id": "test-source", "locator": "self-test"},
             actor="verifier",
+            event_id="self-test-fact-001",
         )
+        duplicate_event = manager.record_event(
+            "fact_recorded",
+            phase="phase1",
+            entity_id="fact_001",
+            payload={
+                "statement": "A test fact with a source reference.",
+                "certainty": "confirmed",
+            },
+            evidence={"source_id": "test-source", "locator": "self-test"},
+            actor="verifier",
+            event_id="self-test-fact-001",
+        )
+        assert duplicate_event["sequence"] == fact_event["sequence"]
+
+        try:
+            manager.record_event(
+                "fact_recorded",
+                phase="phase1",
+                entity_id="fact_missing_evidence",
+                payload={"statement": "Must be rejected.", "certainty": "confirmed"},
+                actor="verifier",
+            )
+        except MemoryValidationError:
+            pass
+        else:
+            raise AssertionError("Confirmed fact without evidence was accepted.")
+
+        try:
+            manager.record_event(
+                "fact_recorded",
+                phase="phase1",
+                entity_id="fact_001",
+                payload={
+                    "statement": "Conflicting replay.",
+                    "certainty": "confirmed",
+                },
+                evidence={"source_id": "test-source", "locator": "self-test"},
+                actor="verifier",
+                event_id="self-test-fact-001",
+            )
+        except MemoryValidationError:
+            pass
+        else:
+            raise AssertionError("Conflicting event_id reuse was accepted.")
 
         manager.record_event(
             "failure_recorded",
@@ -910,6 +961,20 @@ def self_test() -> Dict[str, Any]:
         assert len(context["ai_suggestions"]) == 1, context
         assert context["execution"]["approvals"]["phase2a"]["payload"]["status"] == "BLOCKED"
 
+        # Confirm ordinary system events cannot bypass the verifier gate.
+        try:
+            manager.record_event(
+                "approval_recorded",
+                phase="phase2a",
+                payload={"status": "BLOCKED", "approved": False},
+                evidence={"qc_report": "unverified"},
+                actor="system",
+            )
+        except MemoryValidationError:
+            pass
+        else:
+            raise AssertionError("Non-verifier actor was allowed to record approval.")
+
         # Confirm AI cannot write an approval.
         try:
             manager.record_event(
@@ -930,6 +995,7 @@ def self_test() -> Dict[str, Any]:
                 "initialization",
                 "event_append_and_hash_chain",
                 "confirmed_fact_requires_evidence",
+                "event_id_idempotency_and_conflict_detection",
                 "failure_persistence",
                 "AI_suggestion_is_unverified",
                 "approval_requires_verifier",
