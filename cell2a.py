@@ -1,7 +1,7 @@
 
 # ================================================================
 # UDE — CELL 2A / PHASE 2A
-# CELL VERSION: 2.5.6
+# CELL VERSION: 2.5.7
 # DYNAMIC KEYFRAME GENERATION + GEMINI VISUAL QC + DYNAMIC REPAIR
 # ================================================================
 # COMPLETE REPLACEMENT — NO CELL 2B
@@ -71,7 +71,7 @@ BASE_SEED = 20361123
 
 GENERATION_PROFILE = "sdxl_turbo_independent_stage_t2i_sequence_qc_v5"
 PROMPT_SCHEMA_VERSION = "content_adaptive_independent_stage_v5"
-SEQUENCE_QC_SCHEMA_VERSION = "explicit_stage_progression_q6"
+SEQUENCE_QC_SCHEMA_VERSION = "explicit_stage_progression_q7"
 PROMPT_OPTIONAL_MARKER = "\n[OPTIONAL_CONTEXT]\n"
 
 # IMPORTANT:
@@ -89,9 +89,9 @@ MAX_GEMINI_ATTEMPTS = 4
 GEMINI_TIMEOUT = 120
 MIN_ACCEPTABLE_SCORE = 60
 
-CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv7.json"
+CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv8.json"
 
-CELL_VERSION = "2.5.6"
+CELL_VERSION = "2.5.7"
 CELL_STARTED = time.time()
 
 
@@ -688,6 +688,7 @@ for candidate_path in production_candidates:
         if research_errors:
             research_rejections.append({
                 "production": candidate_path.name,
+                "directory": str(candidate_dir),
                 "errors": research_errors,
             })
             continue
@@ -716,6 +717,35 @@ if not eligible:
             print("Production:", rejection["production"])
             for issue in rejection["errors"]:
                 print(" -", issue)
+
+            blocked_payload = {
+                "project": "UDE",
+                "phase": "2A",
+                "cell_version": CELL_VERSION,
+                "created_at": utc_now(),
+                "status": "BLOCKED",
+                "approved": False,
+                "video_generation_permitted": False,
+                "blocking_stage": "phase1_research_provenance",
+                "production_file": rejection["production"],
+                "errors": rejection["errors"],
+                "sdxl_initialized": False,
+                "keyframes_generated": False,
+            }
+            blocked_dir = Path(rejection["directory"])
+            atomic_json(
+                blocked_dir / "phase2a_preflight.json",
+                blocked_payload,
+            )
+            atomic_json(
+                blocked_dir / "phase2a_approval.json",
+                blocked_payload,
+            )
+            print(
+                "Persisted BLOCKED preflight and approval artifacts:",
+                blocked_dir / "phase2a_approval.json",
+            )
+
         raise RuntimeError(
             "No production passed independent research-provenance validation. "
             "No SDXL model was loaded and no keyframes were generated."
@@ -1446,7 +1476,7 @@ for shot_id in shot_ids:
             "original_prompt": prompt,
             "prompt": prompt,
             "seed": BASE_SEED + serial,
-            "filename": f"keyframe_seqv7_{serial:03d}.png",
+            "filename": f"keyframe_seqv8_{serial:03d}.png",
             "status": "PENDING",
             "visual_repair_history": [],
             "generation_attempts": 0,
@@ -1465,11 +1495,11 @@ if len(all_jobs) != EXPECTED_KEYFRAMES:
 # New independent-stage artifacts remain separate from all earlier sequential runs.
 ARTIFACT_START = len(all_jobs) + 1
 
-CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv7_{ARTIFACT_START:03d}.png"
-MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv7_{ARTIFACT_START + 1:03d}.json"
-QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv7_{ARTIFACT_START + 2:03d}.json"
-VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv7_{ARTIFACT_START + 3:03d}.json"
-REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv7_{ARTIFACT_START + 4:03d}.json"
+CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv8_{ARTIFACT_START:03d}.png"
+MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv8_{ARTIFACT_START + 1:03d}.json"
+QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv8_{ARTIFACT_START + 2:03d}.json"
+VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv8_{ARTIFACT_START + 3:03d}.json"
+REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv8_{ARTIFACT_START + 4:03d}.json"
 
 
 production_hash = sha256_file(
@@ -4365,7 +4395,7 @@ repair_report = {
             "title": "Phase 1 research status passed despite irrelevant sources and missing claim provenance",
             "cause": "The production reported external research retrieved although no source registry existed and every factual shot had empty source_ids.",
             "wrong_assumption": "A generic phase1_validation.valid flag and research_status string were treated as sufficient evidence of relevant research.",
-            "correction": "Cell 2A now blocks factual productions unless Phase 1 provides a passing research_validation object, a source registry, and topic-relevant source IDs for each factual shot. The Phase 1 source itself was not in the audited repository and was not edited.",
+            "correction": "Cell 2A now blocks factual productions unless Phase 1 provides a passing research_validation object, a source registry, and topic-relevant source IDs for each factual shot. It writes phase2a_preflight.json and phase2a_approval.json with BLOCKED/approved=false before stopping. The Phase 1 source itself was not in the audited repository and was not edited.",
             "prevention_check": "Verify every factual claim maps to a source record and source metadata overlaps the documentary title, question, thesis, or claim content before keyframe generation.",
             "status": "GUARD_IMPLEMENTED_PHASE1_SOURCE_NOT_UPDATED",
         },
