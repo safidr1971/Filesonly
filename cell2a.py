@@ -1,7 +1,7 @@
 
 # ================================================================
 # UDE — CELL 2A / PHASE 2A
-# CELL VERSION: 2.5.0
+# CELL VERSION: 2.5.1
 # DYNAMIC KEYFRAME GENERATION + GEMINI VISUAL QC + DYNAMIC REPAIR
 # ================================================================
 # COMPLETE REPLACEMENT — NO CELL 2B
@@ -2559,6 +2559,11 @@ def generate_one(
                 f"    {operation} attempt {attempt}/{attempts} failed for "
                 f"{item['filename']}: {str(e)[:220]}"
             )
+            # Prompt-budget failures are deterministic. Repeating the same
+            # unchanged input cannot repair them, so stop rather than waste
+            # the remaining bounded attempts.
+            if isinstance(e, PromptBudgetError):
+                break
             if attempt < attempts:
                 time.sleep(min(2 ** attempt, 12))
 
@@ -2937,7 +2942,7 @@ PROMPT_COMPRESSION_STOPWORDS = frozenset("""
 a an the and or but if then than of to in on at by for with from as is are
 was were be been being this that these those it its they them their there
 which who whom whose while during where when into onto upon about across
-around through between before after over under very highly clearly visibly
+around through very highly clearly visibly
 """.split())
 
 
@@ -3111,7 +3116,34 @@ def regenerate_one(
         get_image2image_pipeline()
     print("SDXL ready for repair prompt validation.", flush=True)
 
-    repair_prompt = make_repair_prompt(item, review, repair_pipe)
+    try:
+        repair_prompt = make_repair_prompt(item, review, repair_pipe)
+    except PromptBudgetError as exc:
+        event = {
+            "serial": item["serial"],
+            "shot_id": item["shot_id"],
+            "stage": item["stage"],
+            "repair_round": repair_round,
+            "timestamp": utc_now(),
+            "old_sha256": old_hash,
+            "old_prompt": old_prompt,
+            "issues": review.get("issues", []),
+            "status": "REPAIR_BLOCKED_PROMPT_BUDGET",
+            "attempts": 0,
+            "error": str(exc),
+            "prompt_compaction": item.get("_repair_prompt_compaction"),
+        }
+        repair_events.append(event)
+        item["status"] = "REPAIR_FAILED"
+        item["repair_error"] = str(exc)
+        save_checkpoint(
+            f"repair_prompt_budget_blocked_{item['serial']:03d}_round_{repair_round}"
+        )
+        print(
+            f"    REPAIR NOT STARTED — prompt cannot fit measured CLIP budget: "
+            f"{item['filename']}"
+        )
+        return False
 
     defect_class = classify_visual_defect(item, review)
     repair_strength = adaptive_repair_strength(
@@ -3163,6 +3195,7 @@ def regenerate_one(
             "attempts": result["attempts"],
             "status": "REPAIR_FAILED",
             "error": result["error"],
+            "prompt_compaction": item.get("_repair_prompt_compaction"),
         }
         repair_events.append(event)
         item["status"] = "REPAIR_FAILED"
@@ -3193,6 +3226,7 @@ def regenerate_one(
         "elapsed_seconds": result["elapsed_seconds"],
         "attempts": result["attempt"],
         "status": "GENERATED_AND_HASH_VERIFIED_PENDING_REINSPECTION",
+        "prompt_compaction": item.get("_repair_prompt_compaction"),
     }
 
     item.setdefault("visual_repair_history", []).append(repair_record)
@@ -4206,8 +4240,8 @@ repair_report = {
             "title": "Blocked Phase 2A ended with an intentional RuntimeError traceback",
             "cause": "The final approval gate raised an exception solely to display a BLOCKED result after reports and artifacts had already been saved.",
             "wrong_assumption": "A deliberate exception was necessary to prevent an unapproved phase from being treated as successful.",
-            "correction": "Finish normally with an explicit BLOCKED terminal status and preserve the approval gate as a recorded result; do not report a completed QC block as a Python crash.",
-            "prevention_check": "Verify BLOCKED is visibly distinct from PASS and that downstream video generation remains gated by Phase 2A approval.",
+            "correction": "Finish normally with an explicit BLOCKED terminal status and persist phase2a_approval.json with approved=false and video_generation_permitted=false; do not report a completed QC block as a Python crash.",
+            "prevention_check": "Verify BLOCKED is visibly distinct from PASS and require downstream stages to read phase2a_approval.json and proceed only when status is PASS.",
             "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
         },
     ],
@@ -4400,6 +4434,29 @@ final_approval = bool(
     and passed_shots == EXPECTED_SHOTS
 )
 
+# Persist the approval decision independently of notebook exception state.
+# Downstream stages must require status == PASS and video_generation_permitted.
+APPROVAL_PATH = OUTPUT_DIR / "phase2a_approval.json"
+atomic_json(
+    APPROVAL_PATH,
+    {
+        "project": "UDE",
+        "phase": "2A",
+        "cell_version": "2.5.1",
+        "created_at": utc_now(),
+        "run_signature": RUN_SIGNATURE,
+        "status": "PASS" if final_approval else "BLOCKED",
+        "approved": bool(final_approval),
+        "video_generation_permitted": bool(final_approval),
+        "pending_shots": pending_shots,
+        "unresolved_shots": unresolved_shots,
+        "verified_keyframes": verified_count,
+        "expected_keyframes": EXPECTED_KEYFRAMES,
+        "passed_shots": passed_shots,
+        "expected_shots": EXPECTED_SHOTS,
+    },
+)
+
 
 # ------------------------- CLEANUP ---------------------------------
 
@@ -4514,6 +4571,7 @@ print("QC report:", QC_REPORT_PATH)
 print("Visual QC:", VISUAL_QC_PATH)
 print("Repair log:", REPAIR_LOG_PATH)
 print("Checkpoint:", CHECKPOINT_PATH)
+print("Phase 2A approval:", APPROVAL_PATH)
 
 print("\nVIDEO GENERATION: NOT CALLED")
 print("LTX INITIALIZATION: NOT PERFORMED")
