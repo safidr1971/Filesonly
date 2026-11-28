@@ -1,7 +1,7 @@
 
 # ================================================================
 # UDE — CELL 2A / PHASE 2A
-# CELL VERSION: 2.5.1
+# CELL VERSION: 2.5.2
 # DYNAMIC KEYFRAME GENERATION + GEMINI VISUAL QC + DYNAMIC REPAIR
 # ================================================================
 # COMPLETE REPLACEMENT — NO CELL 2B
@@ -69,10 +69,9 @@ DEVICE = "cuda:0"
 DTYPE = torch.float16
 BASE_SEED = 20361123
 
-GENERATION_PROFILE = "sdxl_turbo_sequential_img2img_adaptive_v4"
-IMG2IMG_STRENGTH = 0.48
-IMG2IMG_STEPS = 4
-PROMPT_SCHEMA_VERSION = "content_adaptive_prompt_repair_v4"
+GENERATION_PROFILE = "sdxl_turbo_independent_stage_t2i_sequence_qc_v5"
+PROMPT_SCHEMA_VERSION = "content_adaptive_independent_stage_v5"
+SEQUENCE_QC_SCHEMA_VERSION = "explicit_stage_progression_q2"
 PROMPT_OPTIONAL_MARKER = "\n[OPTIONAL_CONTEXT]\n"
 
 # IMPORTANT:
@@ -90,8 +89,9 @@ MAX_GEMINI_ATTEMPTS = 4
 GEMINI_TIMEOUT = 120
 MIN_ACCEPTABLE_SCORE = 60
 
-CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv2.json"
+CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv3.json"
 
+CELL_VERSION = "2.5.2"
 CELL_STARTED = time.time()
 
 
@@ -549,6 +549,120 @@ if not production_candidates:
         "No production.json found. Run Cell 1 and UDE Live first."
     )
 
+
+def _source_record_map(node, output, source_id_hint=None):
+    if isinstance(node, list):
+        for value in node:
+            _source_record_map(value, output)
+        return
+    if not isinstance(node, dict):
+        return
+    source_id = (
+        node.get("source_id") or node.get("id")
+        or node.get("ref_id") or node.get("citation_id")
+        or source_id_hint
+    )
+    has_metadata = any(node.get(key) for key in (
+        "title", "name", "headline", "url", "source_url",
+        "abstract", "summary", "snippet", "description",
+    ))
+    if source_id and has_metadata:
+        output[str(source_id).strip()] = node
+    for key, value in node.items():
+        if isinstance(value, (dict, list)):
+            hint = str(key) if re.fullmatch(r"[A-Za-z]*\d+", str(key)) else None
+            _source_record_map(value, output, hint)
+
+
+def validate_research_provenance(candidate_production, candidate_validation, candidate_dir):
+    factual_shots = [
+        shot for shot in candidate_production.get("shots", [])
+        if isinstance(shot, dict) and shot.get("factual_claims")
+    ]
+    if not factual_shots:
+        return []
+
+    errors = []
+    research_validation = (
+        candidate_validation.get("research_validation")
+        or candidate_production.get("research_validation")
+    )
+    if not isinstance(research_validation, dict) or research_validation.get("valid") is not True:
+        errors.append("Phase 1 lacks research_validation.valid=True.")
+
+    source_records = {}
+    for key in ("sources", "research_sources", "source_registry", "references", "citations"):
+        _source_record_map(candidate_production.get(key), source_records)
+        _source_record_map(candidate_validation.get(key), source_records)
+    if isinstance(research_validation, dict):
+        _source_record_map(research_validation, source_records)
+
+    for source_path in candidate_dir.glob("*.json"):
+        if source_path.name == "production.json":
+            continue
+        name = source_path.stem.lower()
+        if not any(x in name for x in ("research", "source", "dossier", "citation", "reference")):
+            continue
+        try:
+            _source_record_map(load_json(source_path), source_records)
+        except Exception as exc:
+            errors.append(f"Could not parse research artifact {source_path.name}: {exc}")
+
+    if not source_records:
+        errors.append("No source registry with source IDs and metadata was found.")
+
+    target_text = " ".join(
+        str(candidate_production.get(k, "") or "")
+        for k in ("documentary_title", "logline", "central_question", "thesis_or_core_message")
+    )
+    for shot in factual_shots:
+        target_text += " " + " ".join(str(x) for x in shot.get("factual_claims", []) if x)
+
+    stopwords = {
+        "the", "and", "for", "with", "from", "that", "this", "were", "was",
+        "are", "has", "have", "had", "into", "over", "under", "about",
+        "their", "there", "which", "while", "during", "been", "being",
+        "can", "could", "would", "should", "roughly", "approximately",
+        "show", "shows", "shown", "model", "claim", "claims", "fact", "facts",
+    }
+    target_terms = {
+        x for x in re.findall(r"[a-z0-9]{3,}", target_text.lower())
+        if x not in stopwords
+    }
+
+    for shot in factual_shots:
+        shot_id = str(shot.get("shot_id", "<unknown>"))
+        ids = shot.get("source_ids", [])
+        if isinstance(ids, str):
+            ids = [ids]
+        if not isinstance(ids, list) or not ids:
+            errors.append(f"{shot_id}: factual_claims exist but source_ids is empty.")
+            continue
+        for source_id in ids:
+            source_id = str(source_id).strip()
+            source = source_records.get(source_id)
+            if not source:
+                errors.append(f"{shot_id}: source_id {source_id!r} is absent from the source registry.")
+                continue
+            source_text = " ".join(
+                str(source.get(k, "") or "")
+                for k in ("title", "name", "headline", "abstract", "summary",
+                          "snippet", "description", "url", "source_url")
+            )
+            source_terms = {
+                x for x in re.findall(r"[a-z0-9]{3,}", source_text.lower())
+                if x not in stopwords
+            }
+            if not (target_terms & source_terms):
+                errors.append(
+                    f"{shot_id}: source {source_id!r} has no meaningful topic-term overlap "
+                    "with the documentary title, question, thesis, or factual claims."
+                )
+    return list(dict.fromkeys(errors))
+
+
+
+research_rejections = []
 eligible = []
 
 for candidate_path in production_candidates:
@@ -565,6 +679,18 @@ for candidate_path in production_candidates:
         candidate_run = load_json(run_path)
         candidate_validation = load_json(validation_path)
         candidate_production = load_json(candidate_path)
+
+        research_errors = validate_research_provenance(
+            candidate_production,
+            candidate_validation,
+            candidate_dir,
+        )
+        if research_errors:
+            research_rejections.append({
+                "production": candidate_path.name,
+                "errors": research_errors,
+            })
+            continue
 
         if (
             candidate_run.get("status") == "phase1_complete"
@@ -584,6 +710,16 @@ for candidate_path in production_candidates:
 
 
 if not eligible:
+    if research_rejections:
+        print("\\nPHASE 1 RESEARCH PROVENANCE: BLOCKED")
+        for rejection in research_rejections:
+            print("Production:", rejection["production"])
+            for issue in rejection["errors"]:
+                print(" -", issue)
+        raise RuntimeError(
+            "No production passed independent research-provenance validation. "
+            "No SDXL model was loaded and no keyframes were generated."
+        )
     raise RuntimeError(
         "No production has both a valid Phase 1 run manifest "
         "and a passing phase1_validation.json."
@@ -935,6 +1071,14 @@ if len(set(shot_orders)) != len(shot_orders):
     )
 
 
+continuity_registry = production.get("continuity_registry", {})
+if not isinstance(continuity_registry, dict):
+    continuity_registry = {}
+production_style_rules = (
+    normalize_rule_list(production.get("visual_style_rules", []))
+    + normalize_rule_list(continuity_registry.get("visual_style_rules", []))
+)
+
 shot_records = {}
 
 for shot in shots:
@@ -992,7 +1136,11 @@ for shot in shots:
         "composition_and_lens": normalize_text(shot.get("composition_and_lens")),
         "camera_plan": normalize_text(shot.get("camera_plan")),
         "lighting_and_atmosphere": normalize_text(shot.get("lighting_and_atmosphere")),
+        "animation_instructions": normalize_text(shot.get("animation_instructions")),
         "continuity_references": shot.get("continuity_references", []),
+        "visual_style_rules": list(dict.fromkeys(
+            production_style_rules + normalize_rule_list(shot.get("visual_style_rules", []))
+        )),
         "descriptions": {
             "START": start_description,
             "MIDDLE": middle_description,
@@ -1058,12 +1206,38 @@ print(
 
 # ------------------------- JOBS + RUN SIGNATURE --------------------
 
-STYLE_SUFFIX = (
-    "Photorealistic scientific documentary image, physically plausible "
-    "astronomical scale, cinematic natural lighting, coherent subject "
-    "identity and camera perspective, realistic surface detail. "
-    "No text, labels, captions, watermark, border, split screen or collage."
+def normalize_rule_list(value):
+    if isinstance(value, str):
+        return [value.strip()] if value.strip() else []
+    if isinstance(value, dict):
+        value = list(value.values())
+    if isinstance(value, list):
+        return [str(x).strip() for x in value if str(x).strip()]
+    return []
+
+
+PROGRESSION_CUES = (
+    "move", "moving", "moves", "approach", "approaches", "recede",
+    "rotate", "rotating", "rotation", "drift", "drifting", "pan",
+    "panning", "dolly", "tracking", "crane", "zoom", "pull back",
+    "push in", "orbit", "expand", "expands", "spread", "spreads",
+    "merge", "merges", "collide", "collision", "cool", "cooling",
+    "solidify", "solidifies", "form", "forming", "reveal", "reveals",
+    "transition", "transforms", "transform", "change", "changes",
+    "shift", "shifts", "eject", "ejects", "spray", "sprays",
+    "flow", "flows", "stream", "streams", "grow", "grows",
+    "shrink", "shrinks", "enter", "enters", "exit", "exits",
+    "cross", "crosses", "strike", "strikes", "impact", "fade",
+    "fades", "rise", "rises", "descend", "descends", "break apart",
 )
+
+
+def progression_expected_for_record(record):
+    value = " ".join(str(record.get(k, "") or "") for k in (
+        "visual_description", "subject_and_action", "camera_plan",
+        "animation_instructions",
+    )).lower()
+    return any(cue in value for cue in PROGRESSION_CUES)
 
 
 def literal_prompt_text(value):
@@ -1159,36 +1333,35 @@ def build_prompt(description, record, stage):
     subject = literal_prompt_text(record.get("subject_and_action", ""))
     camera = literal_prompt_text(record.get("composition_and_lens", ""))
     camera_plan = literal_prompt_text(record.get("camera_plan", ""))
+    animation = literal_prompt_text(record.get("animation_instructions", ""))
     lighting = literal_prompt_text(record.get("lighting_and_atmosphere", ""))
     continuity = record.get("continuity_references", [])
     continuity_text = literal_prompt_text(continuity)
+    style_text = literal_prompt_text(record.get("visual_style_rules", []))
     description = literal_prompt_text(description)
 
     combined = " ".join((
         visual, normalize_text(description), subject,
-        camera, camera_plan, lighting, continuity_text,
+        camera, camera_plan, animation, lighting, continuity_text,
     ))
-
-    # The stage description and single-frame constraint are mandatory.
-    # Content-derived semantic guidance and supporting metadata are optional,
-    # prioritized, and admitted only when both SDXL encoders have capacity.
     required = [
         normalize_text(description),
         "One full-frame continuous image with the described action visible; "
         "no split screen, collage, repeated panels, or tiled grid.",
     ]
-
     optional = semantic_composition_guidance(combined) + [
-        "Literal scientific rendering; do not depict metaphors or analogies as objects",
+        "Maintain recognizable recurring-subject identity across this shot's stages, "
+        "but follow this stage's own action, state, scale, and composition; do not copy "
+        "another stage's framing merely to imitate continuity.",
         ("Shot visual context: " + visual) if visual else "",
         ("Subject and action: " + subject) if subject else "",
         ("Camera framing: " + camera) if camera else "",
-        ("Camera movement or viewpoint intent: " + camera_plan) if camera_plan else "",
+        ("Camera movement intent: " + camera_plan) if camera_plan else "",
+        ("Animation intent: " + animation) if animation else "",
         ("Continuity anchors: " + continuity_text) if continuity_text else "",
+        ("Production visual style: " + style_text) if style_text else "",
         ("Lighting: " + lighting) if lighting else "",
-        STYLE_SUFFIX,
     ]
-
     required_text = ". ".join(x.strip().rstrip(".") for x in required if x.strip())
     optional_text = ". ".join(x.strip().rstrip(".") for x in optional if x.strip())
     return required_text + PROMPT_OPTIONAL_MARKER + optional_text
@@ -1217,12 +1390,15 @@ for shot_id in shot_ids:
             "shot_composition_and_lens": record["composition_and_lens"],
             "shot_camera_plan": record["camera_plan"],
             "shot_lighting_and_atmosphere": record["lighting_and_atmosphere"],
+            "shot_animation_instructions": record["animation_instructions"],
+            "visual_style_rules": record["visual_style_rules"],
+            "progression_expected": progression_expected_for_record(record),
             "continuity_references": record["continuity_references"],
             "original_intermediate_descriptions": record["intermediate_source_descriptions"],
             "original_prompt": prompt,
             "prompt": prompt,
             "seed": BASE_SEED + serial,
-            "filename": f"keyframe_seqv2_{serial:03d}.png",
+            "filename": f"keyframe_seqv3_{serial:03d}.png",
             "status": "PENDING",
             "visual_repair_history": [],
             "generation_attempts": 0,
@@ -1241,11 +1417,11 @@ if len(all_jobs) != EXPECTED_KEYFRAMES:
 # New profile artifacts remain separate from the original independent-T2I run.
 ARTIFACT_START = len(all_jobs) + 1
 
-CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv2_{ARTIFACT_START:03d}.png"
-MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv2_{ARTIFACT_START + 1:03d}.json"
-QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv2_{ARTIFACT_START + 2:03d}.json"
-VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv2_{ARTIFACT_START + 3:03d}.json"
-REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv2_{ARTIFACT_START + 4:03d}.json"
+CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv3_{ARTIFACT_START:03d}.png"
+MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv3_{ARTIFACT_START + 1:03d}.json"
+QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv3_{ARTIFACT_START + 2:03d}.json"
+VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv3_{ARTIFACT_START + 3:03d}.json"
+REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv3_{ARTIFACT_START + 4:03d}.json"
 
 
 production_hash = sha256_file(
@@ -1259,10 +1435,10 @@ run_signature_payload = {
     "generation_profile": GENERATION_PROFILE,
     "prompt_schema_version": PROMPT_SCHEMA_VERSION,
     "conditioning": {
-        "method": "sequential_img2img",
-        "strength": IMG2IMG_STRENGTH,
-        "steps": IMG2IMG_STEPS,
+        "method": "independent_text_to_image_per_stage",
+        "predecessor_image_conditioning": False,
     },
+    "sequence_qc_schema_version": SEQUENCE_QC_SCHEMA_VERSION,
     "width": WIDTH,
     "height": HEIGHT,
     "steps": STEPS,
@@ -1307,7 +1483,8 @@ print("Contact sheet:", CONTACT_SHEET_PATH.name)
 print("Manifest:", MANIFEST_PATH.name)
 print("Gemini model included in run signature: YES")
 print("Generation profile:", GENERATION_PROFILE)
-print("Keyframe conditioning: START text-to-image; MIDDLE/END image-to-image")
+print("Keyframe conditioning: independent text-to-image for START / MIDDLE / END")
+print("Sequence progression QC: explicit and required when motion is described")
 print("Previous baseline images preserved: YES (versioned filenames)")
 
 
@@ -1363,7 +1540,7 @@ def retry_after_seconds(response):
         return None
 
 
-def inspect_gemini_result(result):
+def inspect_gemini_result(result, progression_expected=False):
 
     if not isinstance(result, dict):
         raise ValueError(
@@ -1458,12 +1635,21 @@ def inspect_gemini_result(result):
         result.get("sequence_decision")
         or result.get("overall_decision")
         or result.get("decision")
-        or "PASS"
     )
+    if not sequence_value:
+        raise ValueError(
+            "Gemini omitted explicit sequence_decision; missing decisions never default to PASS."
+        )
+    sequence_decision = normalize_decision(sequence_value)
 
-    sequence_decision = normalize_decision(
-        sequence_value
-    )
+    progression_check = str(result.get("progression_check", "")).strip().upper()
+    if progression_check not in ("PASS", "FAIL", "NOT_REQUIRED"):
+        raise ValueError("Gemini omitted or invalidated progression_check.")
+    progression_notes = str(result.get("progression_notes", "") or "").strip()
+    if progression_expected and progression_check != "PASS":
+        sequence_decision = "REGENERATE"
+    elif not progression_expected and progression_check == "FAIL":
+        sequence_decision = "REGENERATE"
 
     sequence_issues = result.get(
         "sequence_issues",
@@ -1507,17 +1693,20 @@ def inspect_gemini_result(result):
         if stage not in normalized_affected:
             normalized_affected.append(stage)
 
+    if progression_expected and progression_check != "PASS":
+        progression_issue = (
+            "Required visual progression is not confirmed: "
+            + (progression_notes or progression_check)
+        )
+        if progression_issue not in sequence_issues:
+            sequence_issues.append(progression_issue)
     return {
-        "stage_reviews": [
-            review_map[stage]
-            for stage in STAGES
-        ],
+        "stage_reviews": [review_map[stage] for stage in STAGES],
         "sequence_decision": sequence_decision,
-        "sequence_issues": [
-            str(x)
-            for x in sequence_issues
-        ],
+        "sequence_issues": [str(x) for x in sequence_issues],
         "sequence_affected_stages": normalized_affected,
+        "progression_check": progression_check,
+        "progression_notes": progression_notes,
     }
 
 
@@ -1590,25 +1779,29 @@ def gemini_vision_review(
 
     parts = [{
         "text": (
-            "You are the visual QC director for a scientifically "
-            "accurate documentary. Inspect three supplied PNG images "
-            "as a chronological START, MIDDLE, END sequence.\n\n"
+            "You are the visual QC director for this production. Inspect "
+            "three supplied original PNG frames as a chronological START, "
+            "MIDDLE, END sequence.\n\n"
             "Judge every image against its own intended keyframe description "
-            "AND the full shot specification supplied with it. Check exact "
+            "and complete shot specification. Check required subjects, "
             "subject identity, camera angle, framing, spatial positions, "
-            "environment, scale, lighting, scientific plausibility, major "
-            "artifacts, and chronological stage progression. Explicitly "
-            "reject images that depict a different scene or camera view, "
-            "even if they are attractive or scientifically plausible in "
-            "isolation. For space/vacuum shots, reject terrestrial blue sky, "
-            "clouds or atmospheric haze. Reject split screens, collages, "
-            "tunnels/portals when an orbital debris ring is specified, and "
-            "missing Earth/Moon/planet subjects when required. Do not reject "
-            "a compatible dark or dramatic cinematic image merely for style.\n\n"
-            "For every rejected stage, provide a corrected detailed image "
-            "generation prompt. Preserve the intended subject. Do not "
-            "invent unrelated people, animals, buildings, vehicles, "
-            "or objects.\n\n"
+            "environment, scale, lighting, domain plausibility, and artifacts. "
+            "Reject a frame depicting a different scene, subject, viewpoint, "
+            "or state. Follow the supplied production style rules; do not "
+            "impose visual conventions from an unrelated subject or genre.\n\n"
+            "PROGRESSION RULE: when PROGRESSION EXPECTED is YES, compare all "
+            "three stages against their own descriptions and animation plan. "
+            "Required movement, camera change, reveal, interaction, or "
+            "transformation must be visible in the original frame files. "
+            "Tiny pixel/noise differences or cosmetic texture changes do NOT "
+            "count. If the frames retain essentially the same composition "
+            "and state despite a described progression, reject the sequence "
+            "and identify the smallest affected stage set. When NO, do not "
+            "invent movement; similar frames may pass if the shot is genuinely "
+            "static.\n\n"
+            "For every rejected stage, provide a corrected detailed prompt "
+            "that preserves the intended subject and required action. Do not "
+            "add unrelated subjects or objects.\n\n"
             "If the sequence is inconsistent, identify exactly which "
             "stages need regeneration in sequence_affected_stages.\n"
             + (
@@ -1630,10 +1823,16 @@ def gemini_vision_review(
             '"issues":[],"repair_prompt":""}],'
             '"sequence_decision":"PASS",'
             '"sequence_issues":[],'
-            '"sequence_affected_stages":[]'
+            '"sequence_affected_stages":[],'
+            '"progression_check":"PASS",'
+            '"progression_notes":""'
             "}\n"
             "Scores are 0-100. Be strict about description mismatch, "
-            "unrelated content, and severe visual defects."
+            "unrelated content, severe defects, and missing required "
+            "progression. If PROGRESSION EXPECTED is YES, set progression_check "
+            "to PASS only when meaningful progression is visible; otherwise "
+            "set FAIL and identify affected stages. If NO, use NOT_REQUIRED "
+            "unless the descriptions still require visible change."
         )
     }]
 
@@ -1669,6 +1868,12 @@ def gemini_vision_review(
                 f"{item.get('shot_composition_and_lens', '')}\n"
                 f"LIGHTING AND ATMOSPHERE: "
                 f"{item.get('shot_lighting_and_atmosphere', '')}\n"
+                f"ANIMATION INSTRUCTIONS: "
+                f"{item.get('shot_animation_instructions', '')}\n"
+                f"PROGRESSION EXPECTED: "
+                f"{'YES' if item.get('progression_expected') else 'NO'}\n"
+                f"PRODUCTION VISUAL STYLE RULES: "
+                f"{normalize_text(item.get('visual_style_rules', []))}\n"
                 f"INTENDED KEYFRAME DESCRIPTION: "
                 f"{item['original_description']}\n"
                 f"INTERMEDIATE SOURCE DESCRIPTIONS: "
@@ -1771,7 +1976,13 @@ def gemini_vision_review(
                 response_text
             )
 
-            return inspect_gemini_result(parsed)
+            return inspect_gemini_result(
+                parsed,
+                progression_expected=any(
+                    bool(frames[stage].get("progression_expected"))
+                    for stage in STAGES
+                ),
+            )
 
         except GeminiQuotaError:
             raise
@@ -1905,51 +2116,8 @@ def get_pipeline():
     return pipeline
 
 
-def get_image2image_pipeline():
 
-    global image2image_pipeline
-
-    if image2image_pipeline is None:
-        from diffusers import AutoPipelineForImage2Image
-
-        base = get_pipeline()
-        print("Preparing shared SDXL image-to-image pipeline...")
-        image2image_pipeline = AutoPipelineForImage2Image.from_pipe(base)
-        image2image_pipeline.set_progress_bar_config(disable=False)
-
-    return image2image_pipeline
-
-
-def previous_frame_reference(item):
-    stage_index = STAGES.index(item["stage"])
-    if stage_index == 0:
-        return None, None
-
-    previous_stage = STAGES[stage_index - 1]
-    previous_item = jobs_by_shot[item["shot_id"]][previous_stage]
-    previous_path = image_path_for_job(OUTPUT_DIR, previous_item)
-    expected_hash = previous_item.get("sha256")
-    actual_hash = current_image_hash(previous_item)
-
-    if (
-        previous_item.get("status") in (
-            "REPAIR_FAILED",
-            "GENERATION_FAILED",
-            "INTEGRITY_FAIL",
-        )
-        or not expected_hash
-        or actual_hash != expected_hash
-    ):
-        raise RuntimeError(
-            f"Sequential conditioning blocked for {item['shot_id']} "
-            f"{item['stage']}: predecessor {previous_stage} is failed, "
-            "missing, or not hash-verified."
-        )
-
-    return previous_path, actual_hash
-
-
-# ------------------------- PROMPT TOKEN VALIDATION -----------------
+# ------------------------- PROMPT TOKEN VALIDATION# ------------------------- PROMPT TOKEN VALIDATION -----------------
 
 def tokenizer_limit(tokenizer):
 
@@ -2461,15 +2629,11 @@ def generate_one(
     seed,
     attempts,
     operation,
-    strength_override=None,
 ):
-
     last_error = None
     path = image_path_for_job(OUTPUT_DIR, item)
-
     for attempt in range(1, attempts + 1):
         started = time.time()
-
         try:
             base_pipe = get_pipeline()
             safe_prompt, lengths, shortened = shorten_prompt(base_pipe, prompt)
@@ -2478,64 +2642,26 @@ def generate_one(
                 "tokenizer": tokenizer_limit(base_pipe.tokenizer),
                 "tokenizer_2": tokenizer_limit(base_pipe.tokenizer_2),
             }
-
             for name, length in actual_lengths.items():
                 if length > limits[name]:
                     raise RuntimeError(
                         f"{name} prompt length {length} exceeds limit {limits[name]}."
                     )
-
-            reference_path, reference_hash = previous_frame_reference(item)
-            effective_strength = (
-                IMG2IMG_STRENGTH
-                if strength_override is None
-                else float(strength_override)
-            )
-            if not 0.0 < effective_strength <= 1.0:
-                raise ValueError(
-                    f"Invalid adaptive img2img strength: {effective_strength}"
-                )
             generator = torch.Generator(device=DEVICE).manual_seed(int(seed))
-
             with torch.inference_mode():
-                if reference_path is None:
-                    result = base_pipe(
-                        prompt=safe_prompt,
-                        prompt_2=safe_prompt,
-                        width=WIDTH,
-                        height=HEIGHT,
-                        num_inference_steps=STEPS,
-                        guidance_scale=GUIDANCE,
-                        generator=generator,
-                    )
-                    generation_mode = "text_to_image"
-                else:
-                    image_pipe = get_image2image_pipeline()
-                    with Image.open(reference_path) as source_image:
-                        reference_image = source_image.convert("RGB")
-                    result = image_pipe(
-                        prompt=safe_prompt,
-                        prompt_2=safe_prompt,
-                        image=reference_image,
-                        strength=effective_strength,
-                        width=WIDTH,
-                        height=HEIGHT,
-                        num_inference_steps=IMG2IMG_STEPS,
-                        guidance_scale=GUIDANCE,
-                        generator=generator,
-                    )
-                    generation_mode = "image_to_image"
-
-            if (
-                not hasattr(result, "images")
-                or not result.images
-                or result.images[0] is None
-            ):
+                result = base_pipe(
+                    prompt=safe_prompt,
+                    prompt_2=safe_prompt,
+                    width=WIDTH,
+                    height=HEIGHT,
+                    num_inference_steps=STEPS,
+                    guidance_scale=GUIDANCE,
+                    generator=generator,
+                )
+            if not hasattr(result, "images") or not result.images or result.images[0] is None:
                 raise RuntimeError("SDXL returned no image.")
-
             image = result.images[0].convert("RGB")
             image_hash = atomic_image_save(image, path)
-
             return {
                 "success": True,
                 "prompt": safe_prompt,
@@ -2543,30 +2669,23 @@ def generate_one(
                 "prompt_shortened": shortened,
                 "seed": int(seed),
                 "sha256": image_hash,
-                "conditioning_mode": generation_mode,
-                "conditioning_source_sha256": reference_hash,
-                "conditioning_strength": (
-                    effective_strength if reference_path is not None else None
-                ),
+                "conditioning_mode": "independent_text_to_image",
+                "conditioning_source_sha256": None,
+                "conditioning_strength": None,
                 "file_size_bytes": path.stat().st_size,
                 "elapsed_seconds": round(time.time() - started, 3),
                 "attempt": attempt,
             }
-
         except Exception as e:
             last_error = e
             print(
                 f"    {operation} attempt {attempt}/{attempts} failed for "
                 f"{item['filename']}: {str(e)[:220]}"
             )
-            # Prompt-budget failures are deterministic. Repeating the same
-            # unchanged input cannot repair them, so stop rather than waste
-            # the remaining bounded attempts.
             if isinstance(e, PromptBudgetError):
                 break
             if attempt < attempts:
                 time.sleep(min(2 ** attempt, 12))
-
     return {
         "success": False,
         "error": str(last_error),
@@ -2574,40 +2693,7 @@ def generate_one(
     }
 
 
-# Index jobs by shot/stage for predecessor lookup and continuity checks.
-jobs_by_shot = {
-    shot_id: {
-        item["stage"]: item
-        for item in all_jobs
-        if item["shot_id"] == shot_id
-    }
-    for shot_id in shot_ids
-}
-
-# Reuse a downstream image only when its recorded conditioning source
-# still equals the current, verified predecessor hash.
-for shot_id in shot_ids:
-    previous_hash = None
-    chain_valid = True
-    for stage in STAGES:
-        item = jobs_by_shot[shot_id][stage]
-        if item.get("status") == "REUSED_VERIFIED":
-            expected_source = item.get("conditioning_source_sha256")
-            if (
-                not chain_valid
-                or expected_source != previous_hash
-                or current_image_hash(item) != item.get("sha256")
-            ):
-                item["status"] = "PENDING"
-                item.pop("sha256", None)
-                item.pop("reused_from_previous_run", None)
-                chain_valid = False
-                previous_hash = None
-            else:
-                previous_hash = item.get("sha256")
-        else:
-            chain_valid = False
-            previous_hash = None
+# Each stage is generated independently; no predecessor image is supplied.
 
 generation_started = time.time()
 
@@ -2630,8 +2716,6 @@ print(
 if generation_jobs:
     print("\nSDXL MODEL PREPARATION — BEFORE KEYFRAME GENERATION", flush=True)
     get_pipeline()
-    if any(item["stage"] != STAGES[0] for item in generation_jobs):
-        get_image2image_pipeline()
     print(
         "SDXL READY — starting keyframe generation progress now.",
         flush=True,
@@ -2639,7 +2723,7 @@ if generation_jobs:
 
 for item in tqdm(
     generation_jobs,
-    desc="UDE sequential keyframe generation",
+    desc="UDE independent-stage keyframe generation",
     unit="image",
     file=sys.stdout,
 ):
@@ -2744,6 +2828,7 @@ def create_contact_sheet(preliminary=True):
     )
 
     draw = ImageDraw.Draw(sheet)
+    source_frame_hashes = []
 
     try:
         font = ImageFont.truetype(
@@ -2794,11 +2879,17 @@ def create_contact_sheet(preliminary=True):
         if trusted:
 
             with Image.open(path) as im:
-
-                sheet.paste(
-                    im.convert("RGB"),
-                    (x, y),
-                )
+                original_pixels = im.convert("RGB")
+                source_frame_hashes.append({
+                    "filename": item["filename"],
+                    "sha256": item["sha256"],
+                })
+                sheet.paste(original_pixels, (x, y))
+                pasted_pixels = sheet.crop((x, y, x + WIDTH, y + HEIGHT))
+                if pasted_pixels.tobytes() != original_pixels.tobytes():
+                    raise RuntimeError(
+                        f"Contact-sheet cell changed source pixels: {item['filename']}"
+                    )
 
         else:
 
@@ -2847,6 +2938,8 @@ def create_contact_sheet(preliminary=True):
         "label": status_label,
         "preliminary": preliminary,
         "keyframe_count": len(all_jobs),
+        "source_frame_hashes": source_frame_hashes,
+        "source_pixels_preserved": True,
         "columns": columns,
         "rows": rows,
     }
@@ -2921,24 +3014,8 @@ def classify_visual_defect(item, review):
     return "appearance"
 
 
-def adaptive_repair_strength(defect_class, repair_round):
-    """
-    Escalate img2img denoising only for the item currently rejected.
-    Earlier verified frames remain untouched; downstream frames are
-    regenerated only when their conditioning predecessor changes.
-    """
-    level = max(0, int(repair_round))
-    increments = {
-        "composition": 0.16,
-        "subject_identity": 0.16,
-        "continuity": 0.08,
-        "appearance": 0.05,
-    }
-    increment = increments.get(defect_class, increments["appearance"])
-    return min(0.86, IMG2IMG_STRENGTH + increment * level)
 
-
-PROMPT_COMPRESSION_STOPWORDS = frozenset("""
+PROMPT_COMPRESSION_STOPWORDSPROMPT_COMPRESSION_STOPWORDS = frozenset("""
 a an the and or but if then than of to in on at by for with from as is are
 was were be been being this that these those it its they them their there
 which who whom whose while during where when into onto upon about across
@@ -3063,9 +3140,6 @@ def make_repair_prompt(item, review, pipe):
             literal_prompt_text(item.get("shot_visual_description", "")),
         )))
     )
-    context.append(
-        "Literal scientific rendering; no metaphor objects"
-    )
     context.extend([
         ("Shot context: " + literal_prompt_text(item.get("shot_visual_description", "")))
         if item.get("shot_visual_description") else "",
@@ -3075,11 +3149,14 @@ def make_repair_prompt(item, review, pipe):
         if item.get("shot_composition_and_lens") else "",
         ("Viewpoint intent: " + literal_prompt_text(item.get("shot_camera_plan", "")))
         if item.get("shot_camera_plan") else "",
+        ("Animation intent: " + literal_prompt_text(item.get("shot_animation_instructions", "")))
+        if item.get("shot_animation_instructions") else "",
         ("Continuity anchors: " + literal_prompt_text(item.get("continuity_references", [])))
         if item.get("continuity_references") else "",
+        ("Production visual style: " + literal_prompt_text(item.get("visual_style_rules", [])))
+        if item.get("visual_style_rules") else "",
         ("Lighting: " + literal_prompt_text(item.get("shot_lighting_and_atmosphere", "")))
         if item.get("shot_lighting_and_atmosphere") else "",
-        STYLE_SUFFIX,
     ])
 
     item["_repair_prompt_compaction"] = {
@@ -3112,8 +3189,6 @@ def regenerate_one(
             flush=True,
         )
     repair_pipe = get_pipeline()
-    if item["stage"] != STAGES[0]:
-        get_image2image_pipeline()
     print("SDXL ready for repair prompt validation.", flush=True)
 
     try:
@@ -3146,10 +3221,6 @@ def regenerate_one(
         return False
 
     defect_class = classify_visual_defect(item, review)
-    repair_strength = adaptive_repair_strength(
-        defect_class,
-        repair_round,
-    )
 
     seed = (
         BASE_SEED
@@ -3164,9 +3235,6 @@ def regenerate_one(
         seed=seed,
         attempts=MAX_REPAIR_ATTEMPTS,
         operation="REPAIR",
-        strength_override=(
-            repair_strength if item["stage"] != STAGES[0] else None
-        ),
     )
 
     attempts_used = (
@@ -3189,9 +3257,7 @@ def regenerate_one(
             "old_prompt": old_prompt,
             "issues": review.get("issues", []),
             "defect_class": defect_class,
-            "requested_img2img_strength": (
-                repair_strength if item["stage"] != STAGES[0] else None
-            ),
+            "generation_mode": "independent_text_to_image",
             "attempts": result["attempts"],
             "status": "REPAIR_FAILED",
             "error": result["error"],
@@ -3219,10 +3285,7 @@ def regenerate_one(
         "score_before_repair": review.get("score"),
         "issues": review.get("issues", []),
         "defect_class": defect_class,
-        "requested_img2img_strength": (
-            repair_strength if item["stage"] != STAGES[0] else None
-        ),
-        "effective_conditioning_strength": result["conditioning_strength"],
+        "generation_mode": result["conditioning_mode"],
         "elapsed_seconds": result["elapsed_seconds"],
         "attempts": result["attempt"],
         "status": "GENERATED_AND_HASH_VERIFIED_PENDING_REINSPECTION",
@@ -3248,7 +3311,7 @@ def regenerate_one(
         f"    REPAIRED {item['serial']:03d} | "
         f"{item['shot_id']} | {item['stage']} | "
         f"class={defect_class} | "
-        f"strength={result['conditioning_strength']} | "
+        f"mode=independent_text_to_image | "
         f"{result['elapsed_seconds']:.1f}s"
     )
 
@@ -3688,6 +3751,8 @@ for shot_number, shot_id in enumerate(
                 review["sequence_issues"],
             "sequence_affected_stages":
                 review["sequence_affected_stages"],
+            "progression_check": review.get("progression_check"),
+            "progression_notes": review.get("progression_notes"),
             "sequence_localization_retried":
                 sequence_localization_retried,
         })
@@ -3742,26 +3807,9 @@ for shot_number, shot_id in enumerate(
 
             break
 
-        # Sequential image conditioning creates a dependency chain:
-        # if START changes, MIDDLE and END must be reconditioned; if
-        # MIDDLE changes, END must be reconditioned. Regenerate only the
-        # rejected stage and its downstream dependent suffix.
-        if rejected:
-            earliest_index = min(STAGES.index(stage) for stage in rejected)
-            for dependent_stage in STAGES[earliest_index:]:
-                if dependent_stage not in rejected:
-                    rejected.append(dependent_stage)
-                    inherited = dict(review_map[dependent_stage])
-                    inherited["issues"] = list(inherited.get("issues", [])) + [
-                        "Regenerated because an earlier conditioned keyframe changed; "
-                        "preserve continuity with the newly regenerated predecessor."
-                    ]
-                    inherited["repair_prompt"] = (
-                        "Continue the same scene, camera perspective, subject identity "
-                        "and spatial layout from the newly regenerated preceding frame."
-                    )
-                    review_map[dependent_stage] = inherited
-
+        # Independent stage generation has no predecessor dependency.
+        # Preserve valid frames and repair only stages explicitly rejected
+        # by per-frame or sequence-level visual QC.
         rejected = [stage for stage in STAGES if stage in rejected]
         repair_failures_this_round = []
 
@@ -4059,6 +4107,7 @@ persisted_jobs = [
 manifest = {
     "project": "UDE",
     "phase": "2A",
+    "cell_version": CELL_VERSION,
     "status": (
         "visual_qc_passed"
         if qc_pass
@@ -4088,17 +4137,9 @@ manifest = {
         "guidance_scale": GUIDANCE,
         "generation_profile": GENERATION_PROFILE,
         "prompt_schema_version": PROMPT_SCHEMA_VERSION,
-        "conditioning_method": "sequential_img2img",
-        "img2img_strength": IMG2IMG_STRENGTH,
-        "img2img_steps": IMG2IMG_STEPS,
-        "adaptive_repair_strength": {
-            "composition": 0.16,
-            "subject_identity": 0.16,
-            "continuity": 0.08,
-            "appearance": 0.05,
-            "maximum": 0.86,
-            "policy": "content-classified, bounded img2img escalation",
-        },
+        "conditioning_method": "independent_text_to_image_per_stage",
+        "predecessor_image_conditioning": False,
+        "sequence_qc_schema_version": SEQUENCE_QC_SCHEMA_VERSION,
         "prompt_budget_policy": (
             "mandatory stage intent and repair correction are preserved; "
             "optional context is greedily admitted only when both CLIP "
@@ -4147,6 +4188,7 @@ manifest = {
 visual_report = {
     "project": "UDE",
     "phase": "2A",
+    "cell_version": CELL_VERSION,
     "status": "PASS" if qc_pass else "REPAIR_REQUIRED",
     "created_at": utc_now(),
     "run_signature": RUN_SIGNATURE,
@@ -4195,6 +4237,7 @@ visual_report = {
 repair_report = {
     "project": "UDE",
     "phase": "2A",
+    "cell_version": CELL_VERSION,
     "created_at": utc_now(),
     "run_signature": RUN_SIGNATURE,
     "total_repair_events": len(repair_events),
@@ -4244,6 +4287,42 @@ repair_report = {
             "prevention_check": "Verify BLOCKED is visibly distinct from PASS and require downstream stages to read phase2a_approval.json and proceed only when status is PASS.",
             "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
         },
+        {
+            "key": "UDE-P2A-SEQUENCE-002",
+            "title": "Sequential image conditioning suppressed required frame progression",
+            "cause": "MIDDLE and END were generated from the preceding image, carrying its composition forward and limiting effective denoising in a four-step SDXL-Turbo run.",
+            "wrong_assumption": "Sequential conditioning was assumed to preserve identity without restricting stage-specific composition, action, and state changes.",
+            "correction": "Generate all three stages independently from their own descriptions, with shared production-provided identity/style anchors; repair only rejected stages.",
+            "prevention_check": "Record independent text-to-image mode for each stage and require explicit progression QC whenever animation or camera instructions describe change.",
+            "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+        },
+        {
+            "key": "UDE-P2A-SEQUENCE-003",
+            "title": "Missing sequence decision could silently become PASS",
+            "cause": "The Gemini parser defaulted an omitted sequence_decision to PASS.",
+            "wrong_assumption": "A missing overall decision was treated as implicit acceptance.",
+            "correction": "Require explicit sequence_decision and progression_check values; malformed responses remain QC_PENDING.",
+            "prevention_check": "Test missing, malformed, FAIL, and NOT_REQUIRED progression responses before accepting a shot.",
+            "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+        },
+        {
+            "key": "UDE-P2A-STYLE-001",
+            "title": "Global astronomy style suffix contaminated unrelated documentary subjects",
+            "cause": "A fixed astronomy/space-documentary style suffix was appended to every keyframe prompt.",
+            "wrong_assumption": "A style preset suitable for one test documentary was assumed to suit all subjects.",
+            "correction": "Use only style rules supplied by the current production and shot; inject no subject-specific global style.",
+            "prevention_check": "Inspect prompts for unrelated production topics and ensure no topic-specific style appears unless the production supplies it.",
+            "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+        },
+        {
+            "key": "UDE-P1-PROVENANCE-002",
+            "title": "Phase 1 research status passed despite irrelevant sources and missing claim provenance",
+            "cause": "The production reported external research retrieved although no source registry existed and every factual shot had empty source_ids.",
+            "wrong_assumption": "A generic phase1_validation.valid flag and research_status string were treated as sufficient evidence of relevant research.",
+            "correction": "Cell 2A now blocks factual productions unless Phase 1 provides a passing research_validation object, a source registry, and topic-relevant source IDs for each factual shot. The Phase 1 source itself was not in the audited repository and was not edited.",
+            "prevention_check": "Verify every factual claim maps to a source record and source metadata overlaps the documentary title, question, thesis, or claim content before keyframe generation.",
+            "status": "GUARD_IMPLEMENTED_PHASE1_SOURCE_NOT_UPDATED",
+        },
     ],
     "events": repair_events,
 }
@@ -4252,6 +4331,7 @@ repair_report = {
 qc_report = {
     "project": "UDE",
     "phase": "2A",
+    "cell_version": CELL_VERSION,
     "status": "PASS" if qc_pass else "REPAIR_REQUIRED",
     "created_at": utc_now(),
     "run_signature": RUN_SIGNATURE,
@@ -4442,7 +4522,7 @@ atomic_json(
     {
         "project": "UDE",
         "phase": "2A",
-        "cell_version": "2.5.1",
+        "cell_version": CELL_VERSION,
         "created_at": utc_now(),
         "run_signature": RUN_SIGNATURE,
         "status": "PASS" if final_approval else "BLOCKED",
