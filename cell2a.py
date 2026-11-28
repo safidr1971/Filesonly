@@ -71,7 +71,7 @@ GENERATION_PROFILE = "sdxl_turbo_sequential_img2img_adaptive_v3"
 IMG2IMG_STRENGTH = 0.48
 IMG2IMG_STEPS = 4
 PROMPT_SCHEMA_VERSION = "content_adaptive_prompt_repair_v3"
-PROMPT_OPTIONAL_MARKER = "\\n[OPTIONAL_CONTEXT]\\n"
+PROMPT_OPTIONAL_MARKER = "\n[OPTIONAL_CONTEXT]\n"
 PROMPT_AVOIDANCE_TERMS = (
     "blue terrestrial sky, clouds in vacuum, atmospheric haze in space, "
     "daylight desert sky, split screen, collage, border, frame, watermark, "
@@ -2046,10 +2046,10 @@ def shorten_prompt(pipe, prompt):
         )
 
     selected = required_text
-    shortened = bool(optional_text.strip())
+    shortened = False
     optional_clauses = [
         clause.strip()
-        for clause in re.split(r"(?<=[.!?])\\s+", optional_text.strip())
+        for clause in re.split(r"(?<=[.!?])\s+", optional_text.strip())
         if clause.strip()
     ]
 
@@ -2058,6 +2058,8 @@ def shorten_prompt(pipe, prompt):
         ok, _ = fits(proposal)
         if ok:
             selected = proposal
+        else:
+            shortened = True
 
     final_valid, final_lengths = fits(selected)
     if not final_valid:
@@ -2915,26 +2917,25 @@ def make_repair_prompt(item, review):
     )
     suggested = normalize_text(review.get("repair_prompt", ""))
 
-    # Critical content is deliberately short and placed before optional
-    # context: the exact stage intent and the visual defect correction.
+    # The exact stage intent and the primary Gemini correction are mandatory.
+    # Additional issue detail and shot metadata remain optional under the
+    # measured two-encoder token budget.
+    primary_correction = suggested or issue_text
     required = [
         normalize_text(item.get("original_description", "")),
     ]
-    correction_parts = []
-    if issue_text:
-        correction_parts.append("Observed defect: " + issue_text)
-    if suggested:
-        correction_parts.append("Required correction: " + suggested)
-    if correction_parts:
-        required.append(" ".join(correction_parts))
-
+    if primary_correction:
+        required.append("Required visual correction: " + primary_correction)
     required.append(
-        "One full-frame continuous image. Correct the stated defect while "
-        "preserving the described subject, action, and scientific meaning. "
-        "No grid, repeated panels, collage, split screen, text, or watermark."
+        "One full-frame continuous composition; preserve the described "
+        "subject, action, and scientific meaning."
     )
 
-    context = [
+    context = []
+    if suggested and issue_text and issue_text != suggested:
+        context.append("Additional observed issues: " + issue_text)
+
+    context.extend([
         ("Shot context: " + normalize_text(item.get("shot_visual_description", "")))
         if item.get("shot_visual_description") else "",
         ("Subject and action: " + normalize_text(item.get("shot_subject_and_action", "")))
@@ -2954,7 +2955,7 @@ def make_repair_prompt(item, review):
             normalize_text(item.get("shot_visual_description", "")),
         ))),
         STYLE_SUFFIX,
-    ]
+    ])
 
     required_text = ". ".join(
         x.strip().rstrip(".") for x in required if x.strip()
@@ -2963,7 +2964,6 @@ def make_repair_prompt(item, review):
         x.strip().rstrip(".") for x in context if x.strip()
     )
     return required_text + PROMPT_OPTIONAL_MARKER + optional_text
-
 
 def regenerate_one(
     item,
@@ -2993,7 +2993,9 @@ def regenerate_one(
         seed=seed,
         attempts=MAX_REPAIR_ATTEMPTS,
         operation="REPAIR",
-        strength_override=repair_strength,
+        strength_override=(
+            repair_strength if item["stage"] != STAGES[0] else None
+        ),
     )
 
     attempts_used = (
@@ -3016,7 +3018,9 @@ def regenerate_one(
             "old_prompt": old_prompt,
             "issues": review.get("issues", []),
             "defect_class": defect_class,
-            "requested_img2img_strength": repair_strength,
+            "requested_img2img_strength": (
+                repair_strength if item["stage"] != STAGES[0] else None
+            ),
             "attempts": result["attempts"],
             "status": "REPAIR_FAILED",
             "error": result["error"],
@@ -3043,7 +3047,9 @@ def regenerate_one(
         "score_before_repair": review.get("score"),
         "issues": review.get("issues", []),
         "defect_class": defect_class,
-        "requested_img2img_strength": repair_strength,
+        "requested_img2img_strength": (
+            repair_strength if item["stage"] != STAGES[0] else None
+        ),
         "effective_conditioning_strength": result["conditioning_strength"],
         "elapsed_seconds": result["elapsed_seconds"],
         "attempts": result["attempt"],
