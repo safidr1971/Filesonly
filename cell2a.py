@@ -4789,6 +4789,257 @@ except Exception as e:
     )
 
 
+# ------------------------- SHARED MEMORY PERSISTENCE ----------------
+MEMORY_SYNC_ERRORS = []
+MEMORY_SYNC_REPORT = None
+
+
+def _record_memory_verified_artifact(
+    artifact_id,
+    artifact_path,
+    expected_sha256=None,
+    metadata=None,
+):
+    artifact_path = Path(artifact_path).resolve()
+    if not artifact_path.is_file():
+        raise FileNotFoundError(
+            f"Memory artifact verification target is missing: {artifact_path}"
+        )
+
+    actual_sha256 = sha256_file(artifact_path)
+    if expected_sha256 and actual_sha256 != expected_sha256:
+        raise RuntimeError(
+            f"Memory artifact hash mismatch for {artifact_id}."
+        )
+
+    return record_phase2a_memory_event(
+        "artifact_verified",
+        {
+            "artifact_id": str(artifact_id),
+            "status": "VERIFIED",
+            "metadata": metadata or {},
+        },
+        entity_id=str(artifact_id),
+        evidence={
+            "path": str(artifact_path),
+            "sha256": actual_sha256,
+            "verification": "Cell 2A independent SHA-256 readback",
+        },
+        actor="verifier",
+    )
+
+
+def sync_phase2a_memory():
+    """
+    Mirror the completed Phase 2A audit trail into shared production memory.
+    Existing checkpoint/manifests remain the detailed recovery artifacts.
+    """
+    # Model-originated reviews are stored as unverified observations.
+    for shot_result in shot_results:
+        shot_id = str(shot_result.get("shot_id", ""))
+        for round_index, inspection in enumerate(
+            shot_result.get("inspection_rounds", []),
+            start=1,
+        ):
+            observation = {
+                "shot_id": shot_id,
+                "inspection_round": round_index,
+                "stage_reviews": inspection.get("stage_reviews", []),
+                "sequence_decision": inspection.get("sequence_decision"),
+                "sequence_issues": inspection.get("sequence_issues", []),
+                "sequence_affected_stages": inspection.get(
+                    "sequence_affected_stages", []
+                ),
+                "progression_check": inspection.get("progression_check"),
+                "progression_notes": inspection.get("progression_notes"),
+                "source": "Gemini visual QC",
+                "certainty": "unverified_ai_observation",
+            }
+            record_phase2a_memory_event(
+                "ai_observation",
+                observation,
+                entity_id=shot_id or None,
+                actor="ai",
+            )
+
+    # Confirmed execution failures are separate from AI suggestions.
+    for index, failure in enumerate(generation_failures, start=1):
+        payload = {
+            "failure_kind": "keyframe_generation",
+            "run_signature": RUN_SIGNATURE,
+            "record": failure,
+        }
+        record_phase2a_memory_event(
+            "failure_recorded",
+            payload,
+            entity_id=str(failure.get("shot_id") or "") or None,
+        )
+
+    for index, failure in enumerate(qc_failures, start=1):
+        payload = {
+            "failure_kind": "visual_qc_or_inspection",
+            "run_signature": RUN_SIGNATURE,
+            "record": failure,
+            "visual_rejection_confirmed": failure.get(
+                "visual_rejection_confirmed"
+            ),
+        }
+        record_phase2a_memory_event(
+            "failure_recorded",
+            payload,
+            entity_id=str(failure.get("shot_id") or "") or None,
+        )
+
+    # Preserve every repair attempt, including failed and blocked attempts.
+    for repair in repair_events:
+        payload = {
+            "run_signature": RUN_SIGNATURE,
+            "record": repair,
+        }
+        record_phase2a_memory_event(
+            "repair_attempt_recorded",
+            payload,
+            entity_id=str(repair.get("shot_id") or "") or None,
+        )
+
+    # The program's final per-shot state is distinct from the model's review.
+    for shot_result in shot_results:
+        shot_id = str(shot_result.get("shot_id", ""))
+        shot_state = {
+            "run_signature": RUN_SIGNATURE,
+            "final_status": shot_result.get("final_status"),
+            "unresolved_stages": shot_result.get("unresolved_stages", []),
+            "final_image_hashes": shot_result.get("final_image_hashes", {}),
+            "inspection_round_count": len(
+                shot_result.get("inspection_rounds", [])
+            ),
+            "qc_pending_reason": shot_result.get("qc_pending_reason"),
+            "completed_at": shot_result.get("completed_at"),
+        }
+        record_phase2a_memory_event(
+            "shot_state_recorded",
+            shot_state,
+            entity_id=shot_id or None,
+        )
+
+    # Store image status for every planned keyframe; verify only actual PASS
+    # images. A valid PNG/hash is not itself a visual-QC approval.
+    for check in final_image_checks:
+        image_path = OUTPUT_DIR / check["filename"]
+        asset_payload = {
+            "run_signature": RUN_SIGNATURE,
+            "serial": check["serial"],
+            "shot_id": check["shot_id"],
+            "stage": check["stage"],
+            "status": (
+                "INTEGRITY_VERIFIED"
+                if check["valid_png"] and check["sha256_match"]
+                else "INTEGRITY_FAIL"
+            ),
+            "visual_qc_status": next(
+                (
+                    result.get("final_status")
+                    for result in shot_results
+                    if result.get("shot_id") == check["shot_id"]
+                ),
+                "NOT_REVIEWED",
+            ),
+        }
+        record_phase2a_memory_event(
+            "asset_state_recorded",
+            asset_payload,
+            entity_id=f"keyframe:{check['serial']:03d}",
+            evidence={
+                "path": str(image_path),
+                "sha256": check.get("sha256"),
+            } if check.get("sha256") else {},
+        )
+
+        if check["valid_png"] and check["sha256_match"]:
+            _record_memory_verified_artifact(
+                f"keyframe:{check['serial']:03d}",
+                image_path,
+                expected_sha256=check["sha256"],
+                metadata={
+                    "shot_id": check["shot_id"],
+                    "stage": check["stage"],
+                    "serial": check["serial"],
+                    "run_signature": RUN_SIGNATURE,
+                },
+            )
+
+    if contact_pass:
+        _record_memory_verified_artifact(
+            f"contact_sheet:{RUN_SIGNATURE[:16]}",
+            CONTACT_SHEET_PATH,
+            expected_sha256=contact_info.get("sha256"),
+            metadata={"run_signature": RUN_SIGNATURE},
+        )
+
+    # Reports are verified as a group only after their independent readback
+    # and internal consistency checks have passed.
+    if report_readback_pass:
+        for artifact_id, artifact_path in (
+            (f"manifest:{RUN_SIGNATURE[:16]}", MANIFEST_PATH),
+            (f"qc_report:{RUN_SIGNATURE[:16]}", QC_REPORT_PATH),
+            (f"visual_qc:{RUN_SIGNATURE[:16]}", VISUAL_QC_PATH),
+            (f"repair_log:{RUN_SIGNATURE[:16]}", REPAIR_LOG_PATH),
+            (f"checkpoint:{RUN_SIGNATURE[:16]}", CHECKPOINT_PATH),
+        ):
+            _record_memory_verified_artifact(
+                artifact_id,
+                artifact_path,
+                metadata={"run_signature": RUN_SIGNATURE},
+            )
+
+    record_phase2a_memory_event(
+        "phase_state_recorded",
+        {
+            "status": "QC_PASSED_AWAITING_APPROVAL" if qc_pass else "BLOCKED",
+            "run_signature": RUN_SIGNATURE,
+            "cell_version": CELL_VERSION,
+            "qc_pass": bool(qc_pass),
+            "report_readback_pass": bool(report_readback_pass),
+            "verified_keyframes": verified_count,
+            "expected_keyframes": EXPECTED_KEYFRAMES,
+            "passed_shots": passed_shots,
+            "expected_shots": EXPECTED_SHOTS,
+            "pending_shots": pending_shots,
+            "unresolved_shots": unresolved_shots,
+        },
+    )
+
+    integrity = MEMORY.verify_integrity()
+    if integrity.get("status") != "PASS":
+        raise RuntimeError(
+            "Shared memory integrity did not pass after Phase 2A sync: "
+            + json.dumps(integrity, ensure_ascii=False)
+        )
+
+    return {
+        "status": "PASS",
+        "manager_version": MEMORY_MANAGER_VERSION_EXPECTED,
+        "event_count": integrity.get("event_count"),
+        "last_event_hash": integrity.get("last_event_hash"),
+        "integrity": integrity,
+    }
+
+
+try:
+    MEMORY_SYNC_REPORT = sync_phase2a_memory()
+    MEMORY_SYNC_PASS = True
+except Exception as memory_error:
+    MEMORY_SYNC_PASS = False
+    MEMORY_SYNC_ERRORS.append(str(memory_error))
+    print(
+        "\nSHARED MEMORY SYNC FAILED — Phase 2A approval will be BLOCKED:",
+        str(memory_error),
+        flush=True,
+    )
+
+
+
+
 # ------------------------- FINAL APPROVAL GATE ----------------------
 
 final_approval = bool(
@@ -4801,30 +5052,90 @@ final_approval = bool(
     and len(final_image_checks) == EXPECTED_KEYFRAMES
     and verified_count == EXPECTED_KEYFRAMES
     and passed_shots == EXPECTED_SHOTS
+    and MEMORY_SYNC_PASS
 )
 
 # Persist the approval decision independently of notebook exception state.
 # Downstream stages must require status == PASS and video_generation_permitted.
 APPROVAL_PATH = OUTPUT_DIR / "phase2a_approval.json"
-atomic_json(
-    APPROVAL_PATH,
-    {
-        "project": "UDE",
-        "phase": "2A",
-        "cell_version": CELL_VERSION,
-        "created_at": utc_now(),
-        "run_signature": RUN_SIGNATURE,
-        "status": "PASS" if final_approval else "BLOCKED",
-        "approved": bool(final_approval),
-        "video_generation_permitted": bool(final_approval),
-        "pending_shots": pending_shots,
-        "unresolved_shots": unresolved_shots,
-        "verified_keyframes": verified_count,
-        "expected_keyframes": EXPECTED_KEYFRAMES,
-        "passed_shots": passed_shots,
-        "expected_shots": EXPECTED_SHOTS,
-    },
-)
+approval_payload = {
+    "project": "UDE",
+    "phase": "2A",
+    "cell_version": CELL_VERSION,
+    "created_at": utc_now(),
+    "run_signature": RUN_SIGNATURE,
+    "status": "PASS" if final_approval else "BLOCKED",
+    "approved": bool(final_approval),
+    "video_generation_permitted": bool(final_approval),
+    "pending_shots": pending_shots,
+    "unresolved_shots": unresolved_shots,
+    "verified_keyframes": verified_count,
+    "expected_keyframes": EXPECTED_KEYFRAMES,
+    "passed_shots": passed_shots,
+    "expected_shots": EXPECTED_SHOTS,
+    "memory_manager_version": MEMORY_MANAGER_VERSION_EXPECTED,
+    "memory_sync_status": "PASS" if MEMORY_SYNC_PASS else "FAIL",
+    "memory_event_count": (
+        MEMORY_SYNC_REPORT.get("event_count")
+        if MEMORY_SYNC_REPORT else None
+    ),
+    "memory_sync_errors": MEMORY_SYNC_ERRORS,
+}
+atomic_json(APPROVAL_PATH, approval_payload)
+
+# The approval event is recorded only after the approval JSON exists and its
+# bytes have been independently hashed. A failed memory approval write
+# downgrades the file to BLOCKED; it can never leave a stale PASS behind.
+try:
+    approval_sha256 = sha256_file(APPROVAL_PATH)
+    record_phase2a_memory_event(
+        "approval_recorded",
+        {
+            "status": "PASS" if final_approval else "BLOCKED",
+            "approved": bool(final_approval),
+            "details": {
+                "run_signature": RUN_SIGNATURE,
+                "cell_version": CELL_VERSION,
+                "memory_sync_status": (
+                    "PASS" if MEMORY_SYNC_PASS else "FAIL"
+                ),
+            },
+        },
+        entity_id="phase2a",
+        evidence={
+            "approval_path": str(APPROVAL_PATH),
+            "approval_sha256": approval_sha256,
+            "qc_report_path": str(QC_REPORT_PATH),
+            "qc_report_sha256": sha256_file(QC_REPORT_PATH),
+            "manifest_path": str(MANIFEST_PATH),
+            "manifest_sha256": sha256_file(MANIFEST_PATH),
+        },
+        actor="verifier",
+    )
+    MEMORY_FINAL_INTEGRITY = MEMORY.verify_integrity()
+    if MEMORY_FINAL_INTEGRITY.get("status") != "PASS":
+        raise RuntimeError(
+            "Final memory integrity verification did not pass: "
+            + json.dumps(MEMORY_FINAL_INTEGRITY, ensure_ascii=False)
+        )
+except Exception as memory_approval_error:
+    MEMORY_SYNC_PASS = False
+    final_approval = False
+    MEMORY_SYNC_ERRORS.append(str(memory_approval_error))
+    approval_payload.update({
+        "status": "BLOCKED",
+        "approved": False,
+        "video_generation_permitted": False,
+        "memory_sync_status": "FAIL",
+        "memory_sync_errors": MEMORY_SYNC_ERRORS,
+        "memory_approval_error": str(memory_approval_error),
+    })
+    atomic_json(APPROVAL_PATH, approval_payload)
+    print(
+        "MEMORY APPROVAL RECORD FAILED — approval downgraded to BLOCKED:",
+        str(memory_approval_error),
+        flush=True,
+    )
 
 
 # ------------------------- CLEANUP ---------------------------------
@@ -4941,6 +5252,14 @@ print("Visual QC:", VISUAL_QC_PATH)
 print("Repair log:", REPAIR_LOG_PATH)
 print("Checkpoint:", CHECKPOINT_PATH)
 print("Phase 2A approval:", APPROVAL_PATH)
+print("Shared memory sync:", "PASS" if MEMORY_SYNC_PASS else "FAIL")
+print("Shared memory event log:", MEMORY.event_log_path)
+print(
+    "Shared memory final integrity:",
+    MEMORY_FINAL_INTEGRITY.get("status", "NOT_VERIFIED")
+    if "MEMORY_FINAL_INTEGRITY" in globals()
+    else "NOT_VERIFIED",
+)
 
 print("\nVIDEO GENERATION: NOT CALLED")
 print("LTX INITIALIZATION: NOT PERFORMED")
