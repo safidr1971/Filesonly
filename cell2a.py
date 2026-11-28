@@ -1,7 +1,7 @@
 
 # ================================================================
 # UDE — CELL 2A / PHASE 2A
-# CELL VERSION: 2.5.3
+# CELL VERSION: 2.5.4
 # DYNAMIC KEYFRAME GENERATION + GEMINI VISUAL QC + DYNAMIC REPAIR
 # ================================================================
 # COMPLETE REPLACEMENT — NO CELL 2B
@@ -71,7 +71,7 @@ BASE_SEED = 20361123
 
 GENERATION_PROFILE = "sdxl_turbo_independent_stage_t2i_sequence_qc_v5"
 PROMPT_SCHEMA_VERSION = "content_adaptive_independent_stage_v5"
-SEQUENCE_QC_SCHEMA_VERSION = "explicit_stage_progression_q3"
+SEQUENCE_QC_SCHEMA_VERSION = "explicit_stage_progression_q4"
 PROMPT_OPTIONAL_MARKER = "\n[OPTIONAL_CONTEXT]\n"
 
 # IMPORTANT:
@@ -89,9 +89,9 @@ MAX_GEMINI_ATTEMPTS = 4
 GEMINI_TIMEOUT = 120
 MIN_ACCEPTABLE_SCORE = 60
 
-CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv4.json"
+CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv5.json"
 
-CELL_VERSION = "2.5.3"
+CELL_VERSION = "2.5.4"
 CELL_STARTED = time.time()
 
 
@@ -1422,7 +1422,7 @@ for shot_id in shot_ids:
             "original_prompt": prompt,
             "prompt": prompt,
             "seed": BASE_SEED + serial,
-            "filename": f"keyframe_seqv4_{serial:03d}.png",
+            "filename": f"keyframe_seqv5_{serial:03d}.png",
             "status": "PENDING",
             "visual_repair_history": [],
             "generation_attempts": 0,
@@ -1441,11 +1441,11 @@ if len(all_jobs) != EXPECTED_KEYFRAMES:
 # New independent-stage artifacts remain separate from all earlier sequential runs.
 ARTIFACT_START = len(all_jobs) + 1
 
-CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv4_{ARTIFACT_START:03d}.png"
-MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv4_{ARTIFACT_START + 1:03d}.json"
-QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv4_{ARTIFACT_START + 2:03d}.json"
-VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv4_{ARTIFACT_START + 3:03d}.json"
-REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv4_{ARTIFACT_START + 4:03d}.json"
+CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv5_{ARTIFACT_START:03d}.png"
+MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv5_{ARTIFACT_START + 1:03d}.json"
+QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv5_{ARTIFACT_START + 2:03d}.json"
+VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv5_{ARTIFACT_START + 3:03d}.json"
+REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv5_{ARTIFACT_START + 4:03d}.json"
 
 
 production_hash = sha256_file(
@@ -2035,7 +2035,6 @@ def gemini_vision_review(
 # ------------------------- SDXL PIPELINE ---------------------------
 
 pipeline = None
-image2image_pipeline = None
 
 
 def load_sdxl_pipeline():
@@ -2734,7 +2733,7 @@ print(
     len(all_jobs) - len(generation_jobs),
 )
 
-# Prepare every pipeline required by the pending jobs BEFORE creating the
+# Prepare the single SDXL text-to-image pipeline BEFORE creating the
 # keyframe progress bar. This prevents model download/load time from appearing
 # as a stationary or misleading 0/N generation bar.
 if generation_jobs:
@@ -2815,10 +2814,6 @@ print(
 
 
 # ------------------------- RELEASE SDXL BEFORE GEMINI QC ------------
-
-if image2image_pipeline is not None:
-    del image2image_pipeline
-    image2image_pipeline = None
 
 if pipeline is not None:
     del pipeline
@@ -3837,8 +3832,8 @@ for shot_number, shot_id in enumerate(
         rejected = [stage for stage in STAGES if stage in rejected]
         repair_failures_this_round = []
 
-        # Rebuild the affected suffix in chronological order. Each frame
-        # automatically conditions on the latest hash-verified predecessor.
+        # Rebuild only the explicitly rejected stages. Every repaired stage
+        # is independently generated from its own description and anchors.
         for stage in rejected:
 
             success = regenerate_one(
@@ -4298,8 +4293,8 @@ repair_report = {
             "title": "Keyframe progress appeared before SDXL preparation completed",
             "cause": "The tqdm bar was constructed before lazy model loading inside the first generation job, and notebook stdout/stderr rendering made the sequence appear reversed.",
             "wrong_assumption": "Creating the keyframe bar before loading the model was an accurate representation of generation progress.",
-            "correction": "Prepare the required SDXL text-to-image and image-to-image pipelines first, then create the keyframe bar on the same output stream.",
-            "prevention_check": "The keyframe progress bar must not exist until all pipelines needed by pending jobs report READY.",
+            "correction": "Prepare the SDXL text-to-image pipeline first, then create the keyframe bar on the same output stream.",
+            "prevention_check": "The keyframe progress bar must not exist until the text-to-image pipeline reports READY.",
             "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
         },
         {
