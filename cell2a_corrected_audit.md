@@ -6,6 +6,7 @@
 - Original source: `cell2a.txt` — left untouched.
 - Generation profile: `sdxl_turbo_sequential_img2img_v2`
 - Prompt schema: `shot-first-composition-v2`
+- Latest corrected source Git blob SHA: `643a8e1fd972cefaf1214b881013dba83ef86c05`
 
 ## Why this revision exists
 The 24-frame contact sheet showed major production-specification mismatches: incorrect subjects, incorrect camera/framing, loss of required Earth/Theia/Moon elements, orbital debris rings rendered as tunnel graphics, a split-screen artifact, and inconsistent lunar surface/cutaway imagery. The prior source generated all three frames independently with text-to-image, used a generic suffix, and did not pass negative-prompt conditioning or predecessor images.
