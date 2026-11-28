@@ -4965,6 +4965,7 @@ def sync_phase2a_memory():
                     "stage": check["stage"],
                     "serial": check["serial"],
                     "run_signature": RUN_SIGNATURE,
+                    "integrity_verified_not_visual_approval": True,
                 },
             )
 
@@ -5130,6 +5131,39 @@ except Exception as memory_approval_error:
         "memory_sync_errors": MEMORY_SYNC_ERRORS,
         "memory_approval_error": str(memory_approval_error),
     })
+    atomic_json(APPROVAL_PATH, approval_payload)
+
+    # Best-effort append-only reconciliation: if a PASS event was appended
+    # before a later integrity check failed, record a newer BLOCKED decision.
+    try:
+        blocked_sha256 = sha256_file(APPROVAL_PATH)
+        record_phase2a_memory_event(
+            "approval_recorded",
+            {
+                "status": "BLOCKED",
+                "approved": False,
+                "details": {
+                    "run_signature": RUN_SIGNATURE,
+                    "cell_version": CELL_VERSION,
+                    "memory_sync_status": "FAIL",
+                    "reason": "Final memory approval recording/integrity failed.",
+                },
+            },
+            entity_id="phase2a",
+            evidence={
+                "approval_path": str(APPROVAL_PATH),
+                "approval_sha256": blocked_sha256,
+            },
+            actor="verifier",
+        )
+        MEMORY_FINAL_INTEGRITY = MEMORY.verify_integrity()
+    except Exception as blocked_event_error:
+        MEMORY_SYNC_ERRORS.append(
+            "Could not append the final BLOCKED reconciliation event: "
+            + str(blocked_event_error)
+        )
+
+    approval_payload["memory_sync_errors"] = MEMORY_SYNC_ERRORS
     atomic_json(APPROVAL_PATH, approval_payload)
     print(
         "MEMORY APPROVAL RECORD FAILED — approval downgraded to BLOCKED:",
