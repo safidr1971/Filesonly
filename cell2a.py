@@ -1116,8 +1116,8 @@ def semantic_composition_guidance(text):
         )
 
     debris_cues = (
-        "debris field", "debris ring", "orbital debris", "ejecta",
-        "orbiting fragments", "rocky debris",
+        "debris field", "debris ring", "ring of debris", "orbital debris",
+        "ejecta", "orbiting fragments", "rocky debris",
     )
     if any(term in value for term in debris_cues):
         guidance.append(
@@ -1140,8 +1140,8 @@ def semantic_composition_guidance(text):
         )
 
     space_cues = (
-        "space", "orbital", "vacuum", "lunar", "moon", "planet",
-        "earth", "asteroid", "protoplanet", "star",
+        "space", "orbit", "orbital", "vacuum", "celestial",
+        "astronomical", "interplanetary", "planetary",
     )
     if any(term in value for term in space_cues):
         guidance.append(
