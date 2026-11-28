@@ -148,7 +148,7 @@ The manager records the decision; it does not replace the phase's QC or approval
 Run in Kaggle or a compatible Python 3.10+ environment:
 
 ```bash
-python -m py_compile ude_memory_manager.py
+python -m py_compile ude_memory_manager.py cell2a.py
 python ude_memory_manager.py
 ```
 
