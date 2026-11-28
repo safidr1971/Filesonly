@@ -2779,9 +2779,20 @@ def make_repair_prompt(item, review):
             "Specific repair guidance: " + suggested if suggested else "",
         ) if x
     )
+
+    # Keep the shot subject and exact stage description first, then place
+    # Gemini's correction before optional camera/style detail so CLIP's
+    # 77-token window does not discard the actual repair instruction.
+    primary = ". ".join(
+        x for x in (
+            str(item.get("shot_visual_description", "")).strip(),
+            str(item.get("original_description", "")).strip(),
+        ) if x
+    )
     return (
-        base_prompt
+        primary
         + (". " + correction if correction else "")
+        + ". " + base_prompt
         + ". Preserve the intended subject, spatial layout, camera framing "
           "and scientific meaning. No unrelated objects, split screen, "
           "collage, text, watermark or border."
