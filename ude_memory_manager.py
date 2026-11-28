@@ -1,6 +1,6 @@
 """
 UDE Shared Memory Manager
-Version: 1.0.4
+Version: 1.0.5
 
 A dependency-free, restart-safe memory foundation for UDE phases 1, 2A, 2B and 3.
 
@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 
-MEMORY_MANAGER_VERSION = "1.0.4"
+MEMORY_MANAGER_VERSION = "1.0.5"
 SCHEMA_VERSION = "1.0.0"
 
 PHASES = {"phase1", "phase2a", "phase2b", "phase3", "system"}
@@ -472,6 +472,135 @@ class UDEMemoryManager:
                 self._rebuild_materialized_state()
 
         return event_base
+
+    def record_events(
+        self,
+        event_specs: Iterable[Dict[str, Any]],
+    ) -> List[Dict[str, Any]]:
+        """
+        Append a batch of events with one log read, one fsync and one
+        materialized-state rebuild. Deterministic event IDs make retries
+        idempotent; a conflicting reuse of an ID is rejected.
+        """
+        specs = list(event_specs)
+        if not specs:
+            return []
+
+        prepared: List[Dict[str, Any]] = []
+        for index, spec in enumerate(specs, start=1):
+            if not isinstance(spec, dict):
+                raise MemoryValidationError(
+                    f"Batch event {index} must be a dictionary."
+                )
+
+            event_type = spec.get("event_type")
+            phase = spec.get("phase")
+            payload = spec.get("payload")
+            entity_id = spec.get("entity_id")
+            evidence = spec.get("evidence")
+            actor = spec.get("actor", "system")
+            event_id = str(spec.get("event_id") or uuid.uuid4())
+
+            self._validate_event(
+                event_type,
+                phase,
+                payload,
+                evidence,
+                actor,
+            )
+
+            if not event_id.strip():
+                raise MemoryValidationError(
+                    f"Batch event {index} has a blank event_id."
+                )
+
+            prepared.append({
+                "event_type": event_type,
+                "phase": phase,
+                "payload": payload,
+                "entity_id": (
+                    str(entity_id) if entity_id is not None else None
+                ),
+                "evidence": evidence or {},
+                "actor": actor,
+                "event_id": event_id,
+            })
+
+        results: List[Dict[str, Any]] = []
+
+        with self._thread_lock:
+            with _exclusive_file_lock(self.lock_path):
+                existing_events = self._read_and_verify_events()
+                existing_by_id = {
+                    event["event_id"]: event
+                    for event in existing_events
+                }
+
+                previous_hash = (
+                    existing_events[-1]["event_hash"]
+                    if existing_events else ZERO_HASH
+                )
+                next_sequence = len(existing_events) + 1
+                new_events: List[Dict[str, Any]] = []
+
+                for spec in prepared:
+                    event_id = spec["event_id"]
+                    existing = existing_by_id.get(event_id)
+
+                    if existing is not None:
+                        same_request = (
+                            existing.get("event_type") == spec["event_type"]
+                            and existing.get("phase") == spec["phase"]
+                            and existing.get("entity_id") == spec["entity_id"]
+                            and existing.get("actor") == spec["actor"]
+                            and existing.get("payload") == spec["payload"]
+                            and existing.get("evidence", {}) == spec["evidence"]
+                        )
+                        if not same_request:
+                            raise MemoryValidationError(
+                                "event_id already exists with different event content."
+                            )
+                        results.append(existing)
+                        continue
+
+                    event = {
+                        "sequence": next_sequence,
+                        "event_id": event_id,
+                        "timestamp": utc_now(),
+                        "project": "UDE",
+                        "production_id": self.production_id,
+                        "phase": spec["phase"],
+                        "entity_id": spec["entity_id"],
+                        "event_type": spec["event_type"],
+                        "actor": spec["actor"],
+                        "payload": spec["payload"],
+                        "evidence": spec["evidence"],
+                        "previous_hash": previous_hash,
+                    }
+                    event["event_hash"] = _sha256_text(
+                        _canonical_json(event)
+                    )
+
+                    new_events.append(event)
+                    results.append(event)
+                    existing_by_id[event_id] = event
+                    previous_hash = event["event_hash"]
+                    next_sequence += 1
+
+                if new_events:
+                    encoded = "".join(
+                        _canonical_json(event) + "\n"
+                        for event in new_events
+                    ).encode("utf-8")
+
+                    with open(self.event_log_path, "ab") as handle:
+                        handle.write(encoded)
+                        handle.flush()
+                        os.fsync(handle.fileno())
+
+                    self._rebuild_materialized_state()
+
+        return results
 
     def record_ai_suggestions(
         self,
@@ -947,6 +1076,72 @@ def self_test() -> Dict[str, Any]:
         else:
             raise AssertionError("Conflicting event_id reuse was accepted.")
 
+        batch_specs = [
+            {
+                "event_type": "failure_recorded",
+                "phase": "phase2a",
+                "entity_id": "shot_batch",
+                "payload": {"failure_kind": "batch_test", "status": "RECORDED"},
+                "actor": "system",
+                "event_id": "batch-failure-001",
+            },
+            {
+                "event_type": "repair_attempt_recorded",
+                "phase": "phase2a",
+                "entity_id": "shot_batch",
+                "payload": {"stage": "MIDDLE", "status": "REPAIRED"},
+                "actor": "system",
+                "event_id": "batch-repair-001",
+            },
+            {
+                "event_type": "ai_observation",
+                "phase": "phase2a",
+                "entity_id": "shot_batch",
+                "payload": {"observation": "Unverified test observation."},
+                "actor": "ai",
+                "event_id": "batch-ai-observation-001",
+            },
+            {
+                "event_type": "shot_state_recorded",
+                "phase": "phase2a",
+                "entity_id": "shot_batch",
+                "payload": {"final_status": "PASS"},
+                "actor": "system",
+                "event_id": "batch-shot-state-001",
+            },
+            {
+                "event_type": "asset_state_recorded",
+                "phase": "phase2a",
+                "entity_id": "keyframe:001",
+                "payload": {"status": "INTEGRITY_VERIFIED"},
+                "actor": "system",
+                "event_id": "batch-asset-state-001",
+            },
+        ]
+        batch_result = manager.record_events(batch_specs)
+        assert len(batch_result) == len(batch_specs)
+        assert [
+            event["sequence"] for event in batch_result
+        ] == list(range(3, 3 + len(batch_specs)))
+
+        replayed_batch = manager.record_events(batch_specs)
+        assert [
+            event["sequence"] for event in replayed_batch
+        ] == [
+            event["sequence"] for event in batch_result
+        ]
+
+        try:
+            conflicting_batch = [dict(batch_specs[0])]
+            conflicting_batch[0]["payload"] = {
+                "failure_kind": "different_payload"
+            }
+            manager.record_events(conflicting_batch)
+        except MemoryValidationError:
+            pass
+        else:
+            raise AssertionError("Conflicting batch event replay was accepted.")
+
         manager.record_event(
             "failure_recorded",
             phase="phase2a",
@@ -1008,7 +1203,7 @@ def self_test() -> Dict[str, Any]:
         context = manager.get_context(phase="phase2a", entity_id="shot_test")
 
         assert report["status"] == "PASS", report
-        assert report["event_count"] == 6, report
+        assert report["event_count"] == 11, report
         assert len(context["failures"]) == 1, context
         assert len(context["ai_suggestions"]) == 1, context
         assert context["execution"]["approvals"]["phase2a"]["payload"]["status"] == "BLOCKED"
@@ -1050,6 +1245,7 @@ def self_test() -> Dict[str, Any]:
                 "event_append_and_hash_chain",
                 "confirmed_fact_requires_evidence",
                 "event_id_idempotency_and_conflict_detection",
+                "batch_append_idempotency_and_conflict_detection",
                 "failure_persistence",
                 "AI_suggestion_is_unverified",
                 "approval_requires_verifier",
