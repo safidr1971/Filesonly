@@ -71,7 +71,7 @@ GENERATION_PROFILE = "sdxl_turbo_sequential_img2img_v2"
 IMG2IMG_STRENGTH = 0.48
 IMG2IMG_STEPS = 4
 PROMPT_SCHEMA_VERSION = "shot-first-composition-v2"
-NEGATIVE_VISUAL_CONSTRAINTS = (
+PROMPT_AVOIDANCE_TERMS = (
     "blue terrestrial sky, clouds in vacuum, atmospheric haze in space, "
     "daylight desert sky, split screen, collage, border, frame, watermark, "
     "captions, labels, text, tunnel, portal, iris, concentric graphic, "
@@ -1130,7 +1130,7 @@ def build_prompt(description, record, stage):
     if lighting:
         parts.append("Lighting: " + lighting)
 
-    parts.extend([STYLE_SUFFIX, "Avoid: " + NEGATIVE_VISUAL_CONSTRAINTS])
+    parts.extend([STYLE_SUFFIX, "Avoid: " + PROMPT_AVOIDANCE_TERMS])
     return ". ".join(
         str(x).strip().rstrip(".") for x in parts if str(x).strip()
     ) + "."
@@ -1203,7 +1203,7 @@ run_signature_payload = {
         "method": "sequential_img2img",
         "strength": IMG2IMG_STRENGTH,
         "steps": IMG2IMG_STEPS,
-        "negative_visual_constraints": NEGATIVE_VISUAL_CONSTRAINTS,
+        "prompt_avoidance_terms": PROMPT_AVOIDANCE_TERMS,
     },
     "width": WIDTH,
     "height": HEIGHT,
@@ -3774,7 +3774,7 @@ manifest = {
         "conditioning_method": "sequential_img2img",
         "img2img_strength": IMG2IMG_STRENGTH,
         "img2img_steps": IMG2IMG_STEPS,
-        "negative_visual_constraints": NEGATIVE_VISUAL_CONSTRAINTS,
+        "prompt_avoidance_terms": PROMPT_AVOIDANCE_TERMS,
         "dtype": str(DTYPE),
         "base_seed": BASE_SEED,
         "max_generation_attempts":
