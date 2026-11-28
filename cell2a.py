@@ -1,7 +1,7 @@
 
 # ================================================================
 # UDE — CELL 2A / PHASE 2A
-# CELL VERSION: 2.5.4
+# CELL VERSION: 2.5.5
 # DYNAMIC KEYFRAME GENERATION + GEMINI VISUAL QC + DYNAMIC REPAIR
 # ================================================================
 # COMPLETE REPLACEMENT — NO CELL 2B
@@ -71,7 +71,7 @@ BASE_SEED = 20361123
 
 GENERATION_PROFILE = "sdxl_turbo_independent_stage_t2i_sequence_qc_v5"
 PROMPT_SCHEMA_VERSION = "content_adaptive_independent_stage_v5"
-SEQUENCE_QC_SCHEMA_VERSION = "explicit_stage_progression_q4"
+SEQUENCE_QC_SCHEMA_VERSION = "explicit_stage_progression_q5"
 PROMPT_OPTIONAL_MARKER = "\n[OPTIONAL_CONTEXT]\n"
 
 # IMPORTANT:
@@ -89,9 +89,9 @@ MAX_GEMINI_ATTEMPTS = 4
 GEMINI_TIMEOUT = 120
 MIN_ACCEPTABLE_SCORE = 60
 
-CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv5.json"
+CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv6.json"
 
-CELL_VERSION = "2.5.4"
+CELL_VERSION = "2.5.5"
 CELL_STARTED = time.time()
 
 
@@ -611,12 +611,10 @@ def validate_research_provenance(candidate_production, candidate_validation, can
     if not source_records:
         errors.append("No source registry with source IDs and metadata was found.")
 
-    target_text = " ".join(
+    base_target_text = " ".join(
         str(candidate_production.get(k, "") or "")
         for k in ("documentary_title", "logline", "central_question", "thesis_or_core_message")
     )
-    for shot in factual_shots:
-        target_text += " " + " ".join(str(x) for x in shot.get("factual_claims", []) if x)
 
     stopwords = {
         "the", "and", "for", "with", "from", "that", "this", "were", "was",
@@ -625,13 +623,15 @@ def validate_research_provenance(candidate_production, candidate_validation, can
         "can", "could", "would", "should", "roughly", "approximately",
         "show", "shows", "shown", "model", "claim", "claims", "fact", "facts",
     }
-    target_terms = {
-        x for x in re.findall(r"[a-z0-9]{3,}", target_text.lower())
-        if x not in stopwords
-    }
-
     for shot in factual_shots:
         shot_id = str(shot.get("shot_id", "<unknown>"))
+        shot_target_text = base_target_text + " " + " ".join(
+            str(x) for x in shot.get("factual_claims", []) if x
+        )
+        target_terms = {
+            x for x in re.findall(r"[a-z0-9]{3,}", shot_target_text.lower())
+            if x not in stopwords
+        }
         ids = shot.get("source_ids", [])
         if isinstance(ids, str):
             ids = [ids]
@@ -1229,10 +1229,17 @@ PROGRESSION_CUES = (
     "shrink", "shrinks", "enter", "enters", "exit", "exits",
     "cross", "crosses", "strike", "strikes", "fade", "fades",
     "rise", "rises", "descend", "descends", "break apart",
-    "spew", "spews", "fuse", "fuses", "melt", "melts", "crack",
-    "cracks", "dissolve", "dissolves", "scatter", "scatters",
-    "unfold", "unfolds", "open", "opens", "close", "closes",
-    "increase", "increases", "decrease", "decreases",
+    "spew", "spews", "spewing", "fuse", "fuses", "fusing",
+    "melt", "melts", "melting", "crack", "cracks", "dissolve",
+    "dissolves", "scatter", "scatters", "unfold", "unfolds",
+    "open", "opens", "close", "closes", "increase", "increases",
+    "decrease", "decreases", "bumping", "bump", "bumps",
+    "merging", "tumbling", "tumbles", "orbits", "rotates",
+    "turn", "turns", "turning", "spin", "spins", "spinning",
+    "pulls back", "approaching", "receding", "fall", "falls",
+    "falling", "float", "floats", "floating", "roll", "rolls",
+    "rolling", "pulses", "pulsing", "flares", "flickers",
+    "burns", "burning", "peels", "peeling", "crumbling",
 )
 
 
@@ -1255,6 +1262,12 @@ def progression_expected_for_record(record):
         r"\bremains? stationary\b",
         r"\bremains? still\b",
         r"\bno subject movement\b",
+        r"\bdoes not move\b",
+        r"\bdoesn't move\b",
+        r"\bdo not move\b",
+        r"\bnot moving\b",
+        r"\bnot in motion\b",
+        r"\bno movement at all\b",
     ):
         value = re.sub(pattern, " ", value)
 
@@ -1422,7 +1435,7 @@ for shot_id in shot_ids:
             "original_prompt": prompt,
             "prompt": prompt,
             "seed": BASE_SEED + serial,
-            "filename": f"keyframe_seqv5_{serial:03d}.png",
+            "filename": f"keyframe_seqv6_{serial:03d}.png",
             "status": "PENDING",
             "visual_repair_history": [],
             "generation_attempts": 0,
@@ -1441,11 +1454,11 @@ if len(all_jobs) != EXPECTED_KEYFRAMES:
 # New independent-stage artifacts remain separate from all earlier sequential runs.
 ARTIFACT_START = len(all_jobs) + 1
 
-CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv5_{ARTIFACT_START:03d}.png"
-MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv5_{ARTIFACT_START + 1:03d}.json"
-QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv5_{ARTIFACT_START + 2:03d}.json"
-VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv5_{ARTIFACT_START + 3:03d}.json"
-REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv5_{ARTIFACT_START + 4:03d}.json"
+CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv6_{ARTIFACT_START:03d}.png"
+MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv6_{ARTIFACT_START + 1:03d}.json"
+QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv6_{ARTIFACT_START + 2:03d}.json"
+VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv6_{ARTIFACT_START + 3:03d}.json"
+REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv6_{ARTIFACT_START + 4:03d}.json"
 
 
 production_hash = sha256_file(
@@ -2958,7 +2971,9 @@ def create_contact_sheet(preliminary=True):
         "preliminary": preliminary,
         "keyframe_count": len(all_jobs),
         "source_frame_hashes": source_frame_hashes,
-        "source_pixels_preserved": True,
+        "source_pixels_preserved": (
+            len(source_frame_hashes) == len(all_jobs)
+        ),
         "columns": columns,
         "rows": rows,
     }
