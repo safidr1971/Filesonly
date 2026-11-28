@@ -3,7 +3,7 @@
 ## Current implementation
 
 - Module: `ude_memory_manager.py`
-- Manager version: `1.0.4`
+- Manager version: `1.0.5`
 - Schema version: `1.0.0`
 - Branch: `feature/ude-shared-memory-v1`
 - Runtime status: manager self-test passed in Kaggle; Python 3.11 compilation of both the manager and integrated Cell 2A passed in GitHub Actions. A full Cell 2A Kaggle run with SDXL/Gemini is still pending.
@@ -165,23 +165,23 @@ Expected output is JSON with `"status": "PASS"`. The self-test uses a temporary 
 - **Prevention check:** The self-test closes and reopens the workspace without passing a production ID, then verifies that the ID is recovered from the event log.
 
 
-## Cell 2A integration — version 2.5.8
+## Cell 2A integration — version 2.5.9
 
-The feature branch's `cell2a.py` is now version `2.5.8`. This is an additive memory integration; it does not change SDXL generation settings, Gemini QC thresholds, retry limits, or the existing visual approval rules.
+The feature branch's `cell2a.py` is now version `2.5.9`. This is an additive memory integration; it does not change SDXL generation settings, Gemini QC thresholds, retry limits, or the existing visual approval rules.
 
-1. Before SDXL initialization, Cell 2A downloads the manager from the immutable commit `cda01a7ad265420da1bdd2aca768492297dd0ecc`, verifies the declared manager version, initializes memory under the selected production directory, and validates recovery/integrity.
+1. Before SDXL initialization, Cell 2A downloads manager v1.0.5 from immutable commit `38f3a730734489833bacc89ce729bee3abfe6d6f`, verifies the declared manager version, initializes memory under the selected production directory, and validates recovery/integrity.
 2. The production ID comes from `production_id`, `documentary_id`, or `id` in the selected production JSON, falling back to the production folder name.
 3. Earlier failures, repair outcomes and AI observations for the same shot are retrieved as optional context when building a later repair prompt. Historical AI observations are labelled unverified and cannot override the current shot specification or current visual evidence.
-4. At the end of Phase 2A, Gemini observations are stored as AI observations; generation/QC failures, repair attempts and final shot states are stored as execution events.
+4. At the end of Phase 2A, Gemini observations are stored as AI observations; generation/QC failures, repair attempts and final shot states are stored as execution events. These records are submitted through the manager's batch API, which validates the batch and rebuilds the materialized memory state once.
 5. Keyframe files, contact sheet and reports are stored as verified artifacts only after the relevant file/hash/readback checks. Keyframe integrity verification is explicitly not treated as visual approval.
 6. The final Phase 2A approval now also requires successful memory synchronization and a passing memory integrity check. If the memory write or final approval record fails, the approval file is downgraded to `BLOCKED`.
 
 ### Cell 2A validation status
 
-- Python 3.11 compile: PASS in GitHub Actions.
-- Memory manager self-test: PASS in GitHub Actions and Kaggle.
-- Full Cell 2A Kaggle execution: NOT YET RUN after v2.5.8.
-- SDXL inference and visual quality: NOT YET VERIFIED for v2.5.8.
+- Python 3.11 compile of manager v1.0.5 and Cell 2A v2.5.9: PASS in GitHub Actions.
+- Memory manager v1.0.5 self-test: PASS in GitHub Actions. The earlier v1.0.4 self-test also passed in Kaggle; v1.0.5 Kaggle test is still pending.
+- Full Cell 2A Kaggle execution: NOT YET RUN after v2.5.9.
+- SDXL inference and visual quality: NOT YET VERIFIED for v2.5.9.
 - Gemini QC and repair behavior with historical memory context: NOT YET VERIFIED in a production run.
 
 ## Integration boundaries
