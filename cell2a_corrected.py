@@ -61,11 +61,22 @@ PROJECT_ROOT = Path("/kaggle/working/UDE_DOCUMENTARIES")
 
 IMAGE_MODEL = "stabilityai/sdxl-turbo"
 WIDTH, HEIGHT = 512, 512
-STEPS = 2
+STEPS = 4
 GUIDANCE = 0.0
 DEVICE = "cuda:0"
 DTYPE = torch.float16
 BASE_SEED = 20361123
+
+GENERATION_PROFILE = "sdxl_turbo_sequential_img2img_v2"
+IMG2IMG_STRENGTH = 0.48
+IMG2IMG_STEPS = 4
+PROMPT_SCHEMA_VERSION = "shot-first-composition-v2"
+NEGATIVE_VISUAL_CONSTRAINTS = (
+    "blue terrestrial sky, clouds in vacuum, atmospheric haze in space, "
+    "daylight desert sky, split screen, collage, border, frame, watermark, "
+    "captions, labels, text, tunnel, portal, iris, concentric graphic, "
+    "flat map, top-down map, unrelated landscape"
+)
 
 # IMPORTANT:
 # No fixed chapter, scene, shot, or keyframe counts here.
@@ -82,7 +93,7 @@ MAX_GEMINI_ATTEMPTS = 4
 GEMINI_TIMEOUT = 120
 MIN_ACCEPTABLE_SCORE = 60
 
-CHECKPOINT_PATH_NAME = "phase2a_checkpoint.json"
+CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv2.json"
 
 CELL_STARTED = time.time()
 
@@ -979,6 +990,12 @@ for shot in shots:
         "order": int(shot["_ude_order"]),
         "scene_id": shot.get("scene_id"),
         "chapter_id": shot.get("chapter_id"),
+        "visual_description": normalize_text(shot.get("visual_description")),
+        "subject_and_action": normalize_text(shot.get("subject_and_action")),
+        "composition_and_lens": normalize_text(shot.get("composition_and_lens")),
+        "camera_plan": normalize_text(shot.get("camera_plan")),
+        "lighting_and_atmosphere": normalize_text(shot.get("lighting_and_atmosphere")),
+        "continuity_references": shot.get("continuity_references", []),
         "descriptions": {
             "START": start_description,
             "MIDDLE": middle_description,
@@ -1045,31 +1062,74 @@ print(
 # ------------------------- JOBS + RUN SIGNATURE --------------------
 
 STYLE_SUFFIX = (
-    "Scientific documentary still, cinematic composition, "
-    "physically plausible astronomical environment, realistic "
-    "lighting, detailed textures, coherent scale, high visual clarity. "
-    "No text, no captions, no watermark, no borders."
+    "Photorealistic scientific documentary image, physically plausible "
+    "astronomical scale, cinematic natural lighting, coherent subject "
+    "identity and camera perspective, realistic surface detail. "
+    "No text, labels, captions, watermark, border, split screen or collage."
 )
 
 
-def build_prompt(description):
-    return f"{description.strip()}. {STYLE_SUFFIX}"
+def build_prompt(description, record, stage):
+    visual = record.get("visual_description", "")
+    subject = record.get("subject_and_action", "")
+    camera = record.get("composition_and_lens", "")
+    lighting = record.get("lighting_and_atmosphere", "")
+    combined = " ".join([visual, description, subject, camera, lighting]).lower()
+
+    # Subject and intended frame are first. Semantic composition rules
+    # are added only when supported by the production description.
+    parts = [visual, description]
+
+    if any(x in combined for x in (
+        "debris ring", "orbital ring", "encircled", "ring around earth"
+    )):
+        parts.append(
+            "Complete spherical Earth clearly visible, with one continuous "
+            "glowing rocky debris band orbiting and encircling Earth; "
+            "not a tunnel, portal, iris or concentric graphic."
+        )
+
+    if any(x in combined for x in (
+        "cutaway", "cross-section", "cross section", "iron core",
+        "mantle", "internal layered structure"
+    )):
+        parts.append(
+            "Unmistakable three-dimensional spherical scientific cutaway: "
+            "small dense metallic iron core at center, thick mantle, thin "
+            "outer crust, all layers exposed in one continuous globe; "
+            "not an intact sphere, split screen or flat map."
+        )
+
+    if any(x in combined for x in (
+        "space", "orbital", "vacuum", "lunar", "moon", "planet", "earth"
+    )):
+        parts.append(
+            "Surrounding vacuum is deep black space; no terrestrial blue sky, "
+            "clouds or atmospheric haze in the space background."
+        )
+
+    if camera:
+        parts.append("Camera and framing: " + camera)
+    if subject:
+        parts.append("Physical action: " + subject)
+    if lighting:
+        parts.append("Lighting: " + lighting)
+
+    parts.extend([STYLE_SUFFIX, "Avoid: " + NEGATIVE_VISUAL_CONSTRAINTS])
+    return ". ".join(
+        str(x).strip().rstrip(".") for x in parts if str(x).strip()
+    ) + "."
 
 
 all_jobs = []
 serial = 0
 
 for shot_id in shot_ids:
-
     record = shot_records[shot_id]
-
     for stage in STAGES:
-
         serial += 1
-
         description = record["descriptions"][stage]
-        prompt = build_prompt(description)
-
+        prompt = build_prompt(description, record, stage)
         all_jobs.append({
             "serial": serial,
             "shot_id": shot_id,
@@ -1078,16 +1138,22 @@ for shot_id in shot_ids:
             "chapter_id": record["chapter_id"],
             "stage": stage,
             "original_description": description,
-            "original_intermediate_descriptions":
-                record["intermediate_source_descriptions"],
+            "shot_visual_description": record["visual_description"],
+            "shot_subject_and_action": record["subject_and_action"],
+            "shot_composition_and_lens": record["composition_and_lens"],
+            "shot_camera_plan": record["camera_plan"],
+            "shot_lighting_and_atmosphere": record["lighting_and_atmosphere"],
+            "continuity_references": record["continuity_references"],
+            "original_intermediate_descriptions": record["intermediate_source_descriptions"],
             "original_prompt": prompt,
             "prompt": prompt,
             "seed": BASE_SEED + serial,
-            "filename": f"keyframe_{serial:03d}.png",
+            "filename": f"keyframe_seqv2_{serial:03d}.png",
             "status": "PENDING",
             "visual_repair_history": [],
             "generation_attempts": 0,
             "repair_attempts_total": 0,
+            "conditioning_source_sha256": None,
         })
 
 
@@ -1098,36 +1164,14 @@ if len(all_jobs) != EXPECTED_KEYFRAMES:
     )
 
 
-# Artifact numbering follows the actual keyframe count.
-# For 45 keyframes:
-#   keyframe_001.png ... keyframe_045.png
-#   contact_sheet_046.png
-#   manifest_047.json
-#   qc_report_048.json
-#   visual_qc_049.json
-#   repair_log_050.json
-
+# New profile artifacts remain separate from the original independent-T2I run.
 ARTIFACT_START = len(all_jobs) + 1
 
-CONTACT_SHEET_PATH = OUTPUT_DIR / (
-    f"contact_sheet_{ARTIFACT_START:03d}.png"
-)
-
-MANIFEST_PATH = OUTPUT_DIR / (
-    f"manifest_{ARTIFACT_START + 1:03d}.json"
-)
-
-QC_REPORT_PATH = OUTPUT_DIR / (
-    f"qc_report_{ARTIFACT_START + 2:03d}.json"
-)
-
-VISUAL_QC_PATH = OUTPUT_DIR / (
-    f"visual_qc_{ARTIFACT_START + 3:03d}.json"
-)
-
-REPAIR_LOG_PATH = OUTPUT_DIR / (
-    f"repair_log_{ARTIFACT_START + 4:03d}.json"
-)
+CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv2_{ARTIFACT_START:03d}.png"
+MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv2_{ARTIFACT_START + 1:03d}.json"
+QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv2_{ARTIFACT_START + 2:03d}.json"
+VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv2_{ARTIFACT_START + 3:03d}.json"
+REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv2_{ARTIFACT_START + 4:03d}.json"
 
 
 production_hash = sha256_file(
@@ -1138,6 +1182,14 @@ run_signature_payload = {
     "production_sha256": production_hash,
     "image_model": IMAGE_MODEL,
     "gemini_model": GEMINI_MODEL,
+    "generation_profile": GENERATION_PROFILE,
+    "prompt_schema_version": PROMPT_SCHEMA_VERSION,
+    "conditioning": {
+        "method": "sequential_img2img",
+        "strength": IMG2IMG_STRENGTH,
+        "steps": IMG2IMG_STEPS,
+        "negative_visual_constraints": NEGATIVE_VISUAL_CONSTRAINTS,
+    },
     "width": WIDTH,
     "height": HEIGHT,
     "steps": STEPS,
@@ -1181,6 +1233,9 @@ print("Dynamic keyframe jobs:", len(all_jobs))
 print("Contact sheet:", CONTACT_SHEET_PATH.name)
 print("Manifest:", MANIFEST_PATH.name)
 print("Gemini model included in run signature: YES")
+print("Generation profile:", GENERATION_PROFILE)
+print("Keyframe conditioning: START text-to-image; MIDDLE/END image-to-image")
+print("Previous baseline images preserved: YES (versioned filenames)")
 
 
 # ------------------------- GEMINI CLIENT ---------------------------
@@ -1802,11 +1857,19 @@ def prompt_token_lengths(pipe, prompt):
                 f"SDXL missing {name}."
             )
 
-        encoded = tokenizer(
-            prompt,
-            truncation=False,
-            add_special_tokens=True,
-        )
+        try:
+            encoded = tokenizer(
+                prompt,
+                truncation=False,
+                add_special_tokens=True,
+                verbose=False,
+            )
+        except TypeError:
+            encoded = tokenizer(
+                prompt,
+                truncation=False,
+                add_special_tokens=True,
+            )
 
         lengths[name] = len(
             encoded["input_ids"]
@@ -1818,120 +1881,62 @@ def prompt_token_lengths(pipe, prompt):
 def shorten_prompt(pipe, prompt):
 
     candidate = str(prompt).strip()
-
-    tokenizers = [
-        pipe.tokenizer,
-        pipe.tokenizer_2,
-    ]
-
-    limits = [
-        tokenizer_limit(tokenizer)
-        for tokenizer in tokenizers
-    ]
+    tokenizers = [pipe.tokenizer, pipe.tokenizer_2]
+    limits = [tokenizer_limit(tokenizer) for tokenizer in tokenizers]
 
     def fits(value):
-
-        lengths = prompt_token_lengths(
-            pipe,
-            value,
-        )
-
+        lengths = prompt_token_lengths(pipe, value)
         return (
             all(
                 lengths[name] <= limits[index]
-                for index, name in enumerate(
-                    ("tokenizer", "tokenizer_2")
-                )
+                for index, name in enumerate(("tokenizer", "tokenizer_2"))
             ),
             lengths,
         )
 
-    is_valid, lengths = fits(candidate)
-
-    if is_valid:
+    valid, lengths = fits(candidate)
+    if valid:
         return candidate, lengths, False
 
-    removable = [
-        " No text, no captions, no watermark, no borders.",
-        " high visual clarity.",
-        " detailed textures, coherent scale,",
-        " realistic lighting,",
-        " physically plausible astronomical environment,",
-        " cinematic composition,",
-        " Scientific documentary still,",
-    ]
-
-    for fragment in removable:
-
-        candidate = candidate.replace(
-            fragment,
-            "",
-        ).strip()
-
-        is_valid, lengths = fits(candidate)
-
-        if is_valid:
-            return candidate, lengths, True
-
-    truncated_candidates = []
-
-    for tokenizer, limit in zip(
-        tokenizers,
-        limits,
-    ):
-
+    # Preserve the front of the prompt: shot subject, intended frame,
+    # special geometry, camera and lighting precede stylistic tail text.
+    candidates = []
+    for tokenizer, limit in zip(tokenizers, limits):
         encoded = tokenizer(
             candidate,
             truncation=True,
             max_length=limit,
             add_special_tokens=True,
         )
-
-        decoded = tokenizer.decode(
-            encoded["input_ids"],
-            skip_special_tokens=True,
-        ).strip()
-
-        truncated_candidates.append(decoded)
-
-    best = None
-    best_total = None
-
-    for option in truncated_candidates:
-
-        ok, option_lengths = fits(option)
-
-        if ok:
-
-            total = sum(
-                option_lengths.values()
-            )
-
-            if best is None or total > best_total:
-                best = option
-                best_total = total
-
-    if best is not None:
-        return (
-            best,
-            prompt_token_lengths(pipe, best),
-            True,
+        candidates.append(
+            tokenizer.decode(
+                encoded["input_ids"],
+                skip_special_tokens=True,
+            ).strip()
         )
 
+    valid_candidates = []
+    for option in candidates:
+        ok, option_lengths = fits(option)
+        if ok:
+            valid_candidates.append(
+                (sum(option_lengths.values()), option, option_lengths)
+            )
+
+    if valid_candidates:
+        _, best, best_lengths = max(valid_candidates, key=lambda x: x[0])
+        return best, best_lengths, True
+
     words = candidate.split()
-
     while len(words) > 8:
-
         words = words[:-1]
         candidate = " ".join(words)
-
-        ok, lengths = fits(candidate)
-
+        ok, candidate_lengths = fits(candidate)
         if ok:
-            return candidate, lengths, True
+            return candidate, candidate_lengths, True
 
     raise RuntimeError(
-        "Could not shorten prompt to both SDXL encoder limits."
+        "Could not fit the front-loaded shot prompt within both SDXL CLIP limits."
     )
 
 
