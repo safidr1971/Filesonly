@@ -1,7 +1,7 @@
 
 # ================================================================
 # UDE — CELL 2A / PHASE 2A
-# CELL VERSION: 2.5.8
+# CELL VERSION: 2.5.9
 # DYNAMIC KEYFRAME GENERATION + GEMINI VISUAL QC + DYNAMIC REPAIR
 # ================================================================
 # COMPLETE REPLACEMENT — NO CELL 2B
@@ -92,7 +92,7 @@ MIN_ACCEPTABLE_SCORE = 60
 
 CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv8.json"
 
-CELL_VERSION = "2.5.8"
+CELL_VERSION = "2.5.9"
 CELL_STARTED = time.time()
 
 
@@ -830,8 +830,8 @@ OUTPUT_DIR = PRODUCTION_PATH.parent
 # ------------------------- SHARED UDE MEMORY ------------------------
 # The memory manager is fetched from an immutable, tested Git commit.
 # It uses only the Python standard library; no extra model or GPU is used.
-MEMORY_MANAGER_VERSION_EXPECTED = "1.0.4"
-MEMORY_MANAGER_COMMIT = "cda01a7ad265420da1bdd2aca768492297dd0ecc"
+MEMORY_MANAGER_VERSION_EXPECTED = "1.0.5"
+MEMORY_MANAGER_COMMIT = "38f3a730734489833bacc89ce729bee3abfe6d6f"
 MEMORY_MANAGER_URL = (
     "https://raw.githubusercontent.com/safidr1971/Filesonly/"
     + MEMORY_MANAGER_COMMIT
@@ -1670,6 +1670,30 @@ def _ude_memory_event_id(event_type, entity_id, payload, evidence=None):
         default=str,
     ))
     return f"phase2a:{RUN_SIGNATURE[:16]}:{event_type}:{digest[:24]}"
+
+
+def _ude_memory_event_spec(
+    event_type,
+    payload,
+    *,
+    entity_id=None,
+    evidence=None,
+    actor="system",
+):
+    return {
+        "event_type": event_type,
+        "phase": "phase2a",
+        "entity_id": entity_id,
+        "payload": payload,
+        "evidence": evidence or {},
+        "actor": actor,
+        "event_id": _ude_memory_event_id(
+            event_type,
+            entity_id,
+            payload,
+            evidence,
+        ),
+    }
 
 
 def record_phase2a_memory_event(
@@ -4794,7 +4818,8 @@ MEMORY_SYNC_ERRORS = []
 MEMORY_SYNC_REPORT = None
 
 
-def _record_memory_verified_artifact(
+def _queue_memory_verified_artifact(
+    event_specs,
     artifact_id,
     artifact_path,
     expected_sha256=None,
@@ -4812,20 +4837,22 @@ def _record_memory_verified_artifact(
             f"Memory artifact hash mismatch for {artifact_id}."
         )
 
-    return record_phase2a_memory_event(
-        "artifact_verified",
-        {
-            "artifact_id": str(artifact_id),
-            "status": "VERIFIED",
-            "metadata": metadata or {},
-        },
-        entity_id=str(artifact_id),
-        evidence={
-            "path": str(artifact_path),
-            "sha256": actual_sha256,
-            "verification": "Cell 2A independent SHA-256 readback",
-        },
-        actor="verifier",
+    event_specs.append(
+        _ude_memory_event_spec(
+            "artifact_verified",
+            {
+                "artifact_id": str(artifact_id),
+                "status": "VERIFIED",
+                "metadata": metadata or {},
+            },
+            entity_id=str(artifact_id),
+            evidence={
+                "path": str(artifact_path),
+                "sha256": actual_sha256,
+                "verification": "Cell 2A independent SHA-256 readback",
+            },
+            actor="verifier",
+        )
     )
 
 
@@ -4833,7 +4860,9 @@ def sync_phase2a_memory():
     """
     Mirror the completed Phase 2A audit trail into shared production memory.
     Existing checkpoint/manifests remain the detailed recovery artifacts.
+    Events are validated and appended in one batch to avoid repeated full-log rebuilds.
     """
+    event_specs = []
     # Model-originated reviews are stored as unverified observations.
     for shot_result in shot_results:
         shot_id = str(shot_result.get("shot_id", ""))
@@ -4855,11 +4884,13 @@ def sync_phase2a_memory():
                 "source": "Gemini visual QC",
                 "certainty": "unverified_ai_observation",
             }
-            record_phase2a_memory_event(
-                "ai_observation",
-                observation,
-                entity_id=shot_id or None,
-                actor="ai",
+            event_specs.append(
+                _ude_memory_event_spec(
+                    "ai_observation",
+                    observation,
+                    entity_id=shot_id or None,
+                    actor="ai",
+                )
             )
 
     # Confirmed execution failures are separate from AI suggestions.
@@ -4869,10 +4900,12 @@ def sync_phase2a_memory():
             "run_signature": RUN_SIGNATURE,
             "record": failure,
         }
-        record_phase2a_memory_event(
-            "failure_recorded",
-            payload,
-            entity_id=str(failure.get("shot_id") or "") or None,
+        event_specs.append(
+            _ude_memory_event_spec(
+                "failure_recorded",
+                payload,
+                entity_id=str(failure.get("shot_id") or "") or None,
+            )
         )
 
     for index, failure in enumerate(qc_failures, start=1):
@@ -4896,10 +4929,12 @@ def sync_phase2a_memory():
             "run_signature": RUN_SIGNATURE,
             "record": repair,
         }
-        record_phase2a_memory_event(
-            "repair_attempt_recorded",
-            payload,
-            entity_id=str(repair.get("shot_id") or "") or None,
+        event_specs.append(
+            _ude_memory_event_spec(
+                "repair_attempt_recorded",
+                payload,
+                entity_id=str(repair.get("shot_id") or "") or None,
+            )
         )
 
     # The program's final per-shot state is distinct from the model's review.
@@ -4916,10 +4951,12 @@ def sync_phase2a_memory():
             "qc_pending_reason": shot_result.get("qc_pending_reason"),
             "completed_at": shot_result.get("completed_at"),
         }
-        record_phase2a_memory_event(
-            "shot_state_recorded",
-            shot_state,
-            entity_id=shot_id or None,
+        event_specs.append(
+            _ude_memory_event_spec(
+                "shot_state_recorded",
+                shot_state,
+                entity_id=shot_id or None,
+            )
         )
 
     # Store image status for every planned keyframe; verify only actual PASS
@@ -4945,18 +4982,21 @@ def sync_phase2a_memory():
                 "NOT_REVIEWED",
             ),
         }
-        record_phase2a_memory_event(
-            "asset_state_recorded",
-            asset_payload,
-            entity_id=f"keyframe:{check['serial']:03d}",
-            evidence={
-                "path": str(image_path),
-                "sha256": check.get("sha256"),
-            } if check.get("sha256") else {},
+        event_specs.append(
+            _ude_memory_event_spec(
+                "asset_state_recorded",
+                asset_payload,
+                entity_id=f"keyframe:{check['serial']:03d}",
+                evidence={
+                    "path": str(image_path),
+                    "sha256": check.get("sha256"),
+                } if check.get("sha256") else {},
+            )
         )
 
         if check["valid_png"] and check["sha256_match"]:
-            _record_memory_verified_artifact(
+            _queue_memory_verified_artifact(
+                event_specs,
                 f"keyframe:{check['serial']:03d}",
                 image_path,
                 expected_sha256=check["sha256"],
@@ -4970,7 +5010,8 @@ def sync_phase2a_memory():
             )
 
     if contact_pass:
-        _record_memory_verified_artifact(
+        _queue_memory_verified_artifact(
+            event_specs,
             f"contact_sheet:{RUN_SIGNATURE[:16]}",
             CONTACT_SHEET_PATH,
             expected_sha256=contact_info.get("sha256"),
@@ -4987,7 +5028,8 @@ def sync_phase2a_memory():
             (f"repair_log:{RUN_SIGNATURE[:16]}", REPAIR_LOG_PATH),
             (f"checkpoint:{RUN_SIGNATURE[:16]}", CHECKPOINT_PATH),
         ):
-            _record_memory_verified_artifact(
+            _queue_memory_verified_artifact(
+                event_specs,
                 artifact_id,
                 artifact_path,
                 metadata={"run_signature": RUN_SIGNATURE},
@@ -5010,6 +5052,7 @@ def sync_phase2a_memory():
         },
     )
 
+    batch_results = MEMORY.record_events(event_specs)
     integrity = MEMORY.verify_integrity()
     if integrity.get("status") != "PASS":
         raise RuntimeError(
@@ -5021,6 +5064,8 @@ def sync_phase2a_memory():
         "status": "PASS",
         "manager_version": MEMORY_MANAGER_VERSION_EXPECTED,
         "event_count": integrity.get("event_count"),
+        "batch_events_submitted": len(event_specs),
+        "batch_results_returned": len(batch_results),
         "last_event_hash": integrity.get("last_event_hash"),
         "integrity": integrity,
     }
