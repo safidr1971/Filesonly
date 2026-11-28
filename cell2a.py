@@ -1,7 +1,7 @@
 
 # ================================================================
 # UDE — CELL 2A / PHASE 2A
-# CELL VERSION: 2.5.5
+# CELL VERSION: 2.5.6
 # DYNAMIC KEYFRAME GENERATION + GEMINI VISUAL QC + DYNAMIC REPAIR
 # ================================================================
 # COMPLETE REPLACEMENT — NO CELL 2B
@@ -71,7 +71,7 @@ BASE_SEED = 20361123
 
 GENERATION_PROFILE = "sdxl_turbo_independent_stage_t2i_sequence_qc_v5"
 PROMPT_SCHEMA_VERSION = "content_adaptive_independent_stage_v5"
-SEQUENCE_QC_SCHEMA_VERSION = "explicit_stage_progression_q5"
+SEQUENCE_QC_SCHEMA_VERSION = "explicit_stage_progression_q6"
 PROMPT_OPTIONAL_MARKER = "\n[OPTIONAL_CONTEXT]\n"
 
 # IMPORTANT:
@@ -89,9 +89,9 @@ MAX_GEMINI_ATTEMPTS = 4
 GEMINI_TIMEOUT = 120
 MIN_ACCEPTABLE_SCORE = 60
 
-CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv6.json"
+CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv7.json"
 
-CELL_VERSION = "2.5.5"
+CELL_VERSION = "2.5.6"
 CELL_STARTED = time.time()
 
 
@@ -1244,9 +1244,20 @@ PROGRESSION_CUES = (
 
 
 def progression_expected_for_record(record):
-    value = " ".join(str(record.get(k, "") or "") for k in (
-        "visual_description", "subject_and_action", "camera_plan",
-        "animation_instructions",
+    stage_descriptions = record.get("descriptions", {})
+    if isinstance(stage_descriptions, dict):
+        stage_text = " ".join(str(x or "") for x in stage_descriptions.values())
+    elif isinstance(stage_descriptions, list):
+        stage_text = " ".join(str(x or "") for x in stage_descriptions)
+    else:
+        stage_text = str(stage_descriptions or "")
+
+    value = " ".join((
+        " ".join(str(record.get(k, "") or "") for k in (
+            "visual_description", "subject_and_action", "camera_plan",
+            "animation_instructions",
+        )),
+        stage_text,
     )).lower()
 
     # Remove explicitly negated or static-only phrases before looking for
@@ -1435,7 +1446,7 @@ for shot_id in shot_ids:
             "original_prompt": prompt,
             "prompt": prompt,
             "seed": BASE_SEED + serial,
-            "filename": f"keyframe_seqv6_{serial:03d}.png",
+            "filename": f"keyframe_seqv7_{serial:03d}.png",
             "status": "PENDING",
             "visual_repair_history": [],
             "generation_attempts": 0,
@@ -1454,11 +1465,11 @@ if len(all_jobs) != EXPECTED_KEYFRAMES:
 # New independent-stage artifacts remain separate from all earlier sequential runs.
 ARTIFACT_START = len(all_jobs) + 1
 
-CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv6_{ARTIFACT_START:03d}.png"
-MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv6_{ARTIFACT_START + 1:03d}.json"
-QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv6_{ARTIFACT_START + 2:03d}.json"
-VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv6_{ARTIFACT_START + 3:03d}.json"
-REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv6_{ARTIFACT_START + 4:03d}.json"
+CONTACT_SHEET_PATH = OUTPUT_DIR / f"contact_sheet_seqv7_{ARTIFACT_START:03d}.png"
+MANIFEST_PATH = OUTPUT_DIR / f"manifest_seqv7_{ARTIFACT_START + 1:03d}.json"
+QC_REPORT_PATH = OUTPUT_DIR / f"qc_report_seqv7_{ARTIFACT_START + 2:03d}.json"
+VISUAL_QC_PATH = OUTPUT_DIR / f"visual_qc_seqv7_{ARTIFACT_START + 3:03d}.json"
+REPAIR_LOG_PATH = OUTPUT_DIR / f"repair_log_seqv7_{ARTIFACT_START + 4:03d}.json"
 
 
 production_hash = sha256_file(
@@ -1496,6 +1507,7 @@ run_signature_payload = {
             "scene_id": x["scene_id"],
             "chapter_id": x["chapter_id"],
             "stage": x["stage"],
+            "progression_expected": x["progression_expected"],
             "prompt": x["original_prompt"],
         }
         for x in all_jobs
