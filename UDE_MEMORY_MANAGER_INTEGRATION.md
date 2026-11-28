@@ -3,10 +3,10 @@
 ## Current implementation
 
 - Module: `ude_memory_manager.py`
-- Manager version: `1.0.3`
+- Manager version: `1.0.4`
 - Schema version: `1.0.0`
 - Branch: `feature/ude-shared-memory-v1`
-- Runtime status: source created and statically reviewed; Kaggle runtime/self-test result is still pending.
+- Runtime status: Python 3.11 `py_compile` and isolated self-test passed in GitHub Actions; Kaggle runtime/integration verification is still pending.
 
 The manager uses only the Python standard library. It does not call Gemini, download a model, read API secrets, or initialize SDXL/LTX.
 
@@ -153,6 +153,16 @@ python ude_memory_manager.py
 ```
 
 Expected output is JSON with `"status": "PASS"`. The self-test uses a temporary directory and does not touch a real production workspace.
+
+
+## Development Error List
+
+### UDE-MEMORY-001 — Production identity was not replayed from the event log
+
+- **Cause:** The first implementation seeded the rebuilt state with the constructor's `production_id`, so the event log did not have to contain the production identity.
+- **Wrong assumption:** A constructor argument could safely act as persistent state during replay.
+- **Correction:** Version 1.0.4 rebuilds from an empty state and restores production identity only from the `production_initialized` event.
+- **Prevention check:** The self-test closes and reopens the workspace without passing a production ID, then verifies that the ID is recovered from the event log.
 
 ## Integration boundaries
 
