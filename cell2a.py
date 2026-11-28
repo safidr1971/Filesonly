@@ -1,6 +1,7 @@
 
 # ================================================================
 # UDE — CELL 2A / PHASE 2A
+# CELL VERSION: 2.5.0
 # DYNAMIC KEYFRAME GENERATION + GEMINI VISUAL QC + DYNAMIC REPAIR
 # ================================================================
 # COMPLETE REPLACEMENT — NO CELL 2B
@@ -43,6 +44,7 @@ import base64
 import inspect
 import warnings
 import logging
+import sys
 
 from pathlib import Path
 from datetime import datetime, timezone
@@ -67,10 +69,10 @@ DEVICE = "cuda:0"
 DTYPE = torch.float16
 BASE_SEED = 20361123
 
-GENERATION_PROFILE = "sdxl_turbo_sequential_img2img_adaptive_v3"
+GENERATION_PROFILE = "sdxl_turbo_sequential_img2img_adaptive_v4"
 IMG2IMG_STRENGTH = 0.48
 IMG2IMG_STEPS = 4
-PROMPT_SCHEMA_VERSION = "content_adaptive_prompt_repair_v3"
+PROMPT_SCHEMA_VERSION = "content_adaptive_prompt_repair_v4"
 PROMPT_OPTIONAL_MARKER = "\n[OPTIONAL_CONTEXT]\n"
 
 # IMPORTANT:
@@ -2617,10 +2619,24 @@ print(
     len(all_jobs) - len(generation_jobs),
 )
 
+# Prepare every pipeline required by the pending jobs BEFORE creating the
+# keyframe progress bar. This prevents model download/load time from appearing
+# as a stationary or misleading 0/N generation bar.
+if generation_jobs:
+    print("\nSDXL MODEL PREPARATION — BEFORE KEYFRAME GENERATION", flush=True)
+    get_pipeline()
+    if any(item["stage"] != STAGES[0] for item in generation_jobs):
+        get_image2image_pipeline()
+    print(
+        "SDXL READY — starting keyframe generation progress now.",
+        flush=True,
+    )
+
 for item in tqdm(
     generation_jobs,
     desc="UDE sequential keyframe generation",
     unit="image",
+    file=sys.stdout,
 ):
 
     result = generate_one(
@@ -2917,7 +2933,51 @@ def adaptive_repair_strength(defect_class, repair_round):
     return min(0.86, IMG2IMG_STRENGTH + increment * level)
 
 
-def make_repair_prompt(item, review):
+PROMPT_COMPRESSION_STOPWORDS = frozenset("""
+a an the and or but if then than of to in on at by for with from as is are
+was were be been being this that these those it its they them their there
+which who whom whose while during where when into onto upon about across
+around through between before after over under very highly clearly visibly
+""".split())
+
+
+class PromptBudgetError(RuntimeError):
+    pass
+
+
+def compact_repair_component(value):
+    """
+    Content-agnostic compression: remove grammatical filler while retaining
+    subject/action terms, scientific terms, negation, numbers, and names.
+    No subject names, shot IDs, or topic-specific rules are used.
+    """
+    value = literal_prompt_text(value)
+    value = re.sub(
+        r"^(?:required visual correction|visual correction|repair prompt)\s*:\s*",
+        "",
+        value,
+        flags=re.I,
+    )
+    tokens = re.findall(r"[A-Za-z0-9]+(?:['’_-][A-Za-z0-9]+)*|[^\w\s]", value)
+    kept = []
+    for token in tokens:
+        if token.isalnum() or re.match(r"^[A-Za-z0-9][A-Za-z0-9'’_-]*$", token):
+            if token.lower() in PROMPT_COMPRESSION_STOPWORDS:
+                continue
+        kept.append(token)
+
+    text_value = " ".join(kept)
+    text_value = re.sub(r"\s+([,.;:!?])", r"\1", text_value)
+    text_value = re.sub(r"([,;])\s*[,;]+", r"\1", text_value)
+    text_value = re.sub(r"\s{2,}", " ", text_value)
+    return text_value.strip(" ,;.")
+
+
+def repair_prompt_lengths(pipe, text_value):
+    return prompt_token_lengths(pipe, text_value)
+
+
+def make_repair_prompt(item, review, pipe):
     issues = review.get("issues", [])
     if isinstance(issues, str):
         issues = [issues]
@@ -2928,22 +2988,63 @@ def make_repair_prompt(item, review):
         if str(x).strip()
     )
     suggested = normalize_text(review.get("repair_prompt", ""))
-
-    # The exact stage intent and the primary Gemini correction are mandatory.
-    # Additional issue detail and shot metadata remain optional under the
-    # measured two-encoder token budget.
-    primary_correction = suggested or issue_text
-    required = [
-        literal_prompt_text(item.get("original_description", "")),
-    ]
-    if primary_correction:
-        required.append(
-            "Required visual correction: " + literal_prompt_text(primary_correction)
-        )
-    required.append(
-        "One full-frame continuous composition; preserve the described "
-        "subject, action, and scientific meaning."
+    description = compact_repair_component(
+        item.get("original_description", "")
     )
+    correction = compact_repair_component(suggested or issue_text)
+
+    # Preserve both the intended stage and Gemini's primary correction.
+    # Compress by measured CLIP-token usage, not by character count.
+    description_words = description.split()
+    correction_words = correction.split()
+
+    def assemble():
+        pieces = []
+        if description_words:
+            pieces.append(" ".join(description_words))
+        if correction_words:
+            pieces.append("Correction: " + " ".join(correction_words))
+        return ". ".join(pieces).strip(" .") 
+
+    candidate = assemble()
+    candidate_lengths = repair_prompt_lengths(pipe, candidate)
+    limits = {
+        "tokenizer": tokenizer_limit(pipe.tokenizer),
+        "tokenizer_2": tokenizer_limit(pipe.tokenizer_2),
+    }
+
+    # Keep a small safety margin for tokenizer/version differences.
+    target_limit = min(limits.values()) - 2
+    while any(
+        candidate_lengths[name] > target_limit
+        for name in ("tokenizer", "tokenizer_2")
+    ):
+        choices = []
+        if len(description_words) > 8:
+            choices.append(("description", description_words))
+        if len(correction_words) > 8:
+            choices.append(("correction", correction_words))
+        if not choices:
+            raise PromptBudgetError(
+                "Repair intent and correction cannot fit SDXL's measured "
+                "CLIP budget after content-agnostic compression. "
+                + json.dumps({
+                    "lengths": candidate_lengths,
+                    "limits": limits,
+                    "description_terms": len(description_words),
+                    "correction_terms": len(correction_words),
+                })
+            )
+
+        # Remove trailing low-priority detail from the longer component;
+        # the opening subject/action and correction core remain intact.
+        if len(choices) == 2:
+            chosen = max(choices, key=lambda pair: len(pair[1]))[1]
+        else:
+            chosen = choices[0][1]
+        chosen.pop()
+        candidate = assemble()
+        candidate_lengths = repair_prompt_lengths(pipe, candidate)
 
     context = []
     if suggested and issue_text and issue_text != suggested:
@@ -2958,7 +3059,7 @@ def make_repair_prompt(item, review):
         )))
     )
     context.append(
-        "Literal scientific rendering; do not depict metaphors or analogies as objects"
+        "Literal scientific rendering; no metaphor objects"
     )
     context.extend([
         ("Shot context: " + literal_prompt_text(item.get("shot_visual_description", "")))
@@ -2976,13 +3077,21 @@ def make_repair_prompt(item, review):
         STYLE_SUFFIX,
     ])
 
-    required_text = ". ".join(
-        x.strip().rstrip(".") for x in required if x.strip()
-    )
+    item["_repair_prompt_compaction"] = {
+        "method": "tokenizer_measured_grammatical_filler_removal_and_priority_pruning",
+        "original_description_words": len(normalize_text(item.get("original_description", "")).split()),
+        "original_correction_words": len(normalize_text(suggested or issue_text).split()),
+        "retained_description_words": len(description_words),
+        "retained_correction_words": len(correction_words),
+        "final_token_lengths": candidate_lengths,
+        "token_limits": limits,
+    }
+
     optional_text = ". ".join(
         x.strip().rstrip(".") for x in context if x.strip()
     )
-    return required_text + PROMPT_OPTIONAL_MARKER + optional_text
+    return candidate + PROMPT_OPTIONAL_MARKER + optional_text
+
 
 def regenerate_one(
     item,
@@ -2991,7 +3100,18 @@ def regenerate_one(
 ):
     old_hash = item.get("sha256")
     old_prompt = item.get("prompt")
-    repair_prompt = make_repair_prompt(item, review)
+
+    if pipeline is None:
+        print(
+            "\nSDXL MODEL RELOAD — preparing selective visual repair",
+            flush=True,
+        )
+    repair_pipe = get_pipeline()
+    if item["stage"] != STAGES[0]:
+        get_image2image_pipeline()
+    print("SDXL ready for repair prompt validation.", flush=True)
+
+    repair_prompt = make_repair_prompt(item, review, repair_pipe)
 
     defect_class = classify_visual_defect(item, review)
     repair_strength = adaptive_repair_strength(
@@ -4063,6 +4183,33 @@ repair_report = {
             "prevention_check": "Record defect class, requested/effective strength, predecessor hash, new image hash, and require Gemini reinspection.",
             "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
         },
+        {
+            "key": "UDE-P2A-PROMPT-004",
+            "title": "Repair prompts exceeded the SDXL CLIP token budget",
+            "cause": "The full stage description and Gemini correction were both marked mandatory, so long repair instructions exceeded the 77-token encoder limit and identical retries repeated the same deterministic failure.",
+            "wrong_assumption": "The full uncompressed source description and correction could always fit together in both SDXL encoders.",
+            "correction": "Apply content-agnostic grammatical-filler compression, measure both CLIP tokenizers, preserve the opening stage intent and correction core, and prune lower-priority trailing detail only as needed to stay within a safety margin.",
+            "prevention_check": "Measure and record both encoder lengths before generation; never retry an unchanged deterministic prompt-budget failure.",
+            "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+        },
+        {
+            "key": "UDE-P2A-PROGRESS-001",
+            "title": "Keyframe progress appeared before SDXL preparation completed",
+            "cause": "The tqdm bar was constructed before lazy model loading inside the first generation job, and notebook stdout/stderr rendering made the sequence appear reversed.",
+            "wrong_assumption": "Creating the keyframe bar before loading the model was an accurate representation of generation progress.",
+            "correction": "Prepare the required SDXL text-to-image and image-to-image pipelines first, then create the keyframe bar on the same output stream.",
+            "prevention_check": "The keyframe progress bar must not exist until all pipelines needed by pending jobs report READY.",
+            "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+        },
+        {
+            "key": "UDE-P2A-EXIT-001",
+            "title": "Blocked Phase 2A ended with an intentional RuntimeError traceback",
+            "cause": "The final approval gate raised an exception solely to display a BLOCKED result after reports and artifacts had already been saved.",
+            "wrong_assumption": "A deliberate exception was necessary to prevent an unapproved phase from being treated as successful.",
+            "correction": "Finish normally with an explicit BLOCKED terminal status and preserve the approval gate as a recorded result; do not report a completed QC block as a Python crash.",
+            "prevention_check": "Verify BLOCKED is visibly distinct from PASS and that downstream video generation remains gated by Phase 2A approval.",
+            "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+        },
     ],
     "events": repair_events,
 }
@@ -4374,25 +4521,21 @@ print("=" * 76)
 
 
 if not final_approval:
-
-    raise RuntimeError(
-        "Cell 2A completed its bounded processing, but Phase 2A "
-        "is NOT approved. Existing verified images and reports "
-        "were preserved. Resolve pending inspection or explicitly "
-        "rejected frames by rerunning this same Cell 2A. "
-        "No LTX initialization or video generation occurred. "
-        "Pending shots: "
-        + ", ".join(pending_shots)
-        + ". Unresolved shots: "
-        + ", ".join(unresolved_shots)
+    CELL2A_STATUS = "BLOCKED"
+    print("\nCELL 2A STATUS: BLOCKED — QC/approval requirements remain unmet.")
+    print("This is a completed Phase 2A decision, not a Python execution failure.")
+    print("Existing verified images and reports are preserved.")
+    print("LTX initialization and video generation remain prohibited.")
+    if pending_shots:
+        print("Pending shots:", ", ".join(pending_shots))
+    if unresolved_shots:
+        print("Unresolved shots:", ", ".join(unresolved_shots))
+else:
+    CELL2A_STATUS = "PASS"
+    print(
+        "CELL 2A COMPLETED — GENERATION, VISUAL QC, REPAIR, "
+        "HASH VERIFICATION AND REPORT READBACK PASSED."
     )
-
-
-print(
-    "CELL 2A COMPLETED — GENERATION, VISUAL QC, REPAIR, "
-    "HASH VERIFICATION AND REPORT READBACK PASSED."
-)
-
-print(
-    "Ready for visual approval. No video has been generated."
-)
+    print(
+        "Phase 2A approval: PASS. No video has been generated."
+    )
