@@ -1873,11 +1873,19 @@ def previous_frame_reference(item):
     expected_hash = previous_item.get("sha256")
     actual_hash = current_image_hash(previous_item)
 
-    if not expected_hash or actual_hash != expected_hash:
+    if (
+        previous_item.get("status") in (
+            "REPAIR_FAILED",
+            "GENERATION_FAILED",
+            "INTEGRITY_FAIL",
+        )
+        or not expected_hash
+        or actual_hash != expected_hash
+    ):
         raise RuntimeError(
             f"Sequential conditioning blocked for {item['shot_id']} "
-            f"{item['stage']}: predecessor {previous_stage} is not "
-            "present and hash-verified."
+            f"{item['stage']}: predecessor {previous_stage} is failed, "
+            "missing, or not hash-verified."
         )
 
     return previous_path, actual_hash
