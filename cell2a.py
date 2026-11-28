@@ -67,10 +67,11 @@ DEVICE = "cuda:0"
 DTYPE = torch.float16
 BASE_SEED = 20361123
 
-GENERATION_PROFILE = "sdxl_turbo_sequential_img2img_v2"
+GENERATION_PROFILE = "sdxl_turbo_sequential_img2img_adaptive_v3"
 IMG2IMG_STRENGTH = 0.48
 IMG2IMG_STEPS = 4
-PROMPT_SCHEMA_VERSION = "shot-first-composition-v2"
+PROMPT_SCHEMA_VERSION = "content_adaptive_prompt_repair_v3"
+PROMPT_OPTIONAL_MARKER = "\\n[OPTIONAL_CONTEXT]\\n"
 PROMPT_AVOIDANCE_TERMS = (
     "blue terrestrial sky, clouds in vacuum, atmospheric haze in space, "
     "daylight desert sky, split screen, collage, border, frame, watermark, "
@@ -1069,71 +1070,114 @@ STYLE_SUFFIX = (
 )
 
 
-def build_prompt(description, record, stage):
-    visual = record.get("visual_description", "")
-    subject = record.get("subject_and_action", "")
-    camera = record.get("composition_and_lens", "")
-    camera_plan = record.get("camera_plan", "")
-    lighting = record.get("lighting_and_atmosphere", "")
-    continuity = record.get("continuity_references", [])
-    if not isinstance(continuity, list):
-        continuity = [str(continuity)]
-    continuity_text = ", ".join(str(x).strip() for x in continuity if str(x).strip())
-    combined = " ".join([
-        visual, description, subject, camera, camera_plan, lighting, continuity_text
-    ]).lower()
+def semantic_composition_guidance(text):
+    """
+    Derive composition constraints from the actual production language.
+    This function contains no shot IDs, named subjects, or document-specific
+    recipes. It adds only constraints implied by the supplied description.
+    """
+    value = str(text or "").lower()
+    guidance = []
 
-    # Subject and intended frame are first. Semantic composition rules
-    # are added only when supported by the production description.
-    parts = [
-        visual,
-        description,
-        "One full-frame continuous composition, no split screen or collage."
+    multi_subject_cues = (
+        "two ", "both ", "between ", "collid", "impact", "approach",
+        "merge", "interact", "binary", "pair", "multiple", "each other",
+        "one object", "another object", "two bodies",
+    )
+    if any(term in value for term in multi_subject_cues):
+        guidance.append(
+            "Show every distinct subject required by the description "
+            "simultaneously, separately recognizable, with their relative "
+            "positions and interaction unmistakable."
+        )
+
+    fragmentation_cues = (
+        "fragment", "shatter", "break apart", "debris", "ejecta",
+        "scatter", "splinter", "disintegrat",
+    )
+    if any(term in value for term in fragmentation_cues):
+        guidance.append(
+            "Depict the source object and resulting individual fragments "
+            "within one coherent full-frame scene; use naturally irregular "
+            "fragment shapes and spatial distribution, never a tiled grid, "
+            "repeated panels, collage, or contact-sheet layout."
+        )
+
+    debris_cues = (
+        "debris field", "debris ring", "orbital debris", "ejecta",
+        "orbiting fragments", "rocky debris",
+    )
+    if any(term in value for term in debris_cues):
+        guidance.append(
+            "Show individually distinguishable rocks and irregular clumps "
+            "distributed in three-dimensional space; avoid a flat target, "
+            "concentric graphic, tunnel, portal, or perfect glowing bands."
+        )
+
+    cutaway_cues = (
+        "cutaway", "cross-section", "cross section", "internal layer",
+        "interior", "core", "mantle", "crust",
+    )
+    if any(term in value for term in cutaway_cues):
+        guidance.append(
+            "When internal structure is requested, make it an unmistakable "
+            "three-dimensional cutaway of one body: clearly separated "
+            "central and surrounding layers with their relative thicknesses "
+            "visible in the same continuous object, not a flat map or "
+            "unrelated circular graphic."
+        )
+
+    space_cues = (
+        "space", "orbital", "vacuum", "lunar", "moon", "planet",
+        "earth", "asteroid", "protoplanet", "star",
+    )
+    if any(term in value for term in space_cues):
+        guidance.append(
+            "Use a deep-space background when the described viewpoint is "
+            "outside an atmosphere; do not substitute a terrestrial sky."
+        )
+
+    return guidance
+
+
+def build_prompt(description, record, stage):
+    visual = normalize_text(record.get("visual_description", ""))
+    subject = normalize_text(record.get("subject_and_action", ""))
+    camera = normalize_text(record.get("composition_and_lens", ""))
+    camera_plan = normalize_text(record.get("camera_plan", ""))
+    lighting = normalize_text(record.get("lighting_and_atmosphere", ""))
+    continuity = record.get("continuity_references", [])
+    continuity_text = normalize_text(continuity)
+
+    combined = " ".join((
+        visual, normalize_text(description), subject,
+        camera, camera_plan, lighting, continuity_text,
+    ))
+
+    # The stage description and implied composition constraints are
+    # mandatory. Supporting detail is explicitly optional and is admitted
+    # only when both SDXL text encoders have token capacity.
+    required = [
+        normalize_text(description),
+        "One full-frame continuous composition with the described subjects "
+        "and action clearly visible; no split screen or collage.",
+    ]
+    required.extend(semantic_composition_guidance(combined))
+
+    optional = [
+        ("Shot visual context: " + visual) if visual else "",
+        ("Subject and action: " + subject) if subject else "",
+        ("Camera framing: " + camera) if camera else "",
+        ("Camera movement or viewpoint intent: " + camera_plan) if camera_plan else "",
+        ("Continuity anchors: " + continuity_text) if continuity_text else "",
+        ("Lighting: " + lighting) if lighting else "",
+        STYLE_SUFFIX,
     ]
 
-    if any(x in combined for x in (
-        "debris ring", "orbital ring", "encircled", "ring around earth"
-    )):
-        parts.append(
-            "Complete spherical Earth clearly visible, with one continuous "
-            "glowing rocky debris band orbiting and encircling Earth; "
-            "not a tunnel, portal, iris or concentric graphic."
-        )
+    required_text = ". ".join(x.strip().rstrip(".") for x in required if x.strip())
+    optional_text = ". ".join(x.strip().rstrip(".") for x in optional if x.strip())
+    return required_text + PROMPT_OPTIONAL_MARKER + optional_text
 
-    if any(x in combined for x in (
-        "cutaway", "cross-section", "cross section", "iron core",
-        "mantle", "internal layered structure"
-    )):
-        parts.append(
-            "Unmistakable three-dimensional spherical scientific cutaway: "
-            "small dense metallic iron core at center, thick mantle, thin "
-            "outer crust, all layers exposed in one continuous globe; "
-            "not an intact sphere, split screen or flat map."
-        )
-
-    if any(x in combined for x in (
-        "space", "orbital", "vacuum", "lunar", "moon", "planet", "earth"
-    )):
-        parts.append(
-            "Surrounding vacuum is deep black space; no terrestrial blue sky, "
-            "clouds or atmospheric haze in the space background."
-        )
-
-    if camera:
-        parts.append("Camera angle and framing: " + camera)
-    if camera_plan:
-        parts.append("Viewpoint intent: " + camera_plan)
-    if subject:
-        parts.append("Physical action: " + subject)
-    if continuity_text:
-        parts.append("Continuity anchors: " + continuity_text)
-    if lighting:
-        parts.append("Lighting: " + lighting)
-
-    parts.extend([STYLE_SUFFIX, "Avoid: " + PROMPT_AVOIDANCE_TERMS])
-    return ". ".join(
-        str(x).strip().rstrip(".") for x in parts if str(x).strip()
-    ) + "."
 
 
 all_jobs = []
@@ -1954,10 +1998,27 @@ def prompt_token_lengths(pipe, prompt):
 
 
 def shorten_prompt(pipe, prompt):
+    """
+    Token-budget prompts without tokenizer-side truncation.
 
+    Text before PROMPT_OPTIONAL_MARKER is mandatory. Optional clauses are
+    admitted in order only when they fit BOTH SDXL CLIP tokenizers. If the
+    mandatory text cannot fit, fail explicitly instead of silently deleting
+    the stage description or repair correction.
+    """
     candidate = str(prompt).strip()
+    if PROMPT_OPTIONAL_MARKER in candidate:
+        required_text, optional_text = candidate.split(
+            PROMPT_OPTIONAL_MARKER, 1
+        )
+    else:
+        required_text, optional_text = candidate, ""
+
     tokenizers = [pipe.tokenizer, pipe.tokenizer_2]
-    limits = [tokenizer_limit(tokenizer) for tokenizer in tokenizers]
+    limits = [
+        tokenizer_limit(tokenizer)
+        for tokenizer in tokenizers
+    ]
 
     def fits(value):
         lengths = prompt_token_lengths(pipe, value)
@@ -1969,50 +2030,43 @@ def shorten_prompt(pipe, prompt):
             lengths,
         )
 
-    valid, lengths = fits(candidate)
-    if valid:
-        return candidate, lengths, False
-
-    # Preserve the front of the prompt: shot subject, intended frame,
-    # special geometry, camera and lighting precede stylistic tail text.
-    candidates = []
-    for tokenizer, limit in zip(tokenizers, limits):
-        encoded = tokenizer(
-            candidate,
-            truncation=True,
-            max_length=limit,
-            add_special_tokens=True,
-        )
-        candidates.append(
-            tokenizer.decode(
-                encoded["input_ids"],
-                skip_special_tokens=True,
-            ).strip()
+    required_text = required_text.strip()
+    valid, required_lengths = fits(required_text)
+    if not valid:
+        raise RuntimeError(
+            "Mandatory prompt content exceeds an SDXL CLIP token limit; "
+            "refusing silent truncation. "
+            + json.dumps({
+                "lengths": required_lengths,
+                "limits": {
+                    "tokenizer": limits[0],
+                    "tokenizer_2": limits[1],
+                },
+            })
         )
 
-    valid_candidates = []
-    for option in candidates:
-        ok, option_lengths = fits(option)
+    selected = required_text
+    shortened = bool(optional_text.strip())
+    optional_clauses = [
+        clause.strip()
+        for clause in re.split(r"(?<=[.!?])\\s+", optional_text.strip())
+        if clause.strip()
+    ]
+
+    for clause in optional_clauses:
+        proposal = selected + (". " if selected else "") + clause
+        ok, _ = fits(proposal)
         if ok:
-            valid_candidates.append(
-                (sum(option_lengths.values()), option, option_lengths)
-            )
+            selected = proposal
 
-    if valid_candidates:
-        _, best, best_lengths = max(valid_candidates, key=lambda x: x[0])
-        return best, best_lengths, True
+    final_valid, final_lengths = fits(selected)
+    if not final_valid:
+        raise RuntimeError(
+            "Prompt budget validation failed after optional-clause selection."
+        )
 
-    words = candidate.split()
-    while len(words) > 8:
-        words = words[:-1]
-        candidate = " ".join(words)
-        ok, candidate_lengths = fits(candidate)
-        if ok:
-            return candidate, candidate_lengths, True
+    return selected, final_lengths, shortened
 
-    raise RuntimeError(
-        "Could not fit the front-loaded shot prompt within both SDXL CLIP limits."
-    )
 
 
 # ------------------------- CHECKPOINT + RESUME ---------------------
@@ -2391,6 +2445,7 @@ def generate_one(
     seed,
     attempts,
     operation,
+    strength_override=None,
 ):
 
     last_error = None
@@ -2415,6 +2470,15 @@ def generate_one(
                     )
 
             reference_path, reference_hash = previous_frame_reference(item)
+            effective_strength = (
+                IMG2IMG_STRENGTH
+                if strength_override is None
+                else float(strength_override)
+            )
+            if not 0.0 < effective_strength <= 1.0:
+                raise ValueError(
+                    f"Invalid adaptive img2img strength: {effective_strength}"
+                )
             generator = torch.Generator(device=DEVICE).manual_seed(int(seed))
 
             with torch.inference_mode():
@@ -2437,7 +2501,7 @@ def generate_one(
                         prompt=safe_prompt,
                         prompt_2=safe_prompt,
                         image=reference_image,
-                        strength=IMG2IMG_STRENGTH,
+                        strength=effective_strength,
                         width=WIDTH,
                         height=HEIGHT,
                         num_inference_steps=IMG2IMG_STEPS,
@@ -2466,7 +2530,7 @@ def generate_one(
                 "conditioning_mode": generation_mode,
                 "conditioning_source_sha256": reference_hash,
                 "conditioning_strength": (
-                    IMG2IMG_STRENGTH if reference_path is not None else None
+                    effective_strength if reference_path is not None else None
                 ),
                 "file_size_bytes": path.stat().st_size,
                 "elapsed_seconds": round(time.time() - started, 3),
@@ -2781,45 +2845,124 @@ except Exception as e:
 
 # ------------------------- TARGETED REPAIR --------------------------
 
-def make_repair_prompt(item, review):
-    # Keep the concise, subject-first production specification and put
-    # the observed defect correction immediately after it.
-    base_prompt = str(
-        item.get("original_prompt")
-        or item.get("original_description")
-        or ""
-    ).strip()
-    suggested = str(review.get("repair_prompt", "")).strip()[:320]
+def classify_visual_defect(item, review):
+    """
+    Broad, content-agnostic defect classification used only to select
+    repair intensity. It never selects a subject, shot, or fixed prompt.
+    """
     issues = review.get("issues", [])
-    if not isinstance(issues, list):
-        issues = [str(issues)]
-    issue_text = "; ".join(
-        str(x).strip() for x in issues if str(x).strip()
-    )[:320]
-    correction = " ".join(
-        x for x in (
-            "Required visual correction: " + issue_text if issue_text else "",
-            "Specific repair guidance: " + suggested if suggested else "",
-        ) if x
+    if isinstance(issues, str):
+        issues = [issues]
+    text_value = " ".join(
+        str(x) for x in (
+            issues,
+            review.get("repair_prompt", ""),
+            item.get("original_description", ""),
+        )
+    ).lower()
+
+    composition_terms = (
+        "composition", "framing", "layout", "position", "spatial",
+        "missing", "absent", "not visible", "wrong number", "incorrect number",
+        "grid", "collage", "split screen", "flat map", "wrong viewpoint",
+        "camera angle", "scale", "relationship",
+    )
+    identity_terms = (
+        "wrong subject", "incorrect subject", "wrong object",
+        "incorrect object", "identity mismatch", "not the described",
+        "different subject",
+    )
+    continuity_terms = (
+        "continuity", "inconsistent", "sequence", "drift",
+        "does not match preceding", "doesn't match preceding",
     )
 
-    # Keep the shot subject and exact stage description first, then place
-    # Gemini's correction before optional camera/style detail so CLIP's
-    # 77-token window does not discard the actual repair instruction.
-    primary = ". ".join(
-        x for x in (
-            str(item.get("shot_visual_description", "")).strip(),
-            str(item.get("original_description", "")).strip(),
-        ) if x
+    if any(term in text_value for term in composition_terms):
+        return "composition"
+    if any(term in text_value for term in identity_terms):
+        return "subject_identity"
+    if any(term in text_value for term in continuity_terms):
+        return "continuity"
+    return "appearance"
+
+
+def adaptive_repair_strength(defect_class, repair_round):
+    """
+    Escalate img2img denoising only for the item currently rejected.
+    Earlier verified frames remain untouched; downstream frames are
+    regenerated only when their conditioning predecessor changes.
+    """
+    level = max(0, int(repair_round))
+    increments = {
+        "composition": 0.16,
+        "subject_identity": 0.16,
+        "continuity": 0.08,
+        "appearance": 0.05,
+    }
+    increment = increments.get(defect_class, increments["appearance"])
+    return min(0.86, IMG2IMG_STRENGTH + increment * level)
+
+
+def make_repair_prompt(item, review):
+    issues = review.get("issues", [])
+    if isinstance(issues, str):
+        issues = [issues]
+
+    issue_text = "; ".join(
+        str(x).strip()
+        for x in issues
+        if str(x).strip()
     )
-    return (
-        primary
-        + (". " + correction if correction else "")
-        + ". " + base_prompt
-        + ". Preserve the intended subject, spatial layout, camera framing "
-          "and scientific meaning. No unrelated objects, split screen, "
-          "collage, text, watermark or border."
+    suggested = normalize_text(review.get("repair_prompt", ""))
+
+    # Critical content is deliberately short and placed before optional
+    # context: the exact stage intent and the visual defect correction.
+    required = [
+        normalize_text(item.get("original_description", "")),
+    ]
+    correction_parts = []
+    if issue_text:
+        correction_parts.append("Observed defect: " + issue_text)
+    if suggested:
+        correction_parts.append("Required correction: " + suggested)
+    if correction_parts:
+        required.append(" ".join(correction_parts))
+
+    required.append(
+        "One full-frame continuous image. Correct the stated defect while "
+        "preserving the described subject, action, and scientific meaning. "
+        "No grid, repeated panels, collage, split screen, text, or watermark."
     )
+
+    context = [
+        ("Shot context: " + normalize_text(item.get("shot_visual_description", "")))
+        if item.get("shot_visual_description") else "",
+        ("Subject and action: " + normalize_text(item.get("shot_subject_and_action", "")))
+        if item.get("shot_subject_and_action") else "",
+        ("Camera framing: " + normalize_text(item.get("shot_composition_and_lens", "")))
+        if item.get("shot_composition_and_lens") else "",
+        ("Viewpoint intent: " + normalize_text(item.get("shot_camera_plan", "")))
+        if item.get("shot_camera_plan") else "",
+        ("Continuity anchors: " + normalize_text(item.get("continuity_references", [])))
+        if item.get("continuity_references") else "",
+        ("Lighting: " + normalize_text(item.get("shot_lighting_and_atmosphere", "")))
+        if item.get("shot_lighting_and_atmosphere") else "",
+        *semantic_composition_guidance(" ".join((
+            normalize_text(item.get("original_description", "")),
+            issue_text,
+            suggested,
+            normalize_text(item.get("shot_visual_description", "")),
+        ))),
+        STYLE_SUFFIX,
+    ]
+
+    required_text = ". ".join(
+        x.strip().rstrip(".") for x in required if x.strip()
+    )
+    optional_text = ". ".join(
+        x.strip().rstrip(".") for x in context if x.strip()
+    )
+    return required_text + PROMPT_OPTIONAL_MARKER + optional_text
 
 
 def regenerate_one(
@@ -2827,13 +2970,14 @@ def regenerate_one(
     review,
     repair_round,
 ):
-
     old_hash = item.get("sha256")
     old_prompt = item.get("prompt")
+    repair_prompt = make_repair_prompt(item, review)
 
-    repair_prompt = make_repair_prompt(
-        item,
-        review,
+    defect_class = classify_visual_defect(item, review)
+    repair_strength = adaptive_repair_strength(
+        defect_class,
+        repair_round,
     )
 
     seed = (
@@ -2849,6 +2993,7 @@ def regenerate_one(
         seed=seed,
         attempts=MAX_REPAIR_ATTEMPTS,
         operation="REPAIR",
+        strength_override=repair_strength,
     )
 
     attempts_used = (
@@ -2856,14 +3001,11 @@ def regenerate_one(
         if not result["success"]
         else result.get("attempt", 0)
     )
-
     item["repair_attempts_total"] = (
-        item.get("repair_attempts_total", 0)
-        + attempts_used
+        item.get("repair_attempts_total", 0) + attempts_used
     )
 
     if not result["success"]:
-
         event = {
             "serial": item["serial"],
             "shot_id": item["shot_id"],
@@ -2873,21 +3015,18 @@ def regenerate_one(
             "old_sha256": old_hash,
             "old_prompt": old_prompt,
             "issues": review.get("issues", []),
+            "defect_class": defect_class,
+            "requested_img2img_strength": repair_strength,
             "attempts": result["attempts"],
             "status": "REPAIR_FAILED",
             "error": result["error"],
         }
-
         repair_events.append(event)
-
         item["status"] = "REPAIR_FAILED"
         item["repair_error"] = result["error"]
-
         save_checkpoint(
-            f"repair_failed_{item['serial']:03d}_"
-            f"round_{repair_round}"
+            f"repair_failed_{item['serial']:03d}_round_{repair_round}"
         )
-
         return False
 
     repair_record = {
@@ -2903,16 +3042,15 @@ def regenerate_one(
         "seed": seed,
         "score_before_repair": review.get("score"),
         "issues": review.get("issues", []),
+        "defect_class": defect_class,
+        "requested_img2img_strength": repair_strength,
+        "effective_conditioning_strength": result["conditioning_strength"],
         "elapsed_seconds": result["elapsed_seconds"],
         "attempts": result["attempt"],
-        "status": "GENERATED_AND_HASH_VERIFIED",
+        "status": "GENERATED_AND_HASH_VERIFIED_PENDING_REINSPECTION",
     }
 
-    item.setdefault(
-        "visual_repair_history",
-        [],
-    ).append(repair_record)
-
+    item.setdefault("visual_repair_history", []).append(repair_record)
     item.update({
         "prompt": result["prompt"],
         "seed": seed,
@@ -2925,21 +3063,21 @@ def regenerate_one(
         "conditioning_strength": result["conditioning_strength"],
         "status": "REPAIRED_PENDING_REINSPECTION",
     })
-
     repair_events.append(repair_record)
 
     print(
         f"    REPAIRED {item['serial']:03d} | "
         f"{item['shot_id']} | {item['stage']} | "
+        f"class={defect_class} | "
+        f"strength={result['conditioning_strength']} | "
         f"{result['elapsed_seconds']:.1f}s"
     )
 
     save_checkpoint(
-        f"repair_verified_{item['serial']:03d}_"
-        f"round_{repair_round}"
+        f"repair_verified_{item['serial']:03d}_round_{repair_round}"
     )
-
     return True
+
 
 
 # ------------------------- GEMINI QC + DYNAMIC REPAIR ---------------
@@ -3774,6 +3912,19 @@ manifest = {
         "conditioning_method": "sequential_img2img",
         "img2img_strength": IMG2IMG_STRENGTH,
         "img2img_steps": IMG2IMG_STEPS,
+        "adaptive_repair_strength": {
+            "composition": 0.16,
+            "subject_identity": 0.16,
+            "continuity": 0.08,
+            "appearance": 0.05,
+            "maximum": 0.86,
+            "policy": "content-classified, bounded img2img escalation",
+        },
+        "prompt_budget_policy": (
+            "mandatory stage intent and repair correction are preserved; "
+            "optional context is greedily admitted only when both CLIP "
+            "tokenizers fit; no tokenizer truncation"
+        ),
         "prompt_avoidance_terms": PROMPT_AVOIDANCE_TERMS,
         "dtype": str(DTYPE),
         "base_seed": BASE_SEED,
@@ -3869,6 +4020,26 @@ repair_report = {
     "created_at": utc_now(),
     "run_signature": RUN_SIGNATURE,
     "total_repair_events": len(repair_events),
+    "error_list": [
+        {
+            "key": "UDE-P2A-REPAIR-002",
+            "title": "Repair prompt duplication and correction truncation",
+            "cause": "Repair prompts repeated the original full prompt and relied on tokenizer truncation, which could remove required correction text.",
+            "wrong_assumption": "Keeping the beginning of a long prompt was assumed to preserve every critical repair instruction.",
+            "correction": "Separate mandatory stage intent and correction from optional context; fit optional clauses against both CLIP tokenizers without truncating mandatory text.",
+            "prevention_check": "Reject any prompt whose mandatory portion exceeds either tokenizer limit; record final token lengths.",
+            "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+        },
+        {
+            "key": "UDE-P2A-REPAIR-003",
+            "title": "No adaptive escalation for visual composition defects",
+            "cause": "All visual repairs used the same img2img strength regardless of defect class or repair round.",
+            "wrong_assumption": "Repeating the same conditioning strength was sufficient for materially different visual defects.",
+            "correction": "Classify feedback into broad content-agnostic defect classes and apply bounded img2img strength escalation while preserving the verified predecessor chain.",
+            "prevention_check": "Record defect class, requested/effective strength, predecessor hash, new image hash, and require Gemini reinspection.",
+            "status": "IMPLEMENTED_NOT_RUNTIME_VERIFIED",
+        },
+    ],
     "events": repair_events,
 }
 
