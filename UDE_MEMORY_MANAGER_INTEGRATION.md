@@ -6,7 +6,7 @@
 - Manager version: `1.0.4`
 - Schema version: `1.0.0`
 - Branch: `feature/ude-shared-memory-v1`
-- Runtime status: Python 3.11 `py_compile` and isolated self-test passed in GitHub Actions; Kaggle runtime/integration verification is still pending.
+- Runtime status: manager self-test passed in Kaggle; Python 3.11 compilation of both the manager and integrated Cell 2A passed in GitHub Actions. A full Cell 2A Kaggle run with SDXL/Gemini is still pending.
 
 The manager uses only the Python standard library. It does not call Gemini, download a model, read API secrets, or initialize SDXL/LTX.
 
@@ -164,6 +164,26 @@ Expected output is JSON with `"status": "PASS"`. The self-test uses a temporary 
 - **Correction:** Version 1.0.4 rebuilds from an empty state and restores production identity only from the `production_initialized` event.
 - **Prevention check:** The self-test closes and reopens the workspace without passing a production ID, then verifies that the ID is recovered from the event log.
 
+
+## Cell 2A integration — version 2.5.8
+
+The feature branch's `cell2a.py` is now version `2.5.8`. This is an additive memory integration; it does not change SDXL generation settings, Gemini QC thresholds, retry limits, or the existing visual approval rules.
+
+1. Before SDXL initialization, Cell 2A downloads the manager from the immutable commit `cda01a7ad265420da1bdd2aca768492297dd0ecc`, verifies the declared manager version, initializes memory under the selected production directory, and validates recovery/integrity.
+2. The production ID comes from `production_id`, `documentary_id`, or `id` in the selected production JSON, falling back to the production folder name.
+3. Earlier failures, repair outcomes and AI observations for the same shot are retrieved as optional context when building a later repair prompt. Historical AI observations are labelled unverified and cannot override the current shot specification or current visual evidence.
+4. At the end of Phase 2A, Gemini observations are stored as AI observations; generation/QC failures, repair attempts and final shot states are stored as execution events.
+5. Keyframe files, contact sheet and reports are stored as verified artifacts only after the relevant file/hash/readback checks. Keyframe integrity verification is explicitly not treated as visual approval.
+6. The final Phase 2A approval now also requires successful memory synchronization and a passing memory integrity check. If the memory write or final approval record fails, the approval file is downgraded to `BLOCKED`.
+
+### Cell 2A validation status
+
+- Python 3.11 compile: PASS in GitHub Actions.
+- Memory manager self-test: PASS in GitHub Actions and Kaggle.
+- Full Cell 2A Kaggle execution: NOT YET RUN after v2.5.8.
+- SDXL inference and visual quality: NOT YET VERIFIED for v2.5.8.
+- Gemini QC and repair behavior with historical memory context: NOT YET VERIFIED in a production run.
+
 ## Integration boundaries
 
 1. Phase 1, Phase 2A, Phase 2B and Phase 3 must use the same per-production workspace path.
@@ -171,4 +191,4 @@ Expected output is JSON with `"status": "PASS"`. The self-test uses a temporary 
 3. Phase 2B and Phase 3 integration must wait until their current source files and interfaces are located and audited.
 4. The current repository does not contain the Phase 1 or Phase 3 source. This guide therefore does not claim those phases are integrated.
 5. Gemini integration is intentionally not automatic yet. First validate the deterministic memory store; then add a structured Gemini adapter that can write suggestions only.
-6. No new AI model is mandatory in version 1.0.3. The existing configured Gemini model can later serve as the semantic memory assistant if tests show it adds value.
+6. No additional AI model is required for this stage. Cell 2A already stores the existing Gemini model's observations as unverified and supplies relevant historical context to later repair prompts. A separate memory summarizer/reasoner should be considered only after the full pipeline demonstrates a need for it.
