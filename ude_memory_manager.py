@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 
-MEMORY_MANAGER_VERSION = "1.0.0"
+MEMORY_MANAGER_VERSION = "1.0.1"
 SCHEMA_VERSION = "1.0.0"
 
 PHASES = {"phase1", "phase2a", "phase2b", "phase3", "system"}
@@ -390,6 +390,11 @@ class UDEMemoryManager:
                 raise MemoryValidationError(
                     "artifact_verified requires evidence.path and evidence.sha256."
                 )
+            digest = str(evidence.get("sha256", "")).lower()
+            if len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+                raise MemoryValidationError(
+                    "artifact_verified evidence.sha256 must be a 64-character SHA-256 hex digest."
+                )
 
     def record_event(
         self,
@@ -430,6 +435,20 @@ class UDEMemoryManager:
                 # Idempotency: replaying the same event_id does not duplicate it.
                 for existing in events:
                     if existing.get("event_id") == event_id:
+                        same_request = (
+                            existing.get("event_type") == event_type
+                            and existing.get("phase") == phase
+                            and existing.get("entity_id") == (
+                                str(entity_id) if entity_id is not None else None
+                            )
+                            and existing.get("actor") == actor
+                            and existing.get("payload") == payload
+                            and existing.get("evidence", {}) == (evidence or {})
+                        )
+                        if not same_request:
+                            raise MemoryValidationError(
+                                "event_id already exists with different event content."
+                            )
                         return existing
 
                 previous_hash = (
@@ -447,7 +466,10 @@ class UDEMemoryManager:
                     handle.flush()
                     os.fsync(handle.fileno())
 
-        self._rebuild_materialized_state()
+                # Keep append + materialization under the same process lock.
+                # This prevents two writers from leaving a stale state snapshot.
+                self._rebuild_materialized_state()
+
         return event_base
 
     def record_ai_suggestions(
@@ -693,15 +715,26 @@ class UDEMemoryManager:
         }
 
     def load_state(self, rebuild: bool = False) -> Dict[str, Any]:
+        # Always validate the source-of-truth log before trusting a cached view.
+        events = self._read_and_verify_events()
+        expected_count = len(events)
+        expected_hash = events[-1]["event_hash"] if events else ZERO_HASH
+
         if rebuild or not self.state_path.exists():
             return self._rebuild_materialized_state()
 
         try:
             with open(self.state_path, "r", encoding="utf-8") as handle:
                 state = json.load(handle)
-            if state.get("schema_version") != SCHEMA_VERSION:
+            if (
+                state.get("schema_version") != SCHEMA_VERSION
+                or state.get("event_count") != expected_count
+                or state.get("last_event_hash") != expected_hash
+            ):
                 return self._rebuild_materialized_state()
             return state
+        except MemoryIntegrityError:
+            raise
         except Exception:
             # Derived state is disposable; the event log is authoritative.
             return self._rebuild_materialized_state()
