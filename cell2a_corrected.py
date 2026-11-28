@@ -1520,11 +1520,18 @@ def gemini_vision_review(
             "You are the visual QC director for a scientifically "
             "accurate documentary. Inspect three supplied PNG images "
             "as a chronological START, MIDDLE, END sequence.\n\n"
-            "Judge every image against its own intended description. "
-            "Check scientific plausibility, subject identity, composition, "
-            "major artifacts, and consistency with the intended scene. "
-            "Do not reject a compatible dark or dramatic cinematic image "
-            "merely for its style.\n\n"
+            "Judge every image against its own intended keyframe description "
+            "AND the full shot specification supplied with it. Check exact "
+            "subject identity, camera angle, framing, spatial positions, "
+            "environment, scale, lighting, scientific plausibility, major "
+            "artifacts, and chronological stage progression. Explicitly "
+            "reject images that depict a different scene or camera view, "
+            "even if they are attractive or scientifically plausible in "
+            "isolation. For space/vacuum shots, reject terrestrial blue sky, "
+            "clouds or atmospheric haze. Reject split screens, collages, "
+            "tunnels/portals when an orbital debris ring is specified, and "
+            "missing Earth/Moon/planet subjects when required. Do not reject "
+            "a compatible dark or dramatic cinematic image merely for style.\n\n"
             "For every rejected stage, provide a corrected detailed image "
             "generation prompt. Preserve the intended subject. Do not "
             "invent unrelated people, animals, buildings, vehicles, "
@@ -1581,7 +1588,15 @@ def gemini_vision_review(
             "text": (
                 f"\nIMAGE LABEL: {stage}\n"
                 f"SHOT ID: {shot_id}\n"
-                f"INTENDED DESCRIPTION: "
+                f"SHOT VISUAL DESCRIPTION: "
+                f"{item.get('shot_visual_description', '')}\n"
+                f"SUBJECT AND ACTION: "
+                f"{item.get('shot_subject_and_action', '')}\n"
+                f"CAMERA AND COMPOSITION: "
+                f"{item.get('shot_composition_and_lens', '')}\n"
+                f"LIGHTING AND ATMOSPHERE: "
+                f"{item.get('shot_lighting_and_atmosphere', '')}\n"
+                f"INTENDED KEYFRAME DESCRIPTION: "
                 f"{item['original_description']}\n"
                 f"INTERMEDIATE SOURCE DESCRIPTIONS: "
                 f"{json.dumps(item['original_intermediate_descriptions'], ensure_ascii=False)}\n"
@@ -2744,48 +2759,33 @@ except Exception as e:
 # ------------------------- TARGETED REPAIR --------------------------
 
 def make_repair_prompt(item, review):
-    # Keep the original complete prompt (including the project's fixed
-    # documentary/style constraints) and append Gemini's repair advice.
-    # Gemini advice is guidance, not a replacement for scene identity.
+    # Keep the concise, subject-first production specification and put
+    # the observed defect correction immediately after it.
     base_prompt = str(
         item.get("original_prompt")
         or item.get("original_description")
         or ""
     ).strip()
-
-    suggested = str(
-        review.get("repair_prompt", "")
-    ).strip()
-
+    suggested = str(review.get("repair_prompt", "")).strip()
     issues = review.get("issues", [])
     if not isinstance(issues, list):
         issues = [str(issues)]
     issue_text = "; ".join(
-        str(x).strip()
-        for x in issues
-        if str(x).strip()
+        str(x).strip() for x in issues if str(x).strip()
     )
-
-    directives = []
-    if suggested:
-        directives.append(
-            "Visual-QC repair guidance: " + suggested
-        )
-    if issue_text:
-        directives.append(
-            "Correct these identified visual defects: " + issue_text
-        )
-
-    directives.extend([
-        "Preserve the original scene, intended subject, identity, "
-        "composition intent, and scientific meaning.",
-        "Do not introduce unrelated subjects, objects, labels, text, "
-        "watermarks, borders, or captions.",
-        "Maintain the original cinematic scientific-documentary style, "
-        "physically plausible environment, realistic lighting and textures."
-    ])
-
-    return base_prompt + ". " + " ".join(directives)
+    correction = " ".join(
+        x for x in (
+            "Required visual correction: " + issue_text if issue_text else "",
+            "Specific repair guidance: " + suggested if suggested else "",
+        ) if x
+    )
+    return (
+        base_prompt
+        + (". " + correction if correction else "")
+        + ". Preserve the intended subject, spatial layout, camera framing "
+          "and scientific meaning. No unrelated objects, split screen, "
+          "collage, text, watermark or border."
+    )
 
 
 def regenerate_one(
@@ -3391,9 +3391,31 @@ for shot_number, shot_id in enumerate(
 
             break
 
+        # Sequential image conditioning creates a dependency chain:
+        # if START changes, MIDDLE and END must be reconditioned; if
+        # MIDDLE changes, END must be reconditioned. Regenerate only the
+        # rejected stage and its downstream dependent suffix.
+        if rejected:
+            earliest_index = min(STAGES.index(stage) for stage in rejected)
+            for dependent_stage in STAGES[earliest_index:]:
+                if dependent_stage not in rejected:
+                    rejected.append(dependent_stage)
+                    inherited = dict(review_map[dependent_stage])
+                    inherited["issues"] = list(inherited.get("issues", [])) + [
+                        "Regenerated because an earlier conditioned keyframe changed; "
+                        "preserve continuity with the newly regenerated predecessor."
+                    ]
+                    inherited["repair_prompt"] = (
+                        "Continue the same scene, camera perspective, subject identity "
+                        "and spatial layout from the newly regenerated preceding frame."
+                    )
+                    review_map[dependent_stage] = inherited
+
+        rejected = [stage for stage in STAGES if stage in rejected]
         repair_failures_this_round = []
 
-        # Regenerate only explicitly rejected individual frames.
+        # Rebuild the affected suffix in chronological order. Each frame
+        # automatically conditions on the latest hash-verified predecessor.
         for stage in rejected:
 
             success = regenerate_one(
@@ -3697,6 +3719,8 @@ manifest = {
     "production_sha256": production_hash,
     "image_model": IMAGE_MODEL,
     "gemini_model": GEMINI_MODEL,
+    "generation_profile": GENERATION_PROFILE,
+    "prompt_schema_version": PROMPT_SCHEMA_VERSION,
 
     "dynamic_structure": {
         "chapters": EXPECTED_CHAPTERS,
@@ -3711,6 +3735,12 @@ manifest = {
         "height": HEIGHT,
         "steps": STEPS,
         "guidance_scale": GUIDANCE,
+        "generation_profile": GENERATION_PROFILE,
+        "prompt_schema_version": PROMPT_SCHEMA_VERSION,
+        "conditioning_method": "sequential_img2img",
+        "img2img_strength": IMG2IMG_STRENGTH,
+        "img2img_steps": IMG2IMG_STEPS,
+        "negative_visual_constraints": NEGATIVE_VISUAL_CONSTRAINTS,
         "dtype": str(DTYPE),
         "base_seed": BASE_SEED,
         "max_generation_attempts":
@@ -3759,6 +3789,8 @@ visual_report = {
     "run_signature": RUN_SIGNATURE,
     "gemini_model": GEMINI_MODEL,
     "image_model": IMAGE_MODEL,
+    "generation_profile": GENERATION_PROFILE,
+    "prompt_schema_version": PROMPT_SCHEMA_VERSION,
 
     "dynamic_structure": {
         "chapters": EXPECTED_CHAPTERS,
