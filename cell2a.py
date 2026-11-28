@@ -887,9 +887,9 @@ UDEMemoryManager = _memory_module.UDEMemoryManager
 # Directory name is the stable fallback identity for a production folder.
 # Explicit IDs from production.json take priority when available.
 MEMORY_PRODUCTION_ID = str(
-    production.get("production_id")
-    or production.get("documentary_id")
-    or production.get("id")
+    selected["production"].get("production_id")
+    or selected["production"].get("documentary_id")
+    or selected["production"].get("id")
     or OUTPUT_DIR.name
 ).strip()
 
