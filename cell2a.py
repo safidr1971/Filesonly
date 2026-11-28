@@ -1071,13 +1071,13 @@ def literal_prompt_text(value):
     """
     text_value = normalize_text(value)
     text_value = re.sub(
-        r"\\b(?:[\\w'-]+\\s+){1,8}(?:analogy|metaphor)\\b",
+        r"\b(?:[\w'-]+\s+){1,8}(?:analogy|metaphor)\b",
         "",
         text_value,
         flags=re.I,
-    )
-    text_value = re.sub(r"\\s+([,;])", r"\\1", text_value)
-    text_value = re.sub(r"([,;])\\s*[,;]+", r"\\1", text_value)
+    text_value = re.sub(r"\s+([,;])", r"\1", text_value)
+    text_value = re.sub(r"([,;])\s*[,;]+", r"\1", text_value)
+    text_value = re.sub(r"\s{2,}", " ", text_value)
     text_value = re.sub(r"\\s{2,}", " ", text_value)
     return text_value.strip(" ,;")
 
