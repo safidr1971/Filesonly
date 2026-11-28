@@ -1,6 +1,6 @@
 """
 UDE Shared Memory Manager
-Version: 1.0.3
+Version: 1.0.4
 
 A dependency-free, restart-safe memory foundation for UDE phases 1, 2A, 2B and 3.
 
@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 
-MEMORY_MANAGER_VERSION = "1.0.3"
+MEMORY_MANAGER_VERSION = "1.0.4"
 SCHEMA_VERSION = "1.0.0"
 
 PHASES = {"phase1", "phase2a", "phase2b", "phase3", "system"}
@@ -695,7 +695,9 @@ class UDEMemoryManager:
 
     def _rebuild_materialized_state(self) -> Dict[str, Any]:
         events = self._read_and_verify_events()
-        state = _empty_state(self.production_id)
+        # Production identity must be reconstructed from the event log,
+        # never injected from the current caller's constructor arguments.
+        state = _empty_state()
 
         seen_ids = set()
         for event in events:
@@ -995,6 +997,13 @@ def self_test() -> Dict[str, Any]:
 
         manager.create_snapshot("self_test")
         manager.recover()
+
+        # Reopening without a constructor-supplied ID must recover identity
+        # from the authoritative production_initialized event.
+        reopened_manager = UDEMemoryManager(temp_dir)
+        reopened_manager.recover()
+        assert reopened_manager.load_state()["production_id"] == "self-test"
+
         report = manager.verify_integrity()
         context = manager.get_context(phase="phase2a", entity_id="shot_test")
 
@@ -1037,6 +1046,7 @@ def self_test() -> Dict[str, Any]:
             "status": "PASS",
             "tests": [
                 "initialization",
+                "production_identity_replay_after_reopen",
                 "event_append_and_hash_chain",
                 "confirmed_fact_requires_evidence",
                 "event_id_idempotency_and_conflict_detection",
