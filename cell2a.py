@@ -1,7 +1,7 @@
 
 # ================================================================
 # UDE — CELL 2A / PHASE 2A
-# CELL VERSION: 2.5.7
+# CELL VERSION: 2.5.8
 # DYNAMIC KEYFRAME GENERATION + GEMINI VISUAL QC + DYNAMIC REPAIR
 # ================================================================
 # COMPLETE REPLACEMENT — NO CELL 2B
@@ -42,6 +42,7 @@ import shutil
 import hashlib
 import base64
 import inspect
+import importlib.util
 import warnings
 import logging
 import sys
@@ -91,7 +92,7 @@ MIN_ACCEPTABLE_SCORE = 60
 
 CHECKPOINT_PATH_NAME = "phase2a_checkpoint_seqv8.json"
 
-CELL_VERSION = "2.5.7"
+CELL_VERSION = "2.5.8"
 CELL_STARTED = time.time()
 
 
@@ -826,6 +827,105 @@ else:
 PRODUCTION_PATH = selected["production_path"]
 OUTPUT_DIR = PRODUCTION_PATH.parent
 
+# ------------------------- SHARED UDE MEMORY ------------------------
+# The memory manager is fetched from an immutable, tested Git commit.
+# It uses only the Python standard library; no extra model or GPU is used.
+MEMORY_MANAGER_VERSION_EXPECTED = "1.0.4"
+MEMORY_MANAGER_COMMIT = "cda01a7ad265420da1bdd2aca768492297dd0ecc"
+MEMORY_MANAGER_URL = (
+    "https://raw.githubusercontent.com/safidr1971/Filesonly/"
+    + MEMORY_MANAGER_COMMIT
+    + "/ude_memory_manager.py"
+)
+MEMORY_RUNTIME_DIR = Path("/kaggle/working/ude_runtime")
+MEMORY_MODULE_PATH = MEMORY_RUNTIME_DIR / "ude_memory_manager.py"
+MEMORY_RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
+
+_memory_download_started = time.time()
+_memory_response = requests.get(MEMORY_MANAGER_URL, timeout=60)
+_memory_response.raise_for_status()
+_memory_source_bytes = _memory_response.content
+_memory_source_text = _memory_source_bytes.decode("utf-8")
+
+if (
+    f'MEMORY_MANAGER_VERSION = "{MEMORY_MANAGER_VERSION_EXPECTED}"'
+    not in _memory_source_text
+):
+    raise RuntimeError(
+        "Pinned UDE memory manager source does not match expected version "
+        f"{MEMORY_MANAGER_VERSION_EXPECTED}."
+    )
+
+_memory_temp_path = MEMORY_MODULE_PATH.with_name(
+    MEMORY_MODULE_PATH.name + ".tmp"
+)
+_memory_temp_path.write_bytes(_memory_source_bytes)
+os.replace(_memory_temp_path, MEMORY_MODULE_PATH)
+MEMORY_MANAGER_SOURCE_SHA256 = hashlib.sha256(
+    _memory_source_bytes
+).hexdigest()
+
+_memory_spec = importlib.util.spec_from_file_location(
+    "ude_memory_manager_v104",
+    MEMORY_MODULE_PATH,
+)
+if _memory_spec is None or _memory_spec.loader is None:
+    raise RuntimeError("Could not create the UDE memory manager import spec.")
+
+_memory_module = importlib.util.module_from_spec(_memory_spec)
+sys.modules[_memory_spec.name] = _memory_module
+_memory_spec.loader.exec_module(_memory_module)
+
+if (
+    getattr(_memory_module, "MEMORY_MANAGER_VERSION", None)
+    != MEMORY_MANAGER_VERSION_EXPECTED
+):
+    raise RuntimeError("Imported UDE memory manager version mismatch.")
+
+UDEMemoryManager = _memory_module.UDEMemoryManager
+
+# Directory name is the stable fallback identity for a production folder.
+# Explicit IDs from production.json take priority when available.
+MEMORY_PRODUCTION_ID = str(
+    production.get("production_id")
+    or production.get("documentary_id")
+    or production.get("id")
+    or OUTPUT_DIR.name
+).strip()
+
+if not MEMORY_PRODUCTION_ID:
+    raise RuntimeError("Could not determine a stable UDE production ID.")
+
+MEMORY = UDEMemoryManager(
+    OUTPUT_DIR,
+    production_id=MEMORY_PRODUCTION_ID,
+)
+MEMORY_INIT_REPORT = MEMORY.initialize()
+
+if MEMORY_INIT_REPORT.get("status") != "PASS":
+    raise RuntimeError(
+        "UDE shared memory initialization did not pass: "
+        + json.dumps(MEMORY_INIT_REPORT, ensure_ascii=False)
+    )
+
+MEMORY_CONTEXT_AT_START = MEMORY.get_context(
+    phase="phase2a",
+    max_failures=8,
+    max_repairs=8,
+    include_ai_suggestions=True,
+)
+
+print("\nUDE SHARED MEMORY")
+print("Manager version:", MEMORY_MANAGER_VERSION_EXPECTED)
+print("Manager source commit:", MEMORY_MANAGER_COMMIT)
+print("Manager source SHA-256:", MEMORY_MANAGER_SOURCE_SHA256)
+print("Production memory ID:", MEMORY_PRODUCTION_ID)
+print("Event count:", MEMORY_INIT_REPORT.get("event_count"))
+print("Prior Phase 2A failures:", len(MEMORY_CONTEXT_AT_START.get("failures", [])))
+print("Prior Phase 2A repair attempts:", len(MEMORY_CONTEXT_AT_START.get("repair_attempts", [])))
+print("Memory bootstrap elapsed:", round(time.time() - _memory_download_started, 2), "seconds")
+print("Memory event log:", MEMORY.event_log_path)
+
 run_manifest = selected["run_manifest"]
 phase1_validation = selected["validation"]
 production = selected["production"]
@@ -1550,6 +1650,62 @@ RUN_SIGNATURE = sha256_text(
         sort_keys=True,
         ensure_ascii=False,
     )
+)
+
+
+def _ude_memory_event_id(event_type, entity_id, payload, evidence=None):
+    identity = {
+        "production_id": MEMORY_PRODUCTION_ID,
+        "phase": "phase2a",
+        "run_signature": RUN_SIGNATURE,
+        "event_type": event_type,
+        "entity_id": entity_id,
+        "payload": payload,
+        "evidence": evidence or {},
+    }
+    digest = sha256_text(json.dumps(
+        identity,
+        sort_keys=True,
+        ensure_ascii=False,
+        default=str,
+    ))
+    return f"phase2a:{RUN_SIGNATURE[:16]}:{event_type}:{digest[:24]}"
+
+
+def record_phase2a_memory_event(
+    event_type,
+    payload,
+    *,
+    entity_id=None,
+    evidence=None,
+    actor="system",
+):
+    return MEMORY.record_event(
+        event_type,
+        phase="phase2a",
+        entity_id=entity_id,
+        payload=payload,
+        evidence=evidence or {},
+        actor=actor,
+        event_id=_ude_memory_event_id(
+            event_type,
+            entity_id,
+            payload,
+            evidence,
+        ),
+    )
+
+
+record_phase2a_memory_event(
+    "phase_state_recorded",
+    {
+        "status": "RUNNING",
+        "cell_version": CELL_VERSION,
+        "run_signature": RUN_SIGNATURE,
+        "production_sha256": production_hash,
+        "generation_profile": GENERATION_PROFILE,
+        "memory_manager_version": MEMORY_MANAGER_VERSION_EXPECTED,
+    },
 )
 
 
@@ -3234,6 +3390,63 @@ def make_repair_prompt(item, review, pipe):
         ("Lighting: " + literal_prompt_text(item.get("shot_lighting_and_atmosphere", "")))
         if item.get("shot_lighting_and_atmosphere") else "",
     ])
+
+    # Add compact history from earlier Phase 2A runs. Prior AI observations
+    # remain explicitly unverified; current visual evidence always takes priority.
+    prior_memory = MEMORY.get_context(
+        phase="phase2a",
+        entity_id=item["shot_id"],
+        max_failures=5,
+        max_repairs=5,
+        include_ai_suggestions=True,
+    )
+    memory_notes = []
+
+    for failure in prior_memory.get("failures", [])[-5:]:
+        if failure.get("entity_id") != item["shot_id"]:
+            continue
+        details = failure.get("payload", {})
+        summary = " | ".join(
+            str(details.get(key, "")).strip()
+            for key in (
+                "key", "title", "cause", "wrong_assumption",
+                "correction", "prevention_check", "reason",
+            )
+            if details.get(key)
+        )
+        if summary:
+            memory_notes.append("Prior recorded failure: " + summary[:700])
+
+    for repair in prior_memory.get("repair_attempts", [])[-5:]:
+        if repair.get("entity_id") != item["shot_id"]:
+            continue
+        details = repair.get("payload", {})
+        summary = " | ".join(
+            str(details.get(key, "")).strip()
+            for key in (
+                "stage", "defect_class", "status", "issues", "error",
+            )
+            if details.get(key)
+        )
+        if summary:
+            memory_notes.append("Prior repair outcome: " + summary[:500])
+
+    for suggestion in prior_memory.get("ai_suggestions", [])[-3:]:
+        if suggestion.get("entity_id") != item["shot_id"]:
+            continue
+        details = suggestion.get("payload", {})
+        memory_notes.append(
+            "Prior UNVERIFIED AI observation (not an established fact): "
+            + json.dumps(details, ensure_ascii=False, default=str)[:500]
+        )
+
+    if memory_notes:
+        context.append(
+            "Relevant production memory from earlier runs. "
+            "Use only as historical context; follow the current shot "
+            "specification and current visual evidence if they differ: "
+            + " ".join(memory_notes[-8:])
+        )
 
     item["_repair_prompt_compaction"] = {
         "method": "tokenizer_measured_grammatical_filler_removal_and_priority_pruning",
