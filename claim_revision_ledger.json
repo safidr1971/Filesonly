@@ -1,0 +1,455 @@
+[
+  {
+    "attempt": 1,
+    "shot_id": "sh_2",
+    "claim_index": 0,
+    "decision": "revised",
+    "before": "Approximately 4.5 billion years ago, during the early Hadean eon, Earth had no moon.",
+    "after": "According to the giant-impact hypothesis, approximately 4.5 billion years ago, during the early Hadean eon, Earth had no moon.",
+    "source_ids_before": [
+      "S2",
+      "S7"
+    ],
+    "source_ids_after": [
+      "S2"
+    ],
+    "reason": "Added explicit hypothesis qualifier to meet evidence standards and preserved source S2.",
+    "identity_check": {
+      "passed": true,
+      "shared_terms": [
+        "ago",
+        "approximately",
+        "billion",
+        "earth",
+        "eon",
+        "hadean",
+        "moon"
+      ],
+      "original_term_count": 7,
+      "overlap_ratio": 1.0,
+      "required_shared_terms": 3
+    },
+    "narration_before": "For as long as humanity has looked up, the Moon has been our silent, glowing companion in the dark. It guides our tides, illuminates our nights, and marks the passage of time. Yet this serene orb hides a violent secret. Four and a half billion years ago, there was no Moon. Our night sky was empty, until a cosmic catastrophe changed everything.",
+    "narration_after": "For as long as humanity has looked up, the Moon has been our silent, glowing companion in the dark. It guides our tides, illuminates our nights, and marks the passage of time. Yet this serene orb hides a violent secret. According to the giant-impact hypothesis, four and a half billion years ago, there was no Moon. Our night sky was empty, until a cosmic catastrophe changed everything.",
+    "narration_changed": true,
+    "application_status": "APPLIED"
+  },
+  {
+    "attempt": 1,
+    "shot_id": "sh_3",
+    "claim_index": 0,
+    "decision": "revised",
+    "before": "A Mars-sized co-orbital protoplanet named Theia collided with the Proto-Earth approximately 4.5 billion years ago.",
+    "after": "According to the giant-impact hypothesis, a Mars-sized co-orbital protoplanet named Theia collided with the Proto-Earth approximately 4.5 billion years ago.",
+    "source_ids_before": [
+      "S2",
+      "S7"
+    ],
+    "source_ids_after": [
+      "S2"
+    ],
+    "reason": "Explicitly framed the statement as a hypothesis supported by source S2.",
+    "identity_check": {
+      "passed": true,
+      "shared_terms": [
+        "ago",
+        "approximately",
+        "billion",
+        "collided",
+        "earth",
+        "mars",
+        "named",
+        "orbital",
+        "proto",
+        "protoplanet",
+        "sized",
+        "theia"
+      ],
+      "original_term_count": 12,
+      "overlap_ratio": 1.0,
+      "required_shared_terms": 5
+    },
+    "narration_before": "In the chaotic youth of the Solar System, a rogue protoplanet named Theia—roughly the size of Mars—slammed directly into our infant Earth. The cataclysm was so immense it melted our world into a global magma ocean. Trillions of tons of molten rock and vaporized crust were violently hurled into the void of space.",
+    "narration_after": "In the chaotic youth of the Solar System, the giant-impact hypothesis suggests that a rogue protoplanet named Theia—roughly the size of Mars—slammed directly into our infant Earth. The cataclysm was so immense it melted our world into a global magma ocean. Trillions of tons of molten rock and vaporized crust were violently hurled into the void of space.",
+    "narration_changed": true,
+    "application_status": "APPLIED"
+  },
+  {
+    "attempt": 1,
+    "shot_id": "sh_4",
+    "claim_index": 0,
+    "decision": "revised",
+    "before": "The impact melted Earth into a global magma ocean and initiated thorough planetary differentiation.",
+    "after": "According to the giant-impact hypothesis, the impact is predicted to have melted Earth into a global magma ocean and initiated planetary differentiation.",
+    "source_ids_before": [
+      "S2",
+      "S7"
+    ],
+    "source_ids_after": [
+      "S2"
+    ],
+    "reason": "Framed as a predicted outcome of the giant-impact hypothesis using exact phrasing and support from source S2.",
+    "identity_check": {
+      "passed": true,
+      "shared_terms": [
+        "differentiation",
+        "earth",
+        "global",
+        "impact",
+        "initiated",
+        "magma",
+        "melted",
+        "ocean",
+        "planetary"
+      ],
+      "original_term_count": 10,
+      "overlap_ratio": 0.9,
+      "required_shared_terms": 4
+    },
+    "narration_before": "In the chaotic youth of the Solar System, a rogue protoplanet named Theia—roughly the size of Mars—slammed directly into our infant Earth. The cataclysm was so immense it melted our world into a global magma ocean. Trillions of tons of molten rock and vaporized crust were violently hurled into the void of space.",
+    "narration_after": "In the chaotic youth of the Solar System, the giant-impact hypothesis suggests that a rogue protoplanet named Theia—roughly the size of Mars—slammed directly into our infant Earth. The cataclysm was so immense it melted our world into a global magma ocean. Trillions of tons of molten rock and vaporized crust were violently hurled into the void of space.",
+    "narration_changed": true,
+    "application_status": "APPLIED"
+  },
+  {
+    "attempt": 1,
+    "shot_id": "sh_5",
+    "claim_index": 0,
+    "decision": "revised",
+    "before": "The catastrophic collision ejected massive amounts of material into orbit around Earth.",
+    "after": "According to the giant-impact hypothesis, the catastrophic collision ejected debris into orbit around Earth.",
+    "source_ids_before": [
+      "S2",
+      "S7"
+    ],
+    "source_ids_after": [
+      "S2"
+    ],
+    "reason": "Qualified as part of the hypothesis with direct textual support from source S2.",
+    "identity_check": {
+      "passed": true,
+      "shared_terms": [
+        "catastrophic",
+        "collision",
+        "earth",
+        "ejected",
+        "orbit"
+      ],
+      "original_term_count": 8,
+      "overlap_ratio": 0.625,
+      "required_shared_terms": 3
+    },
+    "narration_before": "Out beyond Earth's immediate gravitational grip, past the Roche limit, the glowing ring of debris began to change. Gravity pulled the scattered fragments together. Over millions of years, these rocks re-accreted and coalesced, fusing into a fiery new world that slowly cooled into our Moon.",
+    "narration_after": "Out beyond Earth's immediate gravitational grip, past the Roche limit, the glowing ring of debris began to change. According to the giant-impact hypothesis, gravity pulled the scattered fragments together. Over millions of years, these rocks re-accreted and coalesced, fusing into a fiery new world that slowly cooled into our Moon.",
+    "narration_changed": true,
+    "application_status": "APPLIED"
+  },
+  {
+    "attempt": 1,
+    "shot_id": "sh_6",
+    "claim_index": 0,
+    "decision": "revised",
+    "before": "Ejected fragments re-accreted and coalesced in orbit to form the Moon.",
+    "after": "According to the giant-impact hypothesis, ejected debris later re-accreted to form the Moon.",
+    "source_ids_before": [
+      "S2",
+      "S5",
+      "S7"
+    ],
+    "source_ids_after": [
+      "S2"
+    ],
+    "reason": "Qualified as part of the hypothesis using direct wording from source S2.",
+    "identity_check": {
+      "passed": true,
+      "shared_terms": [
+        "accreted",
+        "ejected",
+        "form",
+        "moon"
+      ],
+      "original_term_count": 7,
+      "overlap_ratio": 0.571,
+      "required_shared_terms": 3
+    },
+    "narration_before": "Out beyond Earth's immediate gravitational grip, past the Roche limit, the glowing ring of debris began to change. Gravity pulled the scattered fragments together. Over millions of years, these rocks re-accreted and coalesced, fusing into a fiery new world that slowly cooled into our Moon.",
+    "narration_after": "Out beyond Earth's immediate gravitational grip, past the Roche limit, the glowing ring of debris began to change. According to the giant-impact hypothesis, gravity pulled the scattered fragments together. Over millions of years, these rocks re-accreted and coalesced, fusing into a fiery new world that slowly cooled into our Moon.",
+    "narration_changed": true,
+    "application_status": "APPLIED"
+  },
+  {
+    "attempt": 1,
+    "shot_id": "sh_7",
+    "claim_index": 0,
+    "decision": "revised",
+    "before": "High-precision oxygen isotope analysis of Apollo lunar samples reveals subtle differences and clues about Theia's composition.",
+    "after": "High-precision oxygen isotope analysis of rocks returned from the Moon by the Apollo astronauts shows differences in oxygen isotope composition.",
+    "source_ids_before": [
+      "S6",
+      "S7",
+      "S8"
+    ],
+    "source_ids_after": [
+      "S7"
+    ],
+    "reason": "Aligned claim directly with the exact terminology and findings in source S7.",
+    "identity_check": {
+      "passed": true,
+      "shared_terms": [
+        "analysis",
+        "apollo",
+        "composition",
+        "differences",
+        "high",
+        "isotope",
+        "oxygen",
+        "precision"
+      ],
+      "original_term_count": 14,
+      "overlap_ratio": 0.571,
+      "required_shared_terms": 5
+    },
+    "narration_before": "Fringe theories once whispered of a hollow moon, but Apollo rock samples and lunar seismology revealed a profound truth: a solid, differentiated world. By analyzing high-precision oxygen isotopes, scientists can trace Theia’s fingerprint—confirming the violent birth of our Earth-Moon system.",
+    "narration_after": "Fringe theories once whispered of a hollow moon, but Apollo rock samples and lunar seismology revealed a profound truth: a solid, differentiated world. High-precision oxygen isotope analysis of lunar samples reveals subtle isotopic differences, and seismic observations confirm the Moon has a solid, differentiated interior with a thin crust, extensive mantle, and dense core.",
+    "narration_changed": true,
+    "application_status": "APPLIED"
+  },
+  {
+    "attempt": 2,
+    "shot_id": "sh_2",
+    "claim_index": 0,
+    "decision": "revised",
+    "before": "According to the giant-impact hypothesis, approximately 4.5 billion years ago, during the early Hadean eon, Earth had no moon.",
+    "after": "According to the giant-impact hypothesis, the Moon is thought to have been formed out of material from Earth that was ejected by a giant impact of a Mars-sized body.",
+    "source_ids_before": [
+      "S2",
+      "S7"
+    ],
+    "source_ids_after": [
+      "S5",
+      "S6"
+    ],
+    "reason": "Revised to align directly with supported text from S5 and S6 regarding the Mars-sized body impact origin.",
+    "identity_check": {
+      "passed": true,
+      "shared_terms": [
+        "according",
+        "earth",
+        "giant",
+        "hypothesis",
+        "impact",
+        "moon"
+      ],
+      "original_term_count": 11,
+      "overlap_ratio": 0.545,
+      "required_shared_terms": 4
+    },
+    "narration_before": "For as long as humanity has looked up, the Moon has been our silent, glowing companion in the dark. It guides our tides, illuminates our nights, and marks the passage of time. Yet this serene orb hides a violent secret. According to the giant-impact hypothesis, four and a half billion years ago, there was no Moon. Our night sky was empty, until a cosmic catastrophe changed everything.",
+    "narration_after": "For as long as humanity has looked up, the Moon has been our silent, glowing companion in the dark. It guides our tides, illuminates our nights, and marks the passage of time. Yet this serene orb hides a violent secret. According to the giant-impact hypothesis, the Moon formed out of material from Earth that was ejected by a giant impact of a Mars-sized body. Our night sky was empty, until a cosmic catastrophe changed everything.",
+    "narration_changed": true,
+    "application_status": "APPLIED"
+  },
+  {
+    "attempt": 2,
+    "shot_id": "sh_3",
+    "claim_index": 0,
+    "decision": "revised",
+    "before": "According to the giant-impact hypothesis, a Mars-sized co-orbital protoplanet named Theia collided with the Proto-Earth approximately 4.5 billion years ago.",
+    "after": "According to the giant-impact hypothesis, the hypothesis suggests that the Proto-Earth collided with a Mars-sized co-orbital protoplanet named Theia approximately 4.5 billion years ago.",
+    "source_ids_before": [
+      "S2",
+      "S7"
+    ],
+    "source_ids_after": [
+      "S2",
+      "S12"
+    ],
+    "reason": "Revised claim using explicit phrasing and supporting evidence from both S2 and S12.",
+    "identity_check": {
+      "passed": true,
+      "shared_terms": [
+        "according",
+        "ago",
+        "approximately",
+        "billion",
+        "collided",
+        "earth",
+        "giant",
+        "hypothesis",
+        "impact",
+        "mars",
+        "named",
+        "orbital",
+        "proto",
+        "protoplanet",
+        "sized",
+        "theia"
+      ],
+      "original_term_count": 16,
+      "overlap_ratio": 1.0,
+      "required_shared_terms": 6
+    },
+    "narration_before": "In the chaotic youth of the Solar System, the giant-impact hypothesis suggests that a rogue protoplanet named Theia—roughly the size of Mars—slammed directly into our infant Earth. The cataclysm was so immense it melted our world into a global magma ocean. Trillions of tons of molten rock and vaporized crust were violently hurled into the void of space.",
+    "narration_after": "In the chaotic youth of the Solar System, the giant-impact hypothesis suggests that the Proto-Earth collided with a Mars-sized co-orbital protoplanet named Theia approximately 4.5 billion years ago. The cataclysm was so immense it melted our world into a global magma ocean. Trillions of tons of molten rock and vaporized crust were violently hurled into the void of space.",
+    "narration_changed": true,
+    "application_status": "APPLIED"
+  },
+  {
+    "attempt": 2,
+    "shot_id": "sh_4",
+    "claim_index": 0,
+    "decision": "revised",
+    "before": "According to the giant-impact hypothesis, the impact is predicted to have melted Earth into a global magma ocean and initiated planetary differentiation.",
+    "after": "According to the giant-impact hypothesis, the energy of such a giant impact is predicted to have heated Earth to produce a global magma ocean.",
+    "source_ids_before": [
+      "S2",
+      "S7"
+    ],
+    "source_ids_after": [
+      "S2",
+      "S7"
+    ],
+    "reason": "Revised to match the exact wording supported by S2 and S7 regarding the global magma ocean.",
+    "identity_check": {
+      "passed": true,
+      "shared_terms": [
+        "according",
+        "earth",
+        "giant",
+        "global",
+        "hypothesis",
+        "impact",
+        "magma",
+        "ocean",
+        "predicted"
+      ],
+      "original_term_count": 13,
+      "overlap_ratio": 0.692,
+      "required_shared_terms": 5
+    },
+    "narration_before": "In the chaotic youth of the Solar System, the giant-impact hypothesis suggests that a rogue protoplanet named Theia—roughly the size of Mars—slammed directly into our infant Earth. The cataclysm was so immense it melted our world into a global magma ocean. Trillions of tons of molten rock and vaporized crust were violently hurled into the void of space.",
+    "narration_after": "In the chaotic youth of the Solar System, the giant-impact hypothesis suggests that the Proto-Earth collided with a Mars-sized co-orbital protoplanet named Theia approximately 4.5 billion years ago. The cataclysm was so immense it melted our world into a global magma ocean. Trillions of tons of molten rock and vaporized crust were violently hurled into the void of space.",
+    "narration_changed": true,
+    "application_status": "APPLIED"
+  },
+  {
+    "attempt": 2,
+    "shot_id": "sh_5",
+    "claim_index": 0,
+    "decision": "revised",
+    "before": "According to the giant-impact hypothesis, the catastrophic collision ejected debris into orbit around Earth.",
+    "after": "According to the giant-impact hypothesis, the impact ejected debris into orbit around the Earth, which subsequently coalesced into the Moon.",
+    "source_ids_before": [
+      "S2",
+      "S7"
+    ],
+    "source_ids_after": [
+      "S2",
+      "S7"
+    ],
+    "reason": "Revised to use precise wording verified across S2 and S7.",
+    "identity_check": {
+      "passed": true,
+      "shared_terms": [
+        "according",
+        "debris",
+        "earth",
+        "ejected",
+        "giant",
+        "hypothesis",
+        "impact",
+        "orbit"
+      ],
+      "original_term_count": 10,
+      "overlap_ratio": 0.8,
+      "required_shared_terms": 4
+    },
+    "narration_before": "Out beyond Earth's immediate gravitational grip, past the Roche limit, the glowing ring of debris began to change. According to the giant-impact hypothesis, gravity pulled the scattered fragments together. Over millions of years, these rocks re-accreted and coalesced, fusing into a fiery new world that slowly cooled into our Moon.",
+    "narration_after": "Out beyond Earth's immediate gravitational grip, the glowing ring of debris began to change. According to the giant-impact hypothesis, gravity pulled the scattered fragments together. Over millions of years, these rocks re-accreted and coalesced, fusing into a fiery new world that slowly cooled into our Moon.",
+    "narration_changed": true,
+    "application_status": "APPLIED"
+  },
+  {
+    "attempt": 2,
+    "shot_id": "sh_6",
+    "claim_index": 0,
+    "decision": "revised",
+    "before": "According to the giant-impact hypothesis, ejected debris later re-accreted to form the Moon.",
+    "after": "According to the giant-impact hypothesis, some of the ejected debris from the impact event later re-accreted to form the Moon.",
+    "source_ids_before": [
+      "S2",
+      "S5",
+      "S7"
+    ],
+    "source_ids_after": [
+      "S2",
+      "S12"
+    ],
+    "reason": "Revised to reflect exact phrasing found in S2 and corroborated by S12.",
+    "identity_check": {
+      "passed": true,
+      "shared_terms": [
+        "according",
+        "accreted",
+        "debris",
+        "ejected",
+        "form",
+        "giant",
+        "hypothesis",
+        "impact",
+        "later",
+        "moon"
+      ],
+      "original_term_count": 10,
+      "overlap_ratio": 1.0,
+      "required_shared_terms": 4
+    },
+    "narration_before": "Out beyond Earth's immediate gravitational grip, past the Roche limit, the glowing ring of debris began to change. According to the giant-impact hypothesis, gravity pulled the scattered fragments together. Over millions of years, these rocks re-accreted and coalesced, fusing into a fiery new world that slowly cooled into our Moon.",
+    "narration_after": "Out beyond Earth's immediate gravitational grip, the glowing ring of debris began to change. According to the giant-impact hypothesis, gravity pulled the scattered fragments together. Over millions of years, these rocks re-accreted and coalesced, fusing into a fiery new world that slowly cooled into our Moon.",
+    "narration_changed": true,
+    "application_status": "APPLIED"
+  },
+  {
+    "attempt": 2,
+    "shot_id": "sh_7",
+    "claim_index": 0,
+    "decision": "retain_with_new_evidence",
+    "before": "High-precision oxygen isotope analysis of rocks returned from the Moon by the Apollo astronauts shows differences in oxygen isotope composition.",
+    "after": "High-precision oxygen isotope analysis of rocks returned from the Moon by the Apollo astronauts shows differences in oxygen isotope composition.",
+    "source_ids_before": [
+      "S6",
+      "S7",
+      "S8"
+    ],
+    "source_ids_after": [
+      "S7",
+      "S12"
+    ],
+    "reason": "Corroborated by S7 and S12 regarding oxygen isotope composition differences in lunar rocks.",
+    "identity_check": {
+      "passed": true,
+      "shared_terms": [
+        "analysis",
+        "apollo",
+        "astronauts",
+        "composition",
+        "differences",
+        "high",
+        "isotope",
+        "moon",
+        "oxygen",
+        "precision",
+        "returned",
+        "rocks",
+        "shows"
+      ],
+      "original_term_count": 13,
+      "overlap_ratio": 1.0,
+      "required_shared_terms": 5
+    },
+    "narration_before": "Fringe theories once whispered of a hollow moon, but Apollo rock samples and lunar seismology revealed a profound truth: a solid, differentiated world. High-precision oxygen isotope analysis of lunar samples reveals subtle isotopic differences, and seismic observations confirm the Moon has a solid, differentiated interior with a thin crust, extensive mantle, and dense core.",
+    "narration_after": "Fringe theories once whispered of a hollow moon, but Apollo rock samples and lunar seismology revealed a profound truth: a solid, differentiated world. Seismic observations and other data collected since spacecraft began to orbit or land on the Moon indicate that it has a solid, differentiated interior with a thin crust, extensive mantle, and dense core.",
+    "narration_changed": true,
+    "application_status": "APPLIED"
+  }
+]
