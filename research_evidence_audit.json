@@ -1,0 +1,586 @@
+{
+  "source_assessments": [
+    {
+      "source_id": "S2",
+      "relevance": "relevant",
+      "reason": "Provides direct information regarding the giant-impact hypothesis, the Hadean eon timeframe, Theia, and Earth's magma ocean."
+    },
+    {
+      "source_id": "S7",
+      "relevance": "relevant",
+      "reason": "Provides information on the giant impact theory, the timing of the collision, Earth's magma oceans, and debris ejection."
+    },
+    {
+      "source_id": "S8",
+      "relevance": "relevant",
+      "reason": "Addresses Hollow Moon hypotheses as pseudoscientific and discusses seismic observations confirming a solid, differentiated interior."
+    },
+    {
+      "source_id": "S5",
+      "relevance": "relevant",
+      "reason": "Provides details on the Moon's average distance from Earth and its tidal locking leading to the same near side."
+    },
+    {
+      "source_id": "S6",
+      "relevance": "relevant",
+      "reason": "Provides identical details regarding the Moon's average distance from Earth and its tidal locking."
+    }
+  ],
+  "claim_assessments": [
+    {
+      "shot_id": "sh_1",
+      "claim_index": 0,
+      "classification": "directly_supported",
+      "qualification_required": "",
+      "scope_match": true,
+      "scope_reason": "The quoted passages from two independent sources explicitly confirm the formation timing of approximately 4.5 billion years ago in the early Hadean eon.",
+      "scope_terms": [
+        "4.5 billion years ago",
+        "early Hadean eon"
+      ],
+      "evidence": [
+        {
+          "source_id": "S2",
+          "quote": "approximately 4.5 billion years ago in the early Hadean eon",
+          "support_type": "direct",
+          "explanation": "Confirms the exact age and geological eon for the early Earth/giant-impact event."
+        },
+        {
+          "source_id": "S7",
+          "quote": "It smashed into the developing Earth 4.5 billion years ago.",
+          "support_type": "direct",
+          "explanation": "Provides independent support for the 4.5 billion years ago timeframe."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_1",
+        "claim_index": 0,
+        "verdict": "supported",
+        "reason": "Both sources confirm the time frame of the early Earth's formation and the specific eon mentioned in the claim.",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "quote": "The hypothesis suggests that the Proto-Earth collided with a Mars -sized co-orbital protoplanet likely from the L 4 or L 5 Lagrange points of the Earth's orbit [ 3 ] approximately 4.5 billion years ago in the early Hadean eon"
+          },
+          {
+            "source_id": "S7",
+            "quote": "It smashed into the developing Earth 4.5 billion years ago."
+          }
+        ],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_2",
+      "claim_index": 0,
+      "classification": "partially_supported",
+      "qualification_required": "The sources describe these conditions as a consequence of the giant impact rather than as independent background states of the early Earth prior to the impact.",
+      "scope_match": true,
+      "scope_reason": "The sources mention heat and magma ocean formation linked to the early Earth collision/impact period.",
+      "scope_terms": [
+        "magma ocean",
+        "heat"
+      ],
+      "evidence": [
+        {
+          "source_id": "S2",
+          "quote": "The energy of such a giant impact is predicted to have heated Earth to produce a global magma ocean",
+          "support_type": "partial",
+          "explanation": "Supports the heating and magma ocean aspect, but frames it as resulting from the giant impact energy."
+        },
+        {
+          "source_id": "S7",
+          "quote": "This collision produced enough heat to create magma oceans",
+          "support_type": "partial",
+          "explanation": "Supports the generation of intense heat and magma oceans from the impact."
+        }
+      ],
+      "limitations": [
+        "The sources do not explicitly itemize 'frequent impacts' as a general standalone state for the early Hadean in these specific excerpts."
+      ],
+      "independent_review": {
+        "shot_id": "sh_2",
+        "claim_index": 0,
+        "verdict": "partially_supported",
+        "reason": "The sources support that the early Earth experienced intense heat and a major impact (the giant impact), but they do not provide evidence for 'frequent impacts' during the Hadean eon.",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "quote": "The energy of such a giant impact is predicted to have heated Earth to produce a global magma ocean , and evidence of the resultant planetary differentiation of the heavier material sinking into Earth's mantle has been documented."
+          },
+          {
+            "source_id": "S7",
+            "quote": "This collision produced enough heat to create magma oceans and ejected a lot of debris into orbit around the Earth, which subsequently coalesced into the Moon."
+          }
+        ],
+        "qualification_needed": "The claim should specify that the heat and impact were caused by the giant impact, rather than implying general frequent impacts.",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_3",
+      "claim_index": 0,
+      "classification": "directly_supported",
+      "qualification_required": "",
+      "scope_match": true,
+      "scope_reason": "The sources confirm Theia as a Mars-sized co-orbital protoplanet located near specific Lagrange points.",
+      "scope_terms": [
+        "Mars-sized",
+        "co-orbital protoplanet",
+        "Lagrange points"
+      ],
+      "evidence": [
+        {
+          "source_id": "S2",
+          "quote": "collied with a Mars -sized co-orbital protoplanet likely from the L 4 or L 5 Lagrange points of the Earth's orbit",
+          "support_type": "direct",
+          "explanation": "Explicitly states Theia was a Mars-sized co-orbital protoplanet originating from Earth's Lagrange points."
+        },
+        {
+          "source_id": "S7",
+          "quote": "Theia was a body roughly the size of Mars or smaller",
+          "support_type": "direct",
+          "explanation": "Corroborates the size characteristics of Theia."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_3",
+        "claim_index": 0,
+        "verdict": "supported",
+        "reason": "Source S2 provides comprehensive support, detailing the size, co-orbital nature, and location (Lagrange points) of the protoplanet Theia. Source S7 confirms the size.",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "quote": "The hypothesis suggests that the Proto-Earth collided with a Mars -sized co-orbital protoplanet likely from the L 4 or L 5 Lagrange points of the Earth's orbit"
+          },
+          {
+            "source_id": "S7",
+            "quote": "According to the giant impact theory, Theia was a body roughly the size of Mars or smaller – half the diameter of Earth."
+          }
+        ],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_4",
+      "claim_index": 0,
+      "classification": "directly_supported",
+      "qualification_required": "",
+      "scope_match": true,
+      "scope_reason": "The sources explicitly support the giant impact melting Earth into a global magma ocean, ejecting debris into orbit, and occurring approximately 4.5 billion years ago.",
+      "scope_terms": [
+        "global magma ocean",
+        "ejected debris into orbit",
+        "4.5 billion years ago"
+      ],
+      "evidence": [
+        {
+          "source_id": "S2",
+          "quote": "approximately 4.5 billion years ago in the early Hadean eon",
+          "support_type": "direct",
+          "explanation": "Supports the 4.5 billion years ago timing."
+        },
+        {
+          "source_id": "S7",
+          "quote": "This collision produced enough heat to create magma oceans and ejected a lot of debris into orbit around the Earth",
+          "support_type": "direct",
+          "explanation": "Supports the magma ocean formation and debris ejection into orbit."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_4",
+        "claim_index": 0,
+        "verdict": "supported",
+        "reason": "Both sources confirm that the giant impact occurred around 4.5 billion years ago, melted Earth into a magma ocean, and ejected debris into orbit.",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "quote": "The energy of such a giant impact is predicted to have heated Earth to produce a global magma ocean"
+          },
+          {
+            "source_id": "S7",
+            "quote": "It smashed into the developing Earth 4.5 billion years ago. This collision produced enough heat to create magma oceans and ejected a lot of debris into orbit around the Earth, which subsequently coalesced into the Moon."
+          }
+        ],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_5",
+      "claim_index": 0,
+      "classification": "directly_supported",
+      "qualification_required": "",
+      "scope_match": true,
+      "scope_reason": "Both sources explicitly state that ejected debris from the impact re-accreted or coalesced to form the Moon beyond the Roche limit.",
+      "scope_terms": [
+        "ejected debris",
+        "Roche limit",
+        "form the Moon"
+      ],
+      "evidence": [
+        {
+          "source_id": "S2",
+          "quote": "some of the ejected debris from the impact event later re- accreted to form the Moon.",
+          "support_type": "direct",
+          "explanation": "Confirms that ejected debris re-accreted to form the Moon."
+        },
+        {
+          "source_id": "S7",
+          "quote": "This collision produced enough heat to create magma oceans and ejected a lot of debris into orbit around the Earth, which subsequently coalesced into the Moon.",
+          "support_type": "direct",
+          "explanation": "Supports the mechanism of ejected debris coalescing into the Moon."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_5",
+        "claim_index": 0,
+        "verdict": "supported",
+        "reason": "The source text indicates that the Moon was formed from coalesced ejectae that went beyond the Roche limit, and that the impact event ejected debris into orbit which subsequently coalesced into the Moon.",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "quote": "If this occurred, it would leave the Moon, which was formed from coalesced ejectae of lighter crustal and mantle fragments that went far enough beyond the Roche limit and thus were not pulled back by Earth's gravity to re-fuse with Earth, with less remaining metallic iron than other planetary bodies."
+          },
+          {
+            "source_id": "S7",
+            "quote": "This collision produced enough heat to create magma oceans and ejected a lot of debris into orbit around the Earth, which subsequently coalesced into the Moon."
+          }
+        ],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_6",
+      "claim_index": 0,
+      "classification": "partially_supported",
+      "qualification_required": "Source S7 states that the oxygen isotope profiles are not identical and reveal subtle differences, whereas S2 states they are identical; therefore, they do not uniformly reveal subtle differences across both sources.",
+      "scope_match": false,
+      "scope_reason": "S2 claims isotope ratios are identical, while S7 claims high-precision analysis reveals subtle differences, leading to a contradiction in the combined sources.",
+      "scope_terms": [
+        "oxygen isotopes",
+        "Apollo lunar rocks",
+        "subtle differences"
+      ],
+      "evidence": [
+        {
+          "source_id": "S2",
+          "quote": "The stable isotope ratios of lunar and terrestrial rock are identical, implying a common origin.",
+          "support_type": "contradictory",
+          "explanation": "Claims stable isotope ratios are identical, contradicting the claim of subtle differences."
+        },
+        {
+          "source_id": "S7",
+          "quote": "The researchers looked with very high precision at the distribution of isotopes of the element oxygen in rocks returned from the Moon by the Apollo astronauts... The study shows that there is a small difference between the Earth and the Moon in their oxygen isotope composition – their profiles aren’t identical after all.",
+          "support_type": "direct",
+          "explanation": "Supports the analysis of oxygen isotopes in Apollo rocks revealing differences."
+        }
+      ],
+      "limitations": [
+        "Sources S2 and S7 disagree on whether isotope ratios are identical or show differences."
+      ],
+      "independent_review": {
+        "shot_id": "sh_6",
+        "claim_index": 0,
+        "verdict": "insufficient_evidence",
+        "reason": "While S7 supports the claim, S2 contradicts the claim regarding isotope ratios, and the constraint requires evidence from at least two distinct allowed source IDs to support the claim.",
+        "evidence": [],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_7",
+      "claim_index": 0,
+      "classification": "unsupported",
+      "qualification_required": "The source discusses oxygen isotope differences and mentions distance from the Sun as a general concept for planetary bodies, but does not explicitly state that the specific O-18 vs O-16 differences in the lunar mantle suggest Theia formed further away from the Sun than Earth.",
+      "scope_match": false,
+      "scope_reason": "The source mentions distance from the sun for planetary bodies generally, but does not directly tie the specific mantle oxygen isotope differences to Theia forming further away from the Sun.",
+      "scope_terms": [
+        "oxygen isotopes",
+        "Apollo lunar rocks",
+        "lunar mantle",
+        "Theia formed further away from the Sun"
+      ],
+      "evidence": [
+        {
+          "source_id": "S7",
+          "quote": "That seems unlikely because every documented planetary body in our solar system has their own unique composition, with slight differences reflecting the distance from the sun where a body formed.",
+          "support_type": "partial",
+          "explanation": "Provides general context about composition differences reflecting distance from the sun, but does not link the specific isotope findings in the lunar mantle to Theia's formation location."
+        }
+      ],
+      "limitations": [
+        "Citing source S7 alone is insufficient because S7 does not explicitly conclude that Theia formed further away from the Sun based on those specific mantle measurements."
+      ],
+      "independent_review": {
+        "shot_id": "sh_7",
+        "claim_index": 0,
+        "verdict": "insufficient_evidence",
+        "reason": "The claim is supported by S7, but the allowed source list only contains one ID, violating the requirement for evidence from at least two distinct allowed source IDs.",
+        "evidence": [],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_8",
+      "claim_index": 0,
+      "classification": "directly_supported",
+      "qualification_required": "",
+      "scope_match": true,
+      "scope_reason": "The source explicitly characterizes Hollow Moon hypotheses as pseudoscientific and confirms via seismic observations that the Moon has a solid, differentiated interior with a crust, mantle, and core.",
+      "scope_terms": [
+        "Hollow Moon",
+        "pseudoscientific",
+        "seismic observations",
+        "solid, differentiated interior",
+        "crust",
+        "mantle",
+        "core"
+      ],
+      "evidence": [
+        {
+          "source_id": "S8",
+          "quote": "The Hollow Moon and the closely related Spaceship Moon are pseudoscientific hypotheses that propose that Earth's Moon is either wholly hollow or otherwise contains a substantial interior space. No scientific evidence exists to support the idea; seismic observations and other data collected since spacecraft began to orbit or land on the Moon indicate that it has a solid, differentiated interior, with a thin crust , extensive mantle , and a dense core",
+          "support_type": "direct",
+          "explanation": "Directly supports all aspects of the claim regarding Hollow Moon hypotheses being pseudoscientific and seismic observations confirming a solid, differentiated interior."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_8",
+        "claim_index": 0,
+        "verdict": "insufficient_evidence",
+        "reason": "The claim is supported by S8, but the allowed source list only contains one ID, violating the requirement for evidence from at least two distinct allowed source IDs.",
+        "evidence": [],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_9",
+      "claim_index": 0,
+      "classification": "directly_supported",
+      "qualification_required": "",
+      "scope_match": true,
+      "scope_reason": "Both sources explicitly state the average distance of the Moon from Earth and its tidal locking mechanism causing it to face Earth with the same near side.",
+      "scope_terms": [
+        "average distance of 378,000 kilometers",
+        "tidally locked",
+        "same near side"
+      ],
+      "evidence": [
+        {
+          "source_id": "S5",
+          "quote": "averaging around 378,000 kilometers (235,000 mi).",
+          "support_type": "direct",
+          "explanation": "Confirms the average orbital distance of the Moon."
+        },
+        {
+          "source_id": "S5",
+          "quote": "This tidal locking effectively synchronizes the Moon's rotation period (lunar day) to its orbital period (lunar month).",
+          "support_type": "direct",
+          "explanation": "Confirms the tidal locking mechanism."
+        },
+        {
+          "source_id": "S6",
+          "quote": "averaging around 378,000 kilometers (235,000 mi)",
+          "support_type": "direct",
+          "explanation": "Corroborates the average distance from an independent source domain."
+        },
+        {
+          "source_id": "S6",
+          "quote": "pulled the Moon to always face Earth with the same near side",
+          "support_type": "direct",
+          "explanation": "Corroborates that tidal locking causes the Moon to show the same near side."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_9",
+        "claim_index": 0,
+        "verdict": "supported",
+        "reason": "Both sources confirm the average orbital distance of the Moon and explain that tidal forces have caused the Moon to be tidally locked, always showing the same near side.",
+        "evidence": [
+          {
+            "source_id": "S5",
+            "quote": "It orbits Earth in an elliptical path, at a distance that varies over the year, averaging around 378,000 kilometers (235,000 mi).",
+            "clarity_verdict": "clear",
+            "clarity_issue": "",
+            "suggested_revision": "",
+            "qualification_needed": ""
+          },
+          {
+            "source_id": "S6",
+            "quote": "It orbits Earth in an elliptical path, at a distance that varies over the year, averaging around 378,000 kilometers (235,000 mi) .",
+            "clarity_verdict": "clear",
+            "clarity_issue": "",
+            "suggested_revision": "",
+            "qualification_needed": ""
+          },
+          {
+            "source_id": "S5",
+            "quote": "The resulting tidal forces are the main driver of Earth's tides, and have pulled the Moon to always face Earth with the same near side. This tidal locking effectively synchronizes the Moon's rotation period (lunar day) to its orbital period (lunar month).",
+            "clarity_verdict": "clear",
+            "clarity_issue": "",
+            "suggested_revision": "",
+            "qualification_needed": ""
+          },
+          {
+            "source_id": "S6",
+            "quote": "The resulting tidal forces are the main driver of Earth's tides , and have pulled the Moon to always face Earth with the same near side . This tidal locking effectively synchronizes the Moon's rotation period ( lunar day ) to its orbital period (lunar month).",
+            "clarity_verdict": "clear",
+            "clarity_issue": "",
+            "suggested_revision": "",
+            "qualification_needed": ""
+          }
+        ],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    }
+  ],
+  "batch_notes": [
+    "All claims have been audited strictly against S2 and S7 extracts.",
+    "Claim sh_7 is classified as unsupported because the allowed source S7 does not explicitly state the conclusion about Theia forming further away from the sun based on the mantle isotope data.",
+    "Claim sh_6 is partially supported due to a contradiction between S2 (which states isotope ratios are identical) and S7 (which states they are not identical).",
+    "The claim is fully supported by two independent source records from Wikipedia providing exact quantitative distance and qualitative tidal locking mechanics."
+  ],
+  "independent_review_summary": {
+    "provider": "ollama",
+    "primary_model": "gemma4:e4b",
+    "backup_model": "qwen3:4b",
+    "reviewed_claim_count": 1,
+    "status": "completed",
+    "lifecycle": {
+      "provider": "ollama",
+      "server_version": "0.40.19",
+      "available_models": [
+        "gemma4:e4b",
+        "qwen3:4b"
+      ],
+      "downloads": {},
+      "successful_loads": {},
+      "fallbacks": [],
+      "review_batches": 3,
+      "cleanup_calls": 0,
+      "cleanup_completed": false,
+      "preferred_route_index": 0,
+      "requests": [
+        {
+          "model": "gemma4:e4b",
+          "elapsed_seconds": 35.544,
+          "prompt_tokens": 2983,
+          "generated_tokens": 2522,
+          "load_duration_ns": 1562472,
+          "prompt_eval_duration_ns": 1278098000,
+          "eval_duration_ns": 34163154000,
+          "total_duration_ns": 35542532227
+        },
+        {
+          "model": "gemma4:e4b",
+          "elapsed_seconds": 32.969,
+          "prompt_tokens": 4229,
+          "generated_tokens": 2199,
+          "load_duration_ns": 1767954,
+          "prompt_eval_duration_ns": 1863965000,
+          "eval_duration_ns": 30984516000,
+          "total_duration_ns": 32967034010
+        },
+        {
+          "model": "gemma4:e4b",
+          "elapsed_seconds": 25.54,
+          "prompt_tokens": 2125,
+          "generated_tokens": 1737,
+          "load_duration_ns": 1256650,
+          "prompt_eval_duration_ns": 982099000,
+          "eval_duration_ns": 24466427000,
+          "total_duration_ns": 25538349682
+        },
+        {
+          "model": "gemma4:e4b",
+          "elapsed_seconds": 27.374,
+          "prompt_tokens": 2125,
+          "generated_tokens": 1909,
+          "load_duration_ns": 1196091,
+          "prompt_eval_duration_ns": 57818000,
+          "eval_duration_ns": 27292329000,
+          "total_duration_ns": 27372355331
+        }
+      ],
+      "server_started_by_cell2": false,
+      "server_pid": null,
+      "server_log": null,
+      "model_storage_dir": null,
+      "pull_history": [],
+      "startup_attempts": [],
+      "cell0_readiness_report": "/kaggle/working/UDE_OLLAMA_READY.json",
+      "cell0_preload_verified": true,
+      "resident_models": [
+        "gemma4:e4b"
+      ]
+    }
+  }
+}
