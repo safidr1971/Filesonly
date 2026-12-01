@@ -1,0 +1,196 @@
+2026-12-01T13:06:44+00:00 | +     0.0s | INFO    | PROGRESS | 2.0% | configuration | Request defaults and reviewer model roles loaded; no production started. | elapsed=0.0s
+2026-12-01T13:06:44+00:00 | +     0.0s | INFO    | CELL SETUP | configuration: Request defaults and reviewer model roles loaded; no production started.
+2026-12-01T13:06:44+00:00 | +     0.2s | INFO    | Google Gen AI SDK is already available.
+2026-12-01T13:06:44+00:00 | +     0.2s | INFO    | Public-suffix resolver is available.
+2026-12-01T13:06:44+00:00 | +     0.3s | INFO    | Gemini client initialized successfully.
+2026-12-01T13:06:44+00:00 | +     0.3s | INFO    | PROGRESS | 12.0% | Gemini setup | Secret-backed Gemini client initialized; secret values are not displayed or logged. | elapsed=0.3s
+2026-12-01T13:06:44+00:00 | +     0.3s | INFO    | CELL SETUP | Gemini setup: Secret-backed Gemini client initialized; secret values are not displayed or logged.
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | Secret cleanup completed: 0 object(s), 0.14s.
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | Phase 1 output directory ready: /kaggle/working/UDE_DOCUMENTARIES
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | Core JSON, request-validation, and brief helpers are ready.
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | PROGRESS | 22.0% | core helpers | Safe JSON, checkpoints, request validation, and source helpers are ready. | elapsed=0.4s
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | CELL SETUP | core helpers: Safe JSON, checkpoints, request validation, and source helpers are ready.
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | Public-web research and Gemini research-dossier functions are ready.
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | PROGRESS | 48.0% | research engine | Bing RSS, Wikipedia, Crossref, source retrieval, and dossier functions are defined. | elapsed=0.4s
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | CELL SETUP | research engine: Bing RSS, Wikipedia, Crossref, source retrieval, and dossier functions are defined.
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | Dynamic chapter/scene/shot structural validator is ready.
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | PROGRESS | 62.0% | planning engine | Narrative, scene, shot, continuity, and structural validation functions are defined. | elapsed=0.4s
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | CELL SETUP | planning engine: Narrative, scene, shot, continuity, and structural validation functions are defined.
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | Evidence audit, independent review, free-only fallback, and recovery policy loaded.
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | PROGRESS | 35.0% | review policy | All prior unique Error List records retained; v1.0.28 source/provenance fixes retained; v1.0.29 targeted-source routing/re-audit and bounded narration-mismatch repair retry retained; v1.0.30 fixes ordered scope-phrase matching and removes provider round-robin priority from candidate selection; all corroboration thresholds preserved. | elapsed=0.4s
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | CELL SETUP | review policy: All prior unique Error List records retained; v1.0.28 source/provenance fixes retained; v1.0.29 targeted-source routing/re-audit and bounded narration-mismatch repair retry retained; v1.0.30 fixes ordered scope-phrase matching and removes provider round-robin priority from candidate selection; all corroboration thresholds preserved.
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | Evidence audit, targeted retrieval, claim/narration repair, and re-audit functions are ready.
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | Documentary blueprint generation and plan rendering functions are ready.
+2026-12-01T13:06:44+00:00 | +     0.4s | INFO    | PROGRESS | 82.0% | blueprint engine | Blueprint generation, rendering, and output functions are defined. | elapsed=0.4s
+2026-12-01T13:06:44+00:00 | +     0.5s | INFO    | CELL SETUP | blueprint engine: Blueprint generation, rendering, and output functions are defined.
+2026-12-01T13:06:44+00:00 | +     0.5s | INFO    | Gemini secrets loaded; Cell 0 owns Ollama install/start/model downloads and Gemma preload; Cell 2 validates readiness and uses Gemma primary/Qwen fallback; no HF reviewer downloads or HF_TOKEN required.
+2026-12-01T13:06:44+00:00 | +     0.5s | INFO    | Phase 1 engine ready: Cell 0-preloaded Ollama Gemma 4 primary / Qwen 3 backup, readiness handoff enforced, primary model retained after Phase 1. No OpenRouter dependency.
+2026-12-01T13:06:44+00:00 | +     0.5s | INFO    | PROGRESS | 100.0% | engine ready | Cell 2 definitions loaded; no documentary production was started. | elapsed=0.5s
+2026-12-01T13:06:44+00:00 | +     0.5s | INFO    | CELL SETUP | engine ready: Cell 2 definitions loaded; no documentary production was started.
+2026-12-01T13:06:44+00:00 | +     0.5s | INFO    | Cell 2 setup log: /kaggle/working/UDE_DOCUMENTARIES/logs/cell2_setup_20261201_130644_64987d.log
+2026-12-01T13:06:44+00:00 | +     0.5s | INFO    | Output root: /kaggle/working/UDE_DOCUMENTARIES
+2026-12-01T13:06:44+00:00 | +     0.5s | INFO    | UDE_PHASE1_REQUEST is configured; no documentary run was started automatically. Use resume_documentary(run_id) to resume a failed run.
+2026-12-01T13:06:44+00:00 | +     0.5s | INFO    | Cell 1 and generate_clip() were not modified.
+2026-12-01T13:06:44+00:00 | +     0.5s | INFO    | Resume target configured: new run.
+2026-12-01T13:06:44+00:00 | +     0.5s | INFO    | Next: run Cell 3 — UDE — PHASE 1 LIVE TEST.
+2026-12-01T13:07:14+00:00 | +    30.6s | INFO    | Cell 0 handoff verified: Ollama 0.40.19; models=['gemma4:e4b', 'qwen3:4b']; resident=['gemma4:e4b']; primary Gemma is warm and will be retained after Phase 1.
+2026-12-01T13:07:14+00:00 | +    30.6s | INFO    | Detailed production log attached: /kaggle/working/UDE_DOCUMENTARIES/20261201_130714_how-the-moon-formed-the-giant-impact-theory_adfa24a7/logs/phase1.log
+2026-12-01T13:07:14+00:00 | +    30.6s | INFO    | Created unique production run: 20261201_130714_how-the-moon-formed-the-giant-impact-theory_adfa24a7
+2026-12-01T13:07:14+00:00 | +    30.6s | INFO    | Phase 1 started. No image/video/audio generation will occur.
+2026-12-01T13:07:14+00:00 | +    30.6s | INFO    | PROGRESS | 5.0% | preflight | Request validated; production run initialized. | elapsed=0.0s
+2026-12-01T13:07:14+00:00 | +    30.6s | INFO    | PROGRESS | 12.0% | research | Collecting and retrieving source material. | elapsed=0.0s
+2026-12-01T13:07:14+00:00 | +    30.6s | INFO    | Research stage started. Mode: free_web_search.
+2026-12-01T13:07:14+00:00 | +    30.6s | INFO    | Searching public web sources with Bing RSS.
+2026-12-01T13:07:15+00:00 | +    30.9s | INFO    | Bing RSS supplied 10 web result(s).
+2026-12-01T13:07:15+00:00 | +    30.9s | INFO    | Adding Wikipedia reference results where available.
+2026-12-01T13:07:15+00:00 | +    31.5s | INFO    | Wikipedia added 5 reference result(s).
+2026-12-01T13:07:15+00:00 | +    31.5s | INFO    | Searching Crossref for scholarly publication records.
+2026-12-01T13:07:17+00:00 | +    33.3s | INFO    | Crossref added 4 scholarly record(s).
+2026-12-01T13:07:19+00:00 | +    35.5s | INFO    | Research source 1/8 retrieved (Crossref scholarly metadata; page_fetch_empty_text).
+2026-12-01T13:07:20+00:00 | +    35.9s | INFO    | Research source 2/8 retrieved (Wikipedia reference page; page_text_retrieved).
+2026-12-01T13:07:20+00:00 | +    35.9s | INFO    | Research source 3/8 retrieved (Wikipedia reference page; page_text_retrieved).
+2026-12-01T13:07:21+00:00 | +    37.2s | INFO    | Research source 4/8 retrieved (Crossref scholarly metadata; page_text_retrieved).
+2026-12-01T13:07:21+00:00 | +    37.3s | INFO    | Research source 5/8 retrieved (Wikipedia reference page; page_fetch_failed_with_snippet).
+2026-12-01T13:07:21+00:00 | +    37.6s | INFO    | Research source 6/8 retrieved (Wikipedia reference page; page_text_retrieved).
+2026-12-01T13:07:22+00:00 | +    37.8s | INFO    | Research source 7/8 retrieved (Crossref scholarly metadata; page_text_retrieved).
+2026-12-01T13:07:22+00:00 | +    38.2s | INFO    | Research source 8/8 retrieved (Bing RSS web result; page_text_retrieved).
+2026-12-01T13:07:22+00:00 | +    38.2s | INFO    | Retrieved 8 external source record(s); asking Gemini to synthesize evidence.
+2026-12-01T13:07:31+00:00 | +    47.6s | INFO    | Gemini research_dossier: succeeded on attempt 1/4.
+2026-12-01T13:07:31+00:00 | +    47.6s | INFO    | RESEARCH TASK COMPLETE | elapsed=16.9s | sources=8
+2026-12-01T13:07:31+00:00 | +    47.6s | INFO    | PROGRESS | 48.0% | research complete | Research checkpoint ready: 8 sources. | elapsed=16.9s
+2026-12-01T13:07:31+00:00 | +    47.6s | INFO    | PROGRESS | 55.0% | planning | Generating narrative, chapters, scenes, shots, continuity and evidence validation. | elapsed=16.9s
+2026-12-01T13:07:31+00:00 | +    47.6s | INFO    | Generating narrative, chapters, scenes, shot list and continuity registry.
+2026-12-01T13:07:36+00:00 | +    52.2s | INFO    | Gemini initial_plan_initial: transient ServerError (HTTP 503); retry 2/4 in 2s.
+2026-12-01T13:07:56+00:00 | +    72.0s | INFO    | Gemini initial_plan_initial: succeeded on attempt 2/4.
+2026-12-01T13:07:56+00:00 | +    72.0s | INFO    | Gemini initial_plan returned malformed JSON after a completed response; applying schema-safe normalization and one bounded syntax repair.
+2026-12-01T13:08:10+00:00 | +    85.7s | INFO    | Gemini initial_plan_json_repair: succeeded on attempt 1/4.
+2026-12-01T13:08:10+00:00 | +    85.7s | INFO    | Evidence audit: 8 factual claim(s) across 2 bounded batch(es).
+2026-12-01T13:08:10+00:00 | +    85.7s | INFO    | Evidence audit batch 1/2 started (4 claim(s)).
+2026-12-01T13:08:14+00:00 | +    90.4s | INFO    | Gemini research_evidence_1_initial: succeeded on attempt 1/4.
+2026-12-01T13:09:07+00:00 | +   143.1s | INFO    | Ollama request metrics: model=gemma4:e4b; elapsed=52.7s; load=1674281; prompt_eval=2001574000; generation=50510031000; prompt_tokens=4612; generated_tokens=3686.
+2026-12-01T13:09:07+00:00 | +   143.1s | INFO    | Independent review batch 1/1 passed with Ollama gemma4:e4b in 52.7s.
+2026-12-01T13:09:07+00:00 | +   143.1s | INFO    | Evidence audit batch 2/2 started (4 claim(s)).
+2026-12-01T13:09:11+00:00 | +   146.7s | INFO    | Gemini research_evidence_2_initial: succeeded on attempt 1/4.
+2026-12-01T13:09:48+00:00 | +   184.6s | INFO    | Ollama request metrics: model=gemma4:e4b; elapsed=37.9s; load=1537798; prompt_eval=1853984000; generation=35876968000; prompt_tokens=4511; generated_tokens=2582.
+2026-12-01T13:09:48+00:00 | +   184.6s | INFO    | Independent review batch 1/1 passed with Ollama gemma4:e4b in 37.9s.
+2026-12-01T13:09:50+00:00 | +   185.8s | INFO    | Targeted evidence search 1/8 for sh_1 claim[0].
+2026-12-01T13:09:50+00:00 | +   185.8s | INFO    | Searching public web sources with Bing RSS.
+2026-12-01T13:09:50+00:00 | +   186.1s | INFO    | Bing RSS supplied 10 web result(s).
+2026-12-01T13:09:50+00:00 | +   186.1s | INFO    | Adding Wikipedia reference results where available.
+2026-12-01T13:09:50+00:00 | +   186.6s | INFO    | Wikipedia added 3 reference result(s).
+2026-12-01T13:09:50+00:00 | +   186.6s | INFO    | Searching Crossref for scholarly publication records.
+2026-12-01T13:09:52+00:00 | +   188.2s | INFO    | Crossref added 2 scholarly record(s).
+2026-12-01T13:09:53+00:00 | +   189.3s | INFO    | Research source 1/3 retrieved (Crossref scholarly metadata; page_text_retrieved).
+2026-12-01T13:09:53+00:00 | +   189.5s | INFO    | Research source 2/3 retrieved (Crossref scholarly metadata; page_fetch_empty_text).
+2026-12-01T13:09:54+00:00 | +   190.3s | INFO    | Research source 3/3 retrieved (Wikipedia reference page; page_text_retrieved).
+2026-12-01T13:09:54+00:00 | +   190.3s | INFO    | Targeted search added 2 new source record(s).
+2026-12-01T13:09:54+00:00 | +   190.3s | INFO    | Targeted evidence search 2/8 for sh_2 claim[0].
+2026-12-01T13:09:54+00:00 | +   190.3s | INFO    | Searching public web sources with Bing RSS.
+2026-12-01T13:09:55+00:00 | +   190.7s | INFO    | Bing RSS supplied 10 web result(s).
+2026-12-01T13:09:55+00:00 | +   190.7s | INFO    | Adding Wikipedia reference results where available.
+2026-12-01T13:09:55+00:00 | +   191.3s | INFO    | Wikipedia added 3 reference result(s).
+2026-12-01T13:09:55+00:00 | +   191.3s | INFO    | Searching Crossref for scholarly publication records.
+2026-12-01T13:09:57+00:00 | +   193.3s | INFO    | Crossref added 3 scholarly record(s).
+2026-12-01T13:09:58+00:00 | +   194.1s | INFO    | Research source 1/3 retrieved (Crossref scholarly metadata; page_text_retrieved).
+2026-12-01T13:09:58+00:00 | +   194.6s | INFO    | Research source 2/3 retrieved (Wikipedia reference page; page_text_retrieved).
+2026-12-01T13:09:58+00:00 | +   194.6s | INFO    | Research source 3/3 retrieved (Wikipedia reference page; page_text_retrieved).
+2026-12-01T13:09:58+00:00 | +   194.6s | INFO    | Targeted search added 2 new source record(s).
+2026-12-01T13:09:58+00:00 | +   194.6s | INFO    | Targeted evidence search 3/8 for sh_3 claim[0].
+2026-12-01T13:09:58+00:00 | +   194.6s | INFO    | Searching public web sources with Bing RSS.
+2026-12-01T13:09:59+00:00 | +   195.0s | INFO    | Bing RSS supplied 10 web result(s).
+2026-12-01T13:09:59+00:00 | +   195.0s | INFO    | Adding Wikipedia reference results where available.
+2026-12-01T13:09:59+00:00 | +   195.2s | INFO    | Wikipedia added 0 reference result(s).
+2026-12-01T13:09:59+00:00 | +   195.2s | INFO    | Searching Crossref for scholarly publication records.
+2026-12-01T13:10:01+00:00 | +   196.8s | INFO    | Crossref added 2 scholarly record(s).
+2026-12-01T13:10:02+00:00 | +   197.9s | INFO    | Research source 1/3 retrieved (Crossref scholarly metadata; page_text_retrieved).
+2026-12-01T13:10:02+00:00 | +   198.2s | INFO    | Research source 2/3 retrieved (Bing RSS web result; page_text_retrieved).
+2026-12-01T13:10:02+00:00 | +   198.4s | INFO    | Research source 3/3 retrieved (Crossref scholarly metadata; page_fetch_failed_with_snippet).
+2026-12-01T13:10:02+00:00 | +   198.4s | INFO    | Targeted search added 3 new source record(s).
+2026-12-01T13:10:02+00:00 | +   198.4s | INFO    | Targeted evidence search 4/8 for sh_4 claim[0].
+2026-12-01T13:10:02+00:00 | +   198.4s | INFO    | Searching public web sources with Bing RSS.
+2026-12-01T13:10:03+00:00 | +   198.7s | INFO    | Bing RSS supplied 10 web result(s).
+2026-12-01T13:10:03+00:00 | +   198.7s | INFO    | Adding Wikipedia reference results where available.
+2026-12-01T13:10:03+00:00 | +   199.1s | INFO    | Wikipedia added 2 reference result(s).
+2026-12-01T13:10:03+00:00 | +   199.1s | INFO    | Searching Crossref for scholarly publication records.
+2026-12-01T13:10:06+00:00 | +   201.9s | INFO    | Crossref added 2 scholarly record(s).
+2026-12-01T13:10:08+00:00 | +   204.2s | INFO    | Research source 1/3 retrieved (Crossref scholarly metadata; page_fetch_empty_text).
+2026-12-01T13:10:08+00:00 | +   204.5s | INFO    | Research source 2/3 retrieved (Crossref scholarly metadata; page_fetch_empty_text).
+2026-12-01T13:10:08+00:00 | +   204.6s | INFO    | Research source 3/3 retrieved (Wikipedia reference page; page_fetch_failed_with_snippet).
+2026-12-01T13:10:08+00:00 | +   204.6s | INFO    | Targeted search added 1 new source record(s).
+2026-12-01T13:10:08+00:00 | +   204.6s | INFO    | Targeted evidence search 5/8 for sh_5 claim[0].
+2026-12-01T13:10:08+00:00 | +   204.6s | INFO    | Searching public web sources with Bing RSS.
+2026-12-01T13:10:09+00:00 | +   204.8s | INFO    | Bing RSS supplied 10 web result(s).
+2026-12-01T13:10:09+00:00 | +   204.8s | INFO    | Adding Wikipedia reference results where available.
+2026-12-01T13:10:09+00:00 | +   205.4s | INFO    | Wikipedia added 3 reference result(s).
+2026-12-01T13:10:09+00:00 | +   205.4s | INFO    | Searching Crossref for scholarly publication records.
+2026-12-01T13:10:11+00:00 | +   207.1s | INFO    | Crossref added 2 scholarly record(s).
+2026-12-01T13:10:11+00:00 | +   207.4s | INFO    | Research source 1/3 retrieved (Crossref scholarly metadata; page_fetch_empty_text).
+2026-12-01T13:10:11+00:00 | +   207.4s | INFO    | Research source 2/3 retrieved (Wikipedia reference page; page_text_retrieved).
+2026-12-01T13:10:11+00:00 | +   207.7s | INFO    | Research source 3/3 retrieved (Crossref scholarly metadata; page_fetch_empty_text).
+2026-12-01T13:10:11+00:00 | +   207.7s | INFO    | Targeted search added 1 new source record(s).
+2026-12-01T13:10:11+00:00 | +   207.7s | INFO    | Targeted evidence search 6/8 for sh_6 claim[0].
+2026-12-01T13:10:11+00:00 | +   207.7s | INFO    | Searching public web sources with Bing RSS.
+2026-12-01T13:10:12+00:00 | +   207.9s | INFO    | Bing RSS supplied 10 web result(s).
+2026-12-01T13:10:12+00:00 | +   207.9s | INFO    | Adding Wikipedia reference results where available.
+2026-12-01T13:10:12+00:00 | +   208.4s | INFO    | Wikipedia added 3 reference result(s).
+2026-12-01T13:10:12+00:00 | +   208.4s | INFO    | Searching Crossref for scholarly publication records.
+2026-12-01T13:10:15+00:00 | +   210.7s | INFO    | Crossref added 3 scholarly record(s).
+2026-12-01T13:10:15+00:00 | +   211.0s | INFO    | Research source 1/3 retrieved (Crossref scholarly metadata; page_fetch_failed_with_snippet).
+2026-12-01T13:10:16+00:00 | +   211.7s | INFO    | Research source 2/3 retrieved (Crossref scholarly metadata; page_fetch_failed_with_snippet).
+2026-12-01T13:10:17+00:00 | +   213.3s | INFO    | Research source 3/3 retrieved (Crossref scholarly metadata; page_text_retrieved).
+2026-12-01T13:10:17+00:00 | +   213.4s | INFO    | Targeted search added 3 new source record(s).
+2026-12-01T13:10:17+00:00 | +   213.4s | INFO    | Targeted evidence search 7/8 for sh_7 claim[0].
+2026-12-01T13:10:17+00:00 | +   213.4s | INFO    | Searching public web sources with Bing RSS.
+2026-12-01T13:10:18+00:00 | +   213.7s | INFO    | Bing RSS supplied 10 web result(s).
+2026-12-01T13:10:18+00:00 | +   213.7s | INFO    | Adding Wikipedia reference results where available.
+2026-12-01T13:10:18+00:00 | +   214.1s | INFO    | Wikipedia added 3 reference result(s).
+2026-12-01T13:10:18+00:00 | +   214.1s | INFO    | Searching Crossref for scholarly publication records.
+2026-12-01T13:10:20+00:00 | +   216.5s | INFO    | Crossref added 3 scholarly record(s).
+2026-12-01T13:10:21+00:00 | +   216.8s | INFO    | Research source 1/3 retrieved (Crossref scholarly metadata; page_fetch_empty_text).
+2026-12-01T13:10:21+00:00 | +   217.4s | INFO    | Research source 2/3 retrieved (Crossref scholarly metadata; page_fetch_failed_with_snippet).
+2026-12-01T13:10:22+00:00 | +   218.4s | INFO    | Research source 3/3 retrieved (Crossref scholarly metadata; page_fetch_empty_text).
+2026-12-01T13:10:22+00:00 | +   218.4s | INFO    | Targeted search added 3 new source record(s).
+2026-12-01T13:10:22+00:00 | +   218.4s | INFO    | Targeted evidence search 8/8 for sh_8 claim[0].
+2026-12-01T13:10:22+00:00 | +   218.4s | INFO    | Searching public web sources with Bing RSS.
+2026-12-01T13:10:22+00:00 | +   218.6s | INFO    | Bing RSS supplied 10 web result(s).
+2026-12-01T13:10:22+00:00 | +   218.6s | INFO    | Adding Wikipedia reference results where available.
+2026-12-01T13:10:23+00:00 | +   219.1s | INFO    | Wikipedia added 3 reference result(s).
+2026-12-01T13:10:23+00:00 | +   219.1s | INFO    | Searching Crossref for scholarly publication records.
+2026-12-01T13:10:24+00:00 | +   220.2s | INFO    | Crossref added 3 scholarly record(s).
+2026-12-01T13:10:28+00:00 | +   223.7s | INFO    | Research source 1/3 retrieved (Crossref scholarly metadata; page_text_retrieved).
+2026-12-01T13:10:28+00:00 | +   224.4s | INFO    | Research source 2/3 retrieved (Crossref scholarly metadata; page_fetch_failed_with_snippet).
+2026-12-01T13:10:28+00:00 | +   224.4s | INFO    | Research source 3/3 retrieved (Wikipedia reference page; page_text_retrieved).
+2026-12-01T13:10:28+00:00 | +   224.4s | INFO    | Targeted search added 1 new source record(s).
+2026-12-01T13:10:29+00:00 | +   224.8s | INFO    | Targeted evidence re-audit: 6 claim(s) in 6 affected shot(s); 9 substantive source link(s) added.
+2026-12-01T13:10:35+00:00 | +   231.1s | INFO    | Gemini research_targeted_evidence_audit_initial: succeeded on attempt 1/4.
+2026-12-01T13:11:43+00:00 | +   299.6s | INFO    | Ollama request metrics: model=gemma4:e4b; elapsed=68.4s; load=1772107; prompt_eval=3832817000; generation=64438479000; prompt_tokens=9189; generated_tokens=4405.
+2026-12-01T13:11:43+00:00 | +   299.6s | INFO    | Independent review batch 1/2 passed with Ollama gemma4:e4b in 68.4s.
+2026-12-01T13:12:36+00:00 | +   351.8s | INFO    | Ollama request metrics: model=gemma4:e4b; elapsed=52.2s; load=2126404; prompt_eval=3167848000; generation=48834139000; prompt_tokens=7858; generated_tokens=3245.
+2026-12-01T13:12:36+00:00 | +   351.8s | INFO    | Independent review batch 2/2 passed with Ollama gemma4:e4b in 52.2s.
+2026-12-01T13:12:36+00:00 | +   352.4s | INFO    | After targeted re-audit: 0/8 claims supported across 0 independent domains.
+2026-12-01T13:12:36+00:00 | +   352.4s | INFO    | Content repair 1/2: repairing 8 failed claim(s) and their chapter narration.
+2026-12-01T13:12:40+00:00 | +   356.4s | INFO    | Gemini research_content_repair_1_initial: succeeded on attempt 1/4.
+2026-12-01T13:12:46+00:00 | +   362.6s | INFO    | Gemini research_post_repair_audit_1_initial: succeeded on attempt 1/4.
+2026-12-01T13:13:49+00:00 | +   425.6s | INFO    | Ollama request metrics: model=gemma4:e4b; elapsed=63.0s; load=2210343; prompt_eval=3334942000; generation=59450613000; prompt_tokens=8088; generated_tokens=4345.
+2026-12-01T13:13:49+00:00 | +   425.6s | INFO    | Independent review batch 1/2 passed with Ollama gemma4:e4b in 63.0s.
+2026-12-01T13:14:24+00:00 | +   459.8s | INFO    | Ollama request metrics: model=gemma4:e4b; elapsed=34.2s; load=1374948; prompt_eval=2450526000; generation=31567039000; prompt_tokens=6039; generated_tokens=2252.
+2026-12-01T13:14:24+00:00 | +   459.8s | INFO    | Independent review batch 2/2 passed with Ollama gemma4:e4b in 34.2s.
+2026-12-01T13:14:24+00:00 | +   460.7s | INFO    | Content repair 2/2: repairing 7 failed claim(s) and their chapter narration.
+2026-12-01T13:14:29+00:00 | +   464.8s | INFO    | Gemini research_content_repair_2_initial: succeeded on attempt 1/4.
+2026-12-01T13:14:34+00:00 | +   470.2s | INFO    | Gemini research_post_repair_audit_2_initial: succeeded on attempt 1/4.
+2026-12-01T13:15:36+00:00 | +   532.0s | INFO    | Ollama request metrics: model=gemma4:e4b; elapsed=61.7s; load=2200543; prompt_eval=4094820000; generation=57431341000; prompt_tokens=9794; generated_tokens=3879.
+2026-12-01T13:15:36+00:00 | +   532.0s | INFO    | Independent review batch 1/2 passed with Ollama gemma4:e4b in 61.7s.
+2026-12-01T13:15:58+00:00 | +   553.7s | INFO    | Ollama request metrics: model=gemma4:e4b; elapsed=21.8s; load=2319859; prompt_eval=1804216000; generation=19815383000; prompt_tokens=4501; generated_tokens=1450.
+2026-12-01T13:15:58+00:00 | +   553.7s | INFO    | Independent review batch 2/2 passed with Ollama gemma4:e4b in 21.8s.
+2026-12-01T13:15:58+00:00 | +   554.4s | INFO    | Evidence validation: BLOCKED | 1/8 claims supported | 4 supporting source(s) across 2 independent domain(s) | 11 content revision(s).
+2026-12-01T13:15:58+00:00 | +   554.4s | INFO    | Research gate blocked: documentary-wide independent source diversity requires 3 domains; found 2.
+2026-12-01T13:15:58+00:00 | +   554.4s | INFO    | Reviewer cleanup complete: active model retained (gemma4:e4b); Ollama server remains running and downloaded model files are preserved for subsequent Phase 1 runs.
+2026-12-01T13:15:58+00:00 | +   554.4s | INFO    | PLANNING/VALIDATION TASK COMPLETE | elapsed=506.8s | structural=True | research=False
+2026-12-01T13:15:58+00:00 | +   554.4s | INFO    | PROGRESS | 90.0% | finalizing | Blueprint and validation complete; writing final manifest. | elapsed=523.8s
+2026-12-01T13:15:58+00:00 | +   554.4s | INFO    | Phase 1 finished: phase1_needs_review | 4 chapters | 8 scenes | 8 shots.
+2026-12-01T13:15:58+00:00 | +   554.4s | INFO    | Saved production blueprint: /kaggle/working/UDE_DOCUMENTARIES/20261201_130714_how-the-moon-formed-the-giant-impact-theory_adfa24a7/production.json
+2026-12-01T13:15:58+00:00 | +   554.4s | INFO    | Saved readable plan: /kaggle/working/UDE_DOCUMENTARIES/20261201_130714_how-the-moon-formed-the-giant-impact-theory_adfa24a7/production_plan.md
+2026-12-01T13:15:58+00:00 | +   554.4s | INFO    | Detailed run log: /kaggle/working/UDE_DOCUMENTARIES/20261201_130714_how-the-moon-formed-the-giant-impact-theory_adfa24a7/logs/phase1.log
+2026-12-01T13:15:58+00:00 | +   554.4s | INFO    | PROGRESS | 100.0% | completed | Phase 1 status: phase1_needs_review. | elapsed=523.8s
+2026-12-01T13:15:58+00:00 | +   554.4s | INFO    | Research evidence validation BLOCKED: see research_validation.json.
+2026-12-01T13:15:58+00:00 | +   554.4s | INFO    | Human editorial source verification remains required before publication.

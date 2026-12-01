@@ -1,0 +1,587 @@
+{
+  "source_assessments": [
+    {
+      "source_id": "S2",
+      "relevance": "relevant",
+      "reason": "Discusses the giant-impact hypothesis, temperature/magma oceans, core fusion, and Roche limit ejection."
+    },
+    {
+      "source_id": "S3",
+      "relevance": "relevant",
+      "reason": "Provides details on the Moon's orbit, distance, elliptical path, tidal locking, and status as Earth's only natural satellite."
+    },
+    {
+      "source_id": "S6",
+      "relevance": "relevant",
+      "reason": "Details the giant-impact hypothesis, temperatures up to 10000 degrees Celsius, core merging, and debris collection."
+    },
+    {
+      "source_id": "S7",
+      "relevance": "relevant",
+      "reason": "Covers the giant impact theory, magma ocean formation, heat, and composition."
+    },
+    {
+      "source_id": "S9",
+      "relevance": "partially_relevant",
+      "reason": "Focuses on planet formation via giant impacts and giant impact ejecta on terrestrial planet orbits, rather than the specific Moon orbital and tidal properties."
+    },
+    {
+      "source_id": "S11",
+      "relevance": "relevant",
+      "reason": "Discusses the giant impact model between a proto-Earth and Theia."
+    },
+    {
+      "source_id": "S12",
+      "relevance": "relevant",
+      "reason": "Mentions the giant-impact hypothesis for Earth's Moon origin."
+    },
+    {
+      "source_id": "S13",
+      "relevance": "irrelevant",
+      "reason": "Discusses convection in primitive mantles and global magma oceans generally without addressing the specific giant-impact hypothesis details for the Moon."
+    },
+    {
+      "source_id": "S14",
+      "relevance": "relevant",
+      "reason": "Discusses definitions of moons, orbital mechanics, and the giant-impact hypothesis origins."
+    },
+    {
+      "source_id": "S18",
+      "relevance": "relevant",
+      "reason": "Discusses core formation and energy release to eject material to form the Moon."
+    },
+    {
+      "source_id": "S20",
+      "relevance": "relevant",
+      "reason": "Discusses origin of the Moon from debris ejected by a large collision near the end of Earth's formation."
+    },
+    {
+      "source_id": "S24",
+      "relevance": "partially_relevant",
+      "reason": "Focuses on gravitational influence of the Moon on Earth's poles movement, not directly detailing the origin or orbital path characteristics described in the claims."
+    }
+  ],
+  "claim_assessments": [
+    {
+      "shot_id": "sh_4",
+      "claim_index": 0,
+      "classification": "hypothesis_supported_as_hypothesis",
+      "qualification_required": "Must be framed according to computer models of the giant-impact hypothesis.",
+      "scope_match": true,
+      "scope_reason": "The sources describe computer models showing the impactor's core penetrating deep and fusing with Earth's core while lighter material was ejected.",
+      "scope_terms": [
+        "Computer models of the giant-impact hypothesis",
+        "impactor's core would likely penetrate deep into Earth",
+        "fuse with its own core",
+        "lighter material was ejected"
+      ],
+      "evidence": [
+        {
+          "source_id": "S2",
+          "quote": "Computer models of a giant impact of a Mars-sized body with Earth indicate the impactor's core would likely penetrate deep into Earth and fuse with its own core. If this occurred, it would leave the Moon, which was formed from coalesced ejectae of lighter crustal and mantle fragments that went far enough beyond the Roche limit and thus were not pulled back by Earth's gravity to re-fuse with Earth, with less remaining metallic iron than other planetary bodies.",
+          "support_type": "direct",
+          "explanation": "Directly supports core fusion and ejection of lighter material based on computer models."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_4",
+        "claim_index": 0,
+        "verdict": "insufficient_evidence",
+        "reason": "While the claim is supported by the content of the allowed sources, the requirement to use evidence from at least two distinct independent publisher domains cannot be met, as the only sources supporting the claim (S2 and S6) are from the same publisher domain (Wikipedia).",
+        "evidence": [],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_7",
+      "claim_index": 0,
+      "classification": "directly_supported",
+      "qualification_required": "",
+      "scope_match": true,
+      "scope_reason": "Sources explicitly mention analysis of lunar rocks and high-precision isotope studies as evidence for the giant-impact hypothesis.",
+      "scope_terms": [
+        "lunar rocks",
+        "isotope studies",
+        "giant-impact hypothesis"
+      ],
+      "evidence": [
+        {
+          "source_id": "S2",
+          "quote": "Analysis of lunar rocks published in a 2016 report suggests that the impact might have been a direct hit, causing a fragmentation and thorough mixing of both parent bodies.",
+          "support_type": "direct",
+          "explanation": "Supports the analysis of lunar rocks providing evidence regarding the impact and mixing."
+        },
+        {
+          "source_id": "S7",
+          "quote": "The researchers looked with very high precision at the distribution of isotopes of the element oxygen in rocks returned from the Moon by the Apollo astronauts.",
+          "support_type": "direct",
+          "explanation": "Supports high-precision isotope studies on lunar samples relevant to the hypothesis."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_7",
+        "claim_index": 0,
+        "verdict": "supported",
+        "reason": "Source S2 states that analysis of lunar rocks suggests the impact caused thorough mixing of both parent bodies. Source S7 confirms that researchers used very high precision isotope studies on rocks returned from the Moon by Apollo astronauts.",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "quote": "Analysis of lunar rocks published in a 2016 report suggests that the impact might have been a direct hit, causing a fragmentation and thorough mixing of both parent bodies."
+          },
+          {
+            "source_id": "S7",
+            "quote": "The researchers looked with very high precision at the distribution of isotopes of the element oxygen in rocks returned from the Moon by the Apollo astronauts."
+          }
+        ],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_1",
+      "claim_index": 0,
+      "classification": "directly_supported",
+      "qualification_required": "",
+      "scope_match": true,
+      "scope_reason": "The sources explicitly confirm the Moon orbits Earth in an elliptical path, varies in distance, and is tidally locked to show the same near side.",
+      "scope_terms": [
+        "orbits Earth in an elliptical path",
+        "distance that varies over the year",
+        "tidally locked to always show the same near side"
+      ],
+      "evidence": [
+        {
+          "source_id": "S3",
+          "quote": "It orbits Earth in an elliptical path, at a distance that varies over the year, averaging around 378,000 kilometers (235,000 mi).",
+          "support_type": "direct",
+          "explanation": "Confirms the elliptical orbit and varying distance."
+        },
+        {
+          "source_id": "S3",
+          "quote": "The resulting tidal forces are the main driver of Earth's tides, and have pulled the Moon to always face Earth with the same near side.",
+          "support_type": "direct",
+          "explanation": "Confirms tidal locking to show the same near side."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_1",
+        "claim_index": 0,
+        "verdict": "insufficient_evidence",
+        "reason": "While the claim is supported by the content of the allowed sources, the requirement to use evidence from at least two distinct independent publisher domains cannot be met, as the only sources supporting the claim (S3 and S6) are from the same publisher domain (Wikipedia).",
+        "evidence": [],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_2",
+      "claim_index": 0,
+      "classification": "hypothesis_supported_as_hypothesis",
+      "qualification_required": "Must be framed according to the hypothesis, as presented in the literature.",
+      "scope_match": true,
+      "scope_reason": "The sources explicitly support the core elements of the giant-impact hypothesis involving proto-Earth, Theia, the timeline, and the Hadean eon.",
+      "scope_terms": [
+        "giant-impact hypothesis",
+        "proto-Earth",
+        "Theia",
+        "Hadean eon"
+      ],
+      "evidence": [
+        {
+          "source_id": "S2",
+          "quote": "The hypothesis suggests that the Proto-Earth collided with a Mars-sized co-orbital protoplanet likely from the L 4 or L 5 Lagrange points of the Earth's orbit [ 3 ] approximately 4.5 billion years ago in the early Hadean eon",
+          "support_type": "direct",
+          "explanation": "Provides direct support for the impact between proto-Earth and Theia approximately 4.5 billion years ago in the early Hadean eon."
+        },
+        {
+          "source_id": "S12",
+          "quote": "the Moon's origin, the giant - impact hypothesis, states that it formed from the collision of a Mars - size protoplanet called Theia with the early Earth .",
+          "support_type": "partial",
+          "explanation": "Supports the core collision mechanism between Theia and early Earth."
+        },
+        {
+          "source_id": "S11",
+          "quote": "The currently accepted model for the origin of the Moon is that of a giant impact between a proto-Earth and a Mars-sized body, Theia, that produced an initial protolunar disk that later accreted into the Earth and Moon couple",
+          "support_type": "direct",
+          "explanation": "Corroborates the giant impact model between proto-Earth and Theia."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_2",
+        "claim_index": 0,
+        "verdict": "supported",
+        "reason": "Both sources confirm the giant-impact hypothesis, the collision between proto-Earth and a Mars-sized body named Theia, the timing (4.5 billion years ago), and the location (early Hadean eon).",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "quote": "The hypothesis suggests that the Proto-Earth collided with a Mars -sized co-orbital protoplanet likely from the L 4 or L 5 Lagrange points of the Earth's orbit [ 3 ] approximately 4.5 billion years ago in the early Hadean eon (about 20 to 100 million years after the Solar System formed ), and some of the ejected debris from the impact event later re- accreted to form the Moon. [ 4 ] The impactor planet is sometimes called Theia , named after the mythical Greek Titan who was the mother of Selene , the goddess of the Moon. [ 5 ]"
+          },
+          {
+            "source_id": "S7",
+            "quote": "According to the giant impact theory, Theia was a body roughly the size of Mars or smaller – half the diameter of Earth. It smashed into the developing Earth 4.5 billion years ago. This collision produced enough heat to create magma oceans and ejected a lot of debris into orbit around the Earth, which subsequently coalesced into the Moon."
+          }
+        ],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_3",
+      "claim_index": 0,
+      "classification": "hypothesis_supported_as_hypothesis",
+      "qualification_required": "Must be explicitly attributed to the giant-impact hypothesis model.",
+      "scope_match": true,
+      "scope_reason": "Sources confirm that under the giant-impact model, temperatures reached up to 10,000 °C and produced magma oceans and vaporized material.",
+      "scope_terms": [
+        "giant-impact hypothesis",
+        "temperatures up to 10,000 °C",
+        "magma oceans",
+        "vaporizing trillions of tonnes of material"
+      ],
+      "evidence": [
+        {
+          "source_id": "S6",
+          "quote": "In parts of the Earth, the temperature would have risen to 10,000 °C (18,000 °F) . The Moon's relatively small iron core (compared to other rocky planets and moons in the Solar System) is explained by Theia's core mostly merging into that of Earth.",
+          "support_type": "direct",
+          "explanation": "Provides exact temperature figure and context within the impact hypothesis."
+        },
+        {
+          "source_id": "S7",
+          "quote": "This collision produced enough heat to create magma oceans and ejected a lot of debris into orbit around the Earth, which subsequently coalesced into the Moon.",
+          "support_type": "direct",
+          "explanation": "Supports the production of magma oceans from the impact."
+        },
+        {
+          "source_id": "S6",
+          "quote": "The energy involved in this collision is impressive: possibly trillions of tonnes of material would have been vaporized and melted.",
+          "support_type": "direct",
+          "explanation": "Supports the vaporization of trillions of tonnes of material."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_3",
+        "claim_index": 0,
+        "verdict": "supported",
+        "reason": "The sources confirm that scientific models predict high temperatures and the vaporization of material, leading to magma oceans.",
+        "evidence": [
+          {
+            "source_id": "S6",
+            "quote": "The energy involved in this collision is impressive: possibly trillions of tonnes of material would have been vaporized and melted. In parts of the Earth, the temperature would have risen to 10,000 °C (18,000 °F) ."
+          },
+          {
+            "source_id": "S7",
+            "quote": "This collision produced enough heat to create magma oceans and ejected a lot of debris into orbit around the Earth, which subsequently coalesced into the Moon."
+          }
+        ],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_5",
+      "claim_index": 0,
+      "classification": "hypothesis_supported_as_hypothesis",
+      "qualification_required": "Must be framed as a hypothesis suggestion.",
+      "scope_match": true,
+      "scope_reason": "Sources describe debris ring formation and subsequent accretion into the Moon.",
+      "scope_terms": [
+        "debris ring",
+        "accreted",
+        "Moon"
+      ],
+      "evidence": [
+        {
+          "source_id": "S6",
+          "quote": "The standard giant-impact hypothesis suggests that a Mars-sized body called Theia impacted the proto-Earth, creating a large debris ring around Earth, which then accreted to form the Moon.",
+          "support_type": "direct",
+          "explanation": "Directly supports debris ring creation and accretion into the Moon."
+        },
+        {
+          "source_id": "S2",
+          "quote": "some of the ejected debris from the impact event later re- accreted to form the Moon.",
+          "support_type": "direct",
+          "explanation": "Supports the re-accretion of ejected debris to form the Moon."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_5",
+        "claim_index": 0,
+        "verdict": "supported",
+        "reason": "Both sources confirm that the giant-impact hypothesis involves ejected material forming a debris ring around Earth that subsequently accreted to form the Moon.",
+        "evidence": [
+          {
+            "source_id": "S6",
+            "quote": "The standard giant-impact hypothesis suggests that a Mars-sized body called Theia impacted the proto-Earth, creating a large debris ring around Earth, which then accreted to form the Moon. [ 1 ]"
+          },
+          {
+            "source_id": "S7",
+            "quote": "This collision produced enough heat to create magma oceans and ejected a lot of debris into orbit around the Earth, which subsequently coalesced into the Moon."
+          }
+        ],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_6",
+      "claim_index": 0,
+      "classification": "hypothesis_supported_as_hypothesis",
+      "qualification_required": "Must be attributed to models of the giant-impact hypothesis.",
+      "scope_match": true,
+      "scope_reason": "Sources confirm that material beyond the Roche limit coalesced into the Moon under giant impact models.",
+      "scope_terms": [
+        "giant-impact hypothesis",
+        "beyond Earth's Roche limit",
+        "coalesced over time into a natural satellite: the Moon"
+      ],
+      "evidence": [
+        {
+          "source_id": "S2",
+          "quote": "leave the Moon, which was formed from coalesced ejectae of lighter crustal and mantle fragments that went far enough beyond the Roche limit and thus were not pulled back by Earth's gravity",
+          "support_type": "direct",
+          "explanation": "Supports material going beyond the Roche limit and coalescing to form the Moon."
+        },
+        {
+          "source_id": "S6",
+          "quote": "creating a debris ring that eventually collected into a single natural satellite , the Moon",
+          "support_type": "direct",
+          "explanation": "Supports debris coalescing into the Moon."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_6",
+        "claim_index": 0,
+        "verdict": "insufficient_evidence",
+        "reason": "While the claim is supported by the content of the allowed sources, the requirement to use evidence from at least two distinct independent publisher domains cannot be met, as the only sources supporting the claim (S2 and S6) are from the same publisher domain (Wikipedia).",
+        "evidence": [],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    },
+    {
+      "shot_id": "sh_8",
+      "claim_index": 0,
+      "classification": "directly_supported",
+      "qualification_required": "",
+      "scope_match": true,
+      "scope_reason": "Sources confirm the Moon is Earth's only natural satellite, bound by gravitational attraction and resulting tidal forces.",
+      "scope_terms": [
+        "only natural satellite of Earth",
+        "bound by gravitational attraction",
+        "resulting tidal forces"
+      ],
+      "evidence": [
+        {
+          "source_id": "S3",
+          "quote": "The Moon is the only natural satellite of Earth.",
+          "support_type": "direct",
+          "explanation": "Directly supports that it is the only natural satellite."
+        },
+        {
+          "source_id": "S3",
+          "quote": "The Moon and Earth are bound by gravitational attraction, which is stronger on the sides facing each other. The resulting tidal forces are the main driver of Earth's tides",
+          "support_type": "direct",
+          "explanation": "Supports gravitational binding and resulting tidal forces."
+        }
+      ],
+      "limitations": [],
+      "independent_review": {
+        "shot_id": "sh_8",
+        "claim_index": 0,
+        "verdict": "supported",
+        "reason": "Both sources confirm that the Moon is Earth's only natural satellite, and both describe the binding force as gravitational attraction, which results in tidal forces.",
+        "evidence": [
+          {
+            "source_id": "S3",
+            "quote": "The Moon is the only natural satellite of Earth. It orbits Earth in an elliptical path, at a distance that varies over the year, averaging around 378,000 kilometers (235,000 mi). The Moon and Earth are bound by gravitational attraction, which is stronger on the sides facing each other. The resulting tidal forces are the main driver of Earth's tides, and have pulled the Moon to always face Earth with the same near side."
+          },
+          {
+            "source_id": "S14",
+            "quote": "Earth has one natural moon, while other planets in our solar system have dozens. ... Gravity is the main force that keeps a moon orbiting its parent body. ... Gravity also creates tidal effects. A planet’s gravitational pull is stronger on the side of a moon facing the planet than on the far side."
+          }
+        ],
+        "qualification_needed": "",
+        "clarity_verdict": "clear",
+        "clarity_issue": "",
+        "suggested_revision": "",
+        "review_model": "gemma4:e4b",
+        "review_provider": "ollama",
+        "review_gpu": null,
+        "review_status": "response_schema_validated"
+      }
+    }
+  ],
+  "batch_notes": [
+    "Audit completed successfully using strictly the provided text extracts and following all formatting and classification constraints.",
+    "All claims verified against provided Wikipedia and scholarly excerpts. Claims regarding formation hypotheses have been appropriately classified as hypothesis-supported where applicable.",
+    "All claims have been audited strictly against allowed source extracts. Giant-impact details are appropriately classified as hypotheses supported as hypotheses, while purely descriptive orbital facts are classified as directly supported.",
+    "All claims properly categorized as hypotheses where applicable, with strict adherence to verbatim quotes and allowable sources.",
+    "All claims have been evaluated strictly against the extracted source texts, treating scientific models appropriately as hypotheses where required."
+  ],
+  "independent_review_summary": {
+    "provider": "ollama",
+    "primary_model": "gemma4:e4b",
+    "backup_model": "qwen3:4b",
+    "reviewed_claim_count": 5,
+    "status": "completed",
+    "lifecycle": {
+      "provider": "ollama",
+      "server_version": "0.40.19",
+      "available_models": [
+        "gemma4:e4b",
+        "qwen3:4b"
+      ],
+      "downloads": {},
+      "successful_loads": {},
+      "fallbacks": [],
+      "review_batches": 8,
+      "cleanup_calls": 0,
+      "cleanup_completed": false,
+      "preferred_route_index": 0,
+      "requests": [
+        {
+          "model": "gemma4:e4b",
+          "elapsed_seconds": 52.692,
+          "prompt_tokens": 4612,
+          "generated_tokens": 3686,
+          "load_duration_ns": 1674281,
+          "prompt_eval_duration_ns": 2001574000,
+          "eval_duration_ns": 50510031000,
+          "total_duration_ns": 52689823079
+        },
+        {
+          "model": "gemma4:e4b",
+          "elapsed_seconds": 37.869,
+          "prompt_tokens": 4511,
+          "generated_tokens": 2582,
+          "load_duration_ns": 1537798,
+          "prompt_eval_duration_ns": 1853984000,
+          "eval_duration_ns": 35876968000,
+          "total_duration_ns": 37867150227
+        },
+        {
+          "model": "gemma4:e4b",
+          "elapsed_seconds": 68.442,
+          "prompt_tokens": 9189,
+          "generated_tokens": 4405,
+          "load_duration_ns": 1772107,
+          "prompt_eval_duration_ns": 3832817000,
+          "eval_duration_ns": 64438479000,
+          "total_duration_ns": 68440304101
+        },
+        {
+          "model": "gemma4:e4b",
+          "elapsed_seconds": 52.213,
+          "prompt_tokens": 7858,
+          "generated_tokens": 3245,
+          "load_duration_ns": 2126404,
+          "prompt_eval_duration_ns": 3167848000,
+          "eval_duration_ns": 48834139000,
+          "total_duration_ns": 52211316588
+        },
+        {
+          "model": "gemma4:e4b",
+          "elapsed_seconds": 62.986,
+          "prompt_tokens": 8088,
+          "generated_tokens": 4345,
+          "load_duration_ns": 2210343,
+          "prompt_eval_duration_ns": 3334942000,
+          "eval_duration_ns": 59450613000,
+          "total_duration_ns": 62983899640
+        },
+        {
+          "model": "gemma4:e4b",
+          "elapsed_seconds": 34.201,
+          "prompt_tokens": 6039,
+          "generated_tokens": 2252,
+          "load_duration_ns": 1374948,
+          "prompt_eval_duration_ns": 2450526000,
+          "eval_duration_ns": 31567039000,
+          "total_duration_ns": 34199969569
+        },
+        {
+          "model": "gemma4:e4b",
+          "elapsed_seconds": 61.717,
+          "prompt_tokens": 9794,
+          "generated_tokens": 3879,
+          "load_duration_ns": 2200543,
+          "prompt_eval_duration_ns": 4094820000,
+          "eval_duration_ns": 57431341000,
+          "total_duration_ns": 61715532867
+        },
+        {
+          "model": "gemma4:e4b",
+          "elapsed_seconds": 21.795,
+          "prompt_tokens": 4501,
+          "generated_tokens": 1450,
+          "load_duration_ns": 2319859,
+          "prompt_eval_duration_ns": 1804216000,
+          "eval_duration_ns": 19815383000,
+          "total_duration_ns": 21793992457
+        }
+      ],
+      "server_started_by_cell2": false,
+      "server_pid": null,
+      "server_log": null,
+      "model_storage_dir": null,
+      "pull_history": [],
+      "startup_attempts": [],
+      "cell0_readiness_report": "/kaggle/working/UDE_OLLAMA_READY.json",
+      "cell0_preload_verified": true,
+      "resident_models": [
+        "gemma4:e4b"
+      ]
+    }
+  },
+  "source_assessment_conflicts": []
+}
