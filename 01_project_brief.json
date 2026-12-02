@@ -1,0 +1,144 @@
+{
+  "schema_version": "ude.project_brief.v1",
+  "stage_id": "01_understand_request",
+  "stage_version": "0.1.0",
+  "status": "passed",
+  "created_at_utc": "2026-12-02T21:15:46.454734+00:00",
+  "project_id": "how-the-moon-formed-the-giant-impact-theory",
+  "explicit_request": {
+    "topic": "How the Moon Formed: The Giant Impact Theory",
+    "duration_minutes": 2.0,
+    "audience": "general audience",
+    "language": "English",
+    "tone": "engaging, cinematic, factual documentary",
+    "format": "narrated documentary",
+    "research_mode": "free_web_search",
+    "provided_material": "",
+    "constraints": [],
+    "target_shot_seconds": 10.0,
+    "aspect_ratio": "16:9",
+    "visual_style": "cinematic natural-history documentary; realistic, detailed imagery",
+    "target_duration_seconds": 120
+  },
+  "understanding": {
+    "project_summary": "A 2-minute, cinematic, factual documentary exploring the Giant Impact Theory as the leading hypothesis for the formation of the Moon.",
+    "primary_objective": "To clearly and engagingly explain the Giant Impact Theory and the scientific evidence supporting the formation of the Moon.",
+    "intended_audience": "General audience",
+    "audience_knowledge_level": "Basic scientific literacy (accessible, non-specialist)",
+    "content_type": "Narrated documentary",
+    "tone_interpretation": "Engaging, cinematic, and highly factual",
+    "scope_inclusions": [
+      "Detailed explanation of the Giant Impact Theory.",
+      "Visual representation of the hypothesized impact event.",
+      "Discussion of the scientific evidence supporting the theory (e.g., isotopic similarities).",
+      "The formation process of the Moon."
+    ],
+    "scope_exclusions": [
+      "Detailed exploration of competing theories of Moon formation (e.g., capture, co-accretion).",
+      "Deep dives into unrelated astronomical phenomena."
+    ],
+    "assumptions": [
+      "The audience is interested in space science and planetary formation.",
+      "The narrative structure will prioritize visual impact and clear scientific explanation.",
+      "The 'free_web_search' mode will yield sufficient, vetted scientific data for the topic."
+    ],
+    "open_questions": [
+      "What is the desired level of scientific complexity (e.g., should orbital mechanics be simplified or detailed)?",
+      "Are there specific expert voices or types of interviews required for the narration?",
+      "What is the desired emotional arc or narrative hook for the 2-minute runtime?"
+    ],
+    "success_criteria": [
+      "The audience gains a clear understanding of the Giant Impact Theory.",
+      "The documentary maintains a high level of engagement throughout the 120-second runtime.",
+      "The visual style successfully conveys the scale and drama of the event."
+    ],
+    "research_requirements": [
+      "Gathering detailed, accurate information regarding the mechanics and timeline of the Giant Impact Theory.",
+      "Identifying and synthesizing the key scientific evidence (e.g., isotopic data) used to validate the theory.",
+      "Sourcing high-quality, realistic imagery and simulations of planetary collisions."
+    ],
+    "visual_intent": "Cinematic natural-history documentary style; realistic, detailed imagery; 16:9 aspect ratio; pacing designed to fit a 120-second duration with a target shot length of 10 seconds."
+  },
+  "authoritative_settings": {
+    "topic": "How the Moon Formed: The Giant Impact Theory",
+    "target_duration_seconds": 120,
+    "target_shot_seconds": 10.0,
+    "language": "English",
+    "audience_as_entered": "general audience",
+    "tone_as_entered": "engaging, cinematic, factual documentary",
+    "format": "narrated documentary",
+    "research_mode": "free_web_search",
+    "aspect_ratio": "16:9",
+    "visual_style": "cinematic natural-history documentary; realistic, detailed imagery",
+    "constraints": []
+  },
+  "traceability": {
+    "explicit_fields": [
+      "aspect_ratio",
+      "audience",
+      "constraints",
+      "duration_minutes",
+      "format",
+      "language",
+      "provided_material",
+      "research_mode",
+      "target_duration_seconds",
+      "target_shot_seconds",
+      "tone",
+      "topic",
+      "visual_style"
+    ],
+    "model_derived_fields": [
+      "assumptions",
+      "audience_knowledge_level",
+      "content_type",
+      "intended_audience",
+      "open_questions",
+      "primary_objective",
+      "project_summary",
+      "research_requirements",
+      "scope_exclusions",
+      "scope_inclusions",
+      "success_criteria",
+      "tone_interpretation",
+      "visual_intent"
+    ],
+    "model_may_not_override": [
+      "topic",
+      "target_duration_seconds",
+      "target_shot_seconds",
+      "language",
+      "audience_as_entered",
+      "tone_as_entered",
+      "format",
+      "research_mode",
+      "aspect_ratio",
+      "visual_style",
+      "constraints"
+    ],
+    "factual_research_performed": false,
+    "sources_consulted": []
+  },
+  "runtime_handoff": {
+    "cell0_version": "1.0.0",
+    "cell0_run_id": "20261202_210924",
+    "ollama_version": "0.40.19",
+    "primary_model": "gemma4:e4b",
+    "installed_models": [
+      "gemma4:e4b",
+      "qwen3:4b"
+    ],
+    "resident_models": [
+      "gemma4:e4b"
+    ],
+    "readiness_file": "/kaggle/working/UDE_OLLAMA_READY.json"
+  },
+  "model_metrics": {
+    "elapsed_seconds": 19.515,
+    "prompt_tokens": 565,
+    "generated_tokens": 1339,
+    "done_reason": "stop",
+    "response_sha256": "9edab314322b9030d8a9cc47915f62a5f828ba816c1d14db9cb1c64364c86f62",
+    "response_chars": 2460
+  }
+}

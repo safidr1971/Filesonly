@@ -1,0 +1,30 @@
+{
+  "stage_id": "01_understand_request",
+  "stage_version": "0.1.0",
+  "status": "passed",
+  "created_at_utc": "2026-12-02T21:15:46.455190+00:00",
+  "offline_tests": [
+    "PASS: request normalization preserves 120-second duration and 10-second shot target",
+    "PASS: missing topic is rejected",
+    "PASS: non-positive duration is rejected",
+    "PASS: model brief schema validates and cannot override explicit duration",
+    "PASS: Stage 01 output explicitly records that factual research was not performed",
+    "PASS: malformed model output is rejected"
+  ],
+  "live_kaggle_inference": {
+    "passed": true,
+    "model": "gemma4:e4b",
+    "metrics": {
+      "elapsed_seconds": 19.515,
+      "prompt_tokens": 565,
+      "generated_tokens": 1339,
+      "done_reason": "stop",
+      "response_sha256": "9edab314322b9030d8a9cc47915f62a5f828ba816c1d14db9cb1c64364c86f62",
+      "response_chars": 2460
+    },
+    "cell0_handoff_verified": true
+  },
+  "output_file": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_01/20261202_211526/01_project_brief.json",
+  "request_sha256": "79db7baaf5467d040a816c54905aebbde83579d07b18a88304009223a5d11e5a",
+  "brief_sha256": "4afc0a7eb1d7851ee7fb79ddd5cfb8052982233fc9fffca49a4de69e589815a6"
+}
