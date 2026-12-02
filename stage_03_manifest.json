@@ -1,0 +1,417 @@
+{
+  "stage": "03",
+  "stage_name": "Research & Evidence Collection",
+  "version": "0.1.1",
+  "run_id": "20261202_224423",
+  "created_at_utc": "2026-12-02T22:44:23.492253+00:00",
+  "status": "needs_review",
+  "execution_status": "passed",
+  "input": {
+    "stage02_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261202_221427/02_story_plan.json",
+    "stage02_sha256": "e34b37772f3510b01836e9fe025d746586a944362426c6fb98cdce7fe1d83a38"
+  },
+  "outputs": {
+    "research_package": "03_research_package.json",
+    "manifest": "stage_03_manifest.json",
+    "test_report": "stage_03_test_report.json"
+  },
+  "counts": {
+    "total_beats": 12,
+    "evidence_collected": 1,
+    "insufficient_evidence": 11,
+    "research_failed": 0,
+    "total_sources": 64,
+    "total_evidence_excerpts": 189,
+    "execution_errors": 0,
+    "research_errors": 40
+  },
+  "research_sources": [
+    "OpenAlex",
+    "Bing RSS",
+    "Wikipedia API"
+  ],
+  "validation": {
+    "stage02_input_exists": true,
+    "stage02_input_hash_available": true,
+    "beat_count_preserved": true,
+    "beat_ids_unique": true,
+    "all_beats_have_status": true,
+    "all_sources_have_urls": true,
+    "all_sources_have_titles": true,
+    "all_excerpts_are_nonempty": true,
+    "claims_not_auto_approved": true,
+    "script_lock_not_authorized": true
+  },
+  "scientific_claims_approved": false,
+  "script_lock_authorized": false,
+  "execution_errors": [],
+  "research_errors": [
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_01",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/definite-article",
+        "error": "HTTPSConnectionPool(host='learnenglish.britishcouncil.org', port=443): Read timed out. (read timeout=25)"
+      },
+      "timestamp_utc": "2026-12-02T22:40:27.257287+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_01",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:40:29.483418+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_01",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:40:32.098315+00:00"
+    },
+    {
+      "category": "insufficient_evidence",
+      "beat_id": "beat_01",
+      "message": "Minimum qualifying source threshold not met.",
+      "qualifying_sources": 0,
+      "required_sources": 2
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_02",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:40:36.496954+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_02",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:40:38.990147+00:00"
+    },
+    {
+      "category": "insufficient_evidence",
+      "beat_id": "beat_02",
+      "message": "Minimum qualifying source threshold not met.",
+      "qualifying_sources": 1,
+      "required_sources": 2
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_03",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/definite-article",
+        "error": "HTTPSConnectionPool(host='learnenglish.britishcouncil.org', port=443): Read timed out. (read timeout=25)"
+      },
+      "timestamp_utc": "2026-12-02T22:41:07.481245+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_03",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:41:09.664188+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_03",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:41:12.164656+00:00"
+    },
+    {
+      "category": "insufficient_evidence",
+      "beat_id": "beat_03",
+      "message": "Minimum qualifying source threshold not met.",
+      "qualifying_sources": 0,
+      "required_sources": 2
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_04",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/definite-article",
+        "error": "HTTPSConnectionPool(host='learnenglish.britishcouncil.org', port=443): Read timed out. (read timeout=25)"
+      },
+      "timestamp_utc": "2026-12-02T22:41:40.416941+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_04",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:41:42.423557+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_04",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:41:44.967313+00:00"
+    },
+    {
+      "category": "insufficient_evidence",
+      "beat_id": "beat_04",
+      "message": "Minimum qualifying source threshold not met.",
+      "qualifying_sources": 0,
+      "required_sources": 2
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_05",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/definite-article",
+        "error": "HTTPSConnectionPool(host='learnenglish.britishcouncil.org', port=443): Read timed out. (read timeout=25)"
+      },
+      "timestamp_utc": "2026-12-02T22:42:13.339431+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_05",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:42:15.556659+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_05",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:42:18.001588+00:00"
+    },
+    {
+      "category": "insufficient_evidence",
+      "beat_id": "beat_05",
+      "message": "Minimum qualifying source threshold not met.",
+      "qualifying_sources": 0,
+      "required_sources": 2
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_06",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:42:23.999004+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_06",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:42:26.300830+00:00"
+    },
+    {
+      "category": "insufficient_evidence",
+      "beat_id": "beat_06",
+      "message": "Minimum qualifying source threshold not met.",
+      "qualifying_sources": 0,
+      "required_sources": 2
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_07",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/definite-article",
+        "error": "HTTPSConnectionPool(host='learnenglish.britishcouncil.org', port=443): Read timed out. (read timeout=25)"
+      },
+      "timestamp_utc": "2026-12-02T22:42:53.936984+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_07",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:42:56.045583+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_07",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:42:58.488572+00:00"
+    },
+    {
+      "category": "insufficient_evidence",
+      "beat_id": "beat_07",
+      "message": "Minimum qualifying source threshold not met.",
+      "qualifying_sources": 0,
+      "required_sources": 2
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_09",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:43:07.088630+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_09",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:43:09.429391+00:00"
+    },
+    {
+      "category": "insufficient_evidence",
+      "beat_id": "beat_09",
+      "message": "Minimum qualifying source threshold not met.",
+      "qualifying_sources": 0,
+      "required_sources": 2
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_10",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/definite-article",
+        "error": "HTTPSConnectionPool(host='learnenglish.britishcouncil.org', port=443): Read timed out. (read timeout=25)"
+      },
+      "timestamp_utc": "2026-12-02T22:43:37.616954+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_10",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:43:39.675726+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_10",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:43:42.060113+00:00"
+    },
+    {
+      "category": "insufficient_evidence",
+      "beat_id": "beat_10",
+      "message": "Minimum qualifying source threshold not met.",
+      "qualifying_sources": 0,
+      "required_sources": 2
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_11",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:43:46.761559+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_11",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:43:49.267114+00:00"
+    },
+    {
+      "category": "insufficient_evidence",
+      "beat_id": "beat_11",
+      "message": "Minimum qualifying source threshold not met.",
+      "qualifying_sources": 1,
+      "required_sources": 2
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_12",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/definite-article",
+        "error": "HTTPSConnectionPool(host='learnenglish.britishcouncil.org', port=443): Read timed out. (read timeout=25)"
+      },
+      "timestamp_utc": "2026-12-02T22:44:17.517223+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_12",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:44:19.504962+00:00"
+    },
+    {
+      "category": "research",
+      "message": "Search result page fetch failed",
+      "details": {
+        "beat_id": "beat_12",
+        "url": "https://www.thefreedictionary.com/silent",
+        "error": "403 Client Error: Forbidden for url: https://www.thefreedictionary.com/silent"
+      },
+      "timestamp_utc": "2026-12-02T22:44:21.900887+00:00"
+    },
+    {
+      "category": "insufficient_evidence",
+      "beat_id": "beat_12",
+      "message": "Minimum qualifying source threshold not met.",
+      "qualifying_sources": 0,
+      "required_sources": 2
+    }
+  ]
+}
