@@ -1,0 +1,34 @@
+{
+  "schema_version": "ude.stage_manifest.v1",
+  "stage_id": "03_research",
+  "stage_version": "0.1.6",
+  "run_id": "20261203_155908",
+  "status": "passed",
+  "execution_status": "passed",
+  "research_status": "needs_review",
+  "input_stage_02_sha256": "fce7056795b9cd16a68428a87e6811e7b5cae4d3894fdd7eee9a953f07281308",
+  "input_stage_02_run_id": "20261203_141940",
+  "project_id": "how-the-moon-formed-the-giant-impact-theory",
+  "beat_count": 12,
+  "evidence_collected": 0,
+  "insufficient_evidence": 12,
+  "total_sources": 228,
+  "project_unique_works": 19,
+  "evidence_excerpts": 0,
+  "offline_tests_passed": 47,
+  "offline_tests_failed": 0,
+  "research_errors": 0,
+  "network_errors": 72,
+  "scientific_claims_approved": false,
+  "script_lock_authorized": false,
+  "elapsed_seconds": 18.6,
+  "files": {
+    "research_package": "03_research_package.json",
+    "test_report": "stage_03_test_report.json"
+  },
+  "sha256": {
+    "research_package": "b5d05e9792b3f90e803c6c4b871faf8ec3efabfd388e1a3cf31c93f652d6eb05",
+    "test_report": "11ad269bd8b06ba888f6b9d553856c2177e30222fdb22f17920238e148e44363"
+  },
+  "completed_at_utc": "2026-12-03T15:59:26.965554+00:00"
+}
