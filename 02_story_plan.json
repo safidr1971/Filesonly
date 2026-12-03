@@ -1,0 +1,212 @@
+{
+  "schema_version": "ude.story_plan.v1",
+  "stage_id": "02_story_planning",
+  "stage_version": "0.1.2",
+  "status": "passed",
+  "project_id": "how-the-moon-formed-the-giant-impact-theory",
+  "topic": "How the Moon Formed: The Giant Impact Theory",
+  "target_duration_seconds": 120,
+  "target_shot_seconds": 10.0,
+  "language": "English",
+  "planning_decisions": [
+    {
+      "decision": "The narrative will maintain a high level of scientific accessibility, simplifying complex orbital mechanics while focusing on the dramatic scale of the impact event.",
+      "basis": "model_proposal",
+      "user_authoritative": false
+    },
+    {
+      "decision": "The emotional arc will be one of cosmic mystery leading to scientific revelation, emphasizing the power and scale of planetary forces.",
+      "basis": "model_proposal",
+      "user_authoritative": false
+    },
+    {
+      "decision": "The structure will dedicate the first half (Beats 1-6) to setting the scene and introducing the problem, and the second half (Beats 7-12) to presenting the Giant Impact Theory and its evidence.",
+      "basis": "model_proposal",
+      "user_authoritative": false
+    }
+  ],
+  "story_arc": {
+    "opening_hook": "The Moon: a silent, enigmatic companion whose origin remains one of space's greatest mysteries.",
+    "central_question": "How did a massive, stable satellite form alongside Earth, and what catastrophic event could account for its existence?",
+    "progression": "The narrative progresses from the initial mystery of the Moon's formation, through the concept of massive planetary collisions, to the specific mechanics of the Giant Impact Theory.",
+    "climax": "The moment of the impact itself—the violent collision that ejects material, forming a massive ring of debris that coalesces into the Moon.",
+    "resolution": "The theory provides a powerful, evidence-backed explanation for the Moon's existence, linking Earth and Moon through a shared, violent cosmic past."
+  },
+  "beats": [
+    {
+      "beat_index": 1,
+      "start_seconds": 0.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 10.0,
+      "title": "The Silent Companion",
+      "narrative_role": "Opening Hook/Establishment",
+      "narration_intent": "Introduce the Moon as a fundamental part of Earth's system, emphasizing its mystery and permanence.",
+      "visual_intent": "Cinematic, sweeping shots of the Moon from Earth, transitioning to deep space views of the Earth-Moon system.",
+      "transition_to_next": "Transition from the Moon's current state to the question of its origin.",
+      "continuity_notes": "Establish the scale and beauty of the system before introducing the conflict (the unknown origin)."
+    },
+    {
+      "beat_index": 2,
+      "start_seconds": 10.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 20.0,
+      "title": "The Cosmic Puzzle",
+      "narrative_role": "Problem Definition",
+      "narration_intent": "Pose the central question: how did the Moon form? Briefly mention the complexity of planetary formation.",
+      "visual_intent": "Time-lapse or animated sequence showing early planetary accretion, highlighting the difficulty of forming a large satellite.",
+      "transition_to_next": "The narrative shifts from general formation to a specific, high-energy hypothesis.",
+      "continuity_notes": "Maintain the sense of vast, unresolved cosmic mystery."
+    },
+    {
+      "beat_index": 3,
+      "start_seconds": 20.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 30.0,
+      "title": "The Hypothesis of Collision",
+      "narrative_role": "Introduction of the Theory",
+      "narration_intent": "Introduce the Giant Impact Theory as the leading scientific explanation, framing it as a dramatic, high-energy event.",
+      "visual_intent": "Conceptual animation showing two large bodies (Earth and a hypothetical impactor) approaching each other in space.",
+      "transition_to_next": "Focusing on the scale and nature of the impactor.",
+      "continuity_notes": "The visual style must shift from gentle accretion to violent, dynamic motion."
+    },
+    {
+      "beat_index": 4,
+      "start_seconds": 30.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 40.0,
+      "title": "The Impactor Arrives",
+      "narrative_role": "Setting the Stage for Climax",
+      "narration_intent": "Describe the nature of the hypothesized impactor—a large, Mars-sized body—and the immense energy involved.",
+      "visual_intent": "Detailed, realistic simulation of the impactor entering Earth's gravitational sphere, building tension.",
+      "transition_to_next": "The moment of contact and catastrophic energy release.",
+      "continuity_notes": "Build dramatic tension; the visual pacing must accelerate here."
+    },
+    {
+      "beat_index": 5,
+      "start_seconds": 40.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 50.0,
+      "title": "The Cataclysmic Strike",
+      "narrative_role": "Climax (The Impact)",
+      "narration_intent": "Describe the instantaneous, violent collision, focusing on the immense forces and the resulting planetary upheaval.",
+      "visual_intent": "High-intensity, dramatic simulation of the impact, showing massive energy transfer and crustal disruption.",
+      "transition_to_next": "The immediate aftermath—the ejection of material.",
+      "continuity_notes": "This is the narrative peak; the visual intensity must be maximized."
+    },
+    {
+      "beat_index": 6,
+      "start_seconds": 50.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 60.0,
+      "title": "The Debris Ring",
+      "narrative_role": "Mechanism of Formation",
+      "narration_intent": "Explain the immediate consequence: the impact vaporizes and ejects vast quantities of material into orbit around Earth.",
+      "visual_intent": "Animated sequence showing a massive ring or cloud of molten, pulverized rock orbiting the Earth.",
+      "transition_to_next": "The process of this debris coalescing into a new body.",
+      "continuity_notes": "The visual focus shifts from the destructive impact to the constructive process of accretion."
+    },
+    {
+      "beat_index": 7,
+      "start_seconds": 60.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 70.0,
+      "title": "Coalescence and Growth",
+      "narrative_role": "Progression (Moon Formation)",
+      "narration_intent": "Describe how the orbiting debris clumps together under gravity, slowly forming the Moon.",
+      "visual_intent": "Simulation of gravitational accretion, showing the ring gradually consolidating into a spherical body.",
+      "transition_to_next": "Moving from the formation process to the scientific validation.",
+      "continuity_notes": "The visual pace slows down, becoming more methodical and scientific."
+    },
+    {
+      "beat_index": 8,
+      "start_seconds": 70.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 80.0,
+      "title": "The Evidence of Similarity",
+      "narrative_role": "Scientific Validation (Evidence)",
+      "narration_intent": "Introduce the key scientific evidence supporting the theory, specifically the isotopic similarities between Earth and Moon.",
+      "visual_intent": "Visual representation of geological samples or spectral analysis, highlighting shared chemical signatures.",
+      "transition_to_next": "Explaining why this similarity points to a shared origin.",
+      "continuity_notes": "Shift the tone from dramatic narrative to rigorous scientific explanation."
+    },
+    {
+      "beat_index": 9,
+      "start_seconds": 80.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 90.0,
+      "title": "A Shared Origin",
+      "narrative_role": "Scientific Interpretation",
+      "narration_intent": "Explain that the shared isotopic composition strongly suggests the Moon formed from material originating from Earth's mantle.",
+      "visual_intent": "Diagrammatic overlay showing the material flow from Earth's interior to the forming Moon.",
+      "transition_to_next": "Addressing the stability and current state of the system.",
+      "continuity_notes": "Reinforce the concept of a single, violent event linking the two bodies."
+    },
+    {
+      "beat_index": 10,
+      "start_seconds": 90.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 100.0,
+      "title": "Orbital Dynamics",
+      "narrative_role": "System Context",
+      "narration_intent": "Briefly touch upon the resulting stable orbit and the long-term influence of the Moon on Earth's climate and tides.",
+      "visual_intent": "Elegant, stable orbital mechanics simulation of the Earth and Moon, showing tidal forces.",
+      "transition_to_next": "Concluding the narrative arc.",
+      "continuity_notes": "The visual style becomes calmer, reflecting the stability achieved after the chaos."
+    },
+    {
+      "beat_index": 11,
+      "start_seconds": 100.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 110.0,
+      "title": "Cosmic Legacy",
+      "narrative_role": "Synthesis/Summary",
+      "narration_intent": "Synthesize the narrative: the Moon is a monument to a colossal, formative event in our solar system's history.",
+      "visual_intent": "Return to cinematic, awe-inspiring shots of the Earth and Moon together, perhaps with a subtle overlay of the impact simulation.",
+      "transition_to_next": "Final closing thought.",
+      "continuity_notes": "Bring the visual and emotional tone back to the grand scale established in Beat 1."
+    },
+    {
+      "beat_index": 12,
+      "start_seconds": 110.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 120.0,
+      "title": "The Enduring Mystery",
+      "narrative_role": "Resolution/Closing Thought",
+      "narration_intent": "Conclude by affirming the Giant Impact Theory as the leading explanation, while acknowledging the ongoing nature of scientific discovery.",
+      "visual_intent": "Slow zoom out from the Earth-Moon system into the vastness of space.",
+      "transition_to_next": "Closure.",
+      "continuity_notes": "Provide a sense of finality and wonder, leaving the audience with a powerful image."
+    }
+  ],
+  "factual_content_policy": {
+    "research_performed": false,
+    "claims_approved": false,
+    "research_required_before_script_lock": true,
+    "note": "Story structure only; factual claims must be extracted and researched in later stages."
+  },
+  "unresolved_items": [
+    {
+      "item": "What is the desired level of scientific complexity (e.g., should orbital mechanics be simplified or detailed)?",
+      "handling": "A later stage must define the complexity level. For now, the plan assumes simplification for general audience accessibility."
+    },
+    {
+      "item": "Are there specific expert voices or types of interviews required for the narration?",
+      "handling": "A later stage must determine if expert commentary is necessary. The current plan relies solely on authoritative narration."
+    },
+    {
+      "item": "What is the desired emotional arc or narrative hook for the 2-minute runtime?",
+      "handling": "The current plan proposes a 'Mystery to Revelation' arc, but this should be confirmed against specific emotional goals."
+    }
+  ],
+  "provenance": {
+    "input_stage_id": "01_understand_request",
+    "input_stage_version": "0.1.0",
+    "input_project_brief_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_01/20261203_134810/01_project_brief.json",
+    "input_project_brief_sha256": "df8e7d6e8b5b0a50d0f62560bcfe9ff784b767a19731b8a85e6cfffa28ed2143",
+    "input_project_id": "how-the-moon-formed-the-giant-impact-theory",
+    "model": "gemma4:e4b",
+    "ollama_version": "0.40.19",
+    "model_response_sha256": "df1ab23889e080ddb578a933c73f0be56919a1f9cfec3e16485860fab139fe61"
+  },
+  "created_at_utc": "2026-12-03T14:20:27.222827+00:00"
+}

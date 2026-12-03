@@ -1,0 +1,90 @@
+{
+  "stage_id": "02_story_planning",
+  "stage_version": "0.1.2",
+  "schema_version": "ude.story_plan.v1",
+  "run_id": "20261203_141940",
+  "started_at_utc": "2026-12-03T14:19:40.984161+00:00",
+  "status": "passed",
+  "known_error_corrections": [
+    {
+      "id": "UDE-P2-STAGE02-OLLAMA-001",
+      "status": "corrected_in_this_version",
+      "cause": "OLLAMA_HOST environment value lacked an http:// or https:// scheme.",
+      "correction": "Normalize and validate the Ollama base URL before API calls.",
+      "prevention": "Offline tests cover host values with and without schemes."
+    },
+    {
+      "id": "UDE-P2-STAGE02-META-001",
+      "status": "corrected_in_this_version",
+      "cause": "The model was asked to reproduce project identity and authoritative metadata.",
+      "wrong_assumption": "The model would copy identifiers and settings exactly.",
+      "correction": "Stage 02 Python constructs the final envelope and schedule from the verified Stage 01 brief; only narrative fields are accepted from the model.",
+      "prevention": "Offline tests inject incorrect model metadata and verify that Python-generated values remain authoritative."
+    }
+  ],
+  "scope": {
+    "research_performed": false,
+    "factual_claims_approved": false,
+    "keyframes_generated": false,
+    "images_generated": false,
+    "videos_generated": false
+  },
+  "completed_at_utc": "2026-12-03T14:20:27.223381+00:00",
+  "input": {
+    "stage_01_brief_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_01/20261203_134810/01_project_brief.json",
+    "stage_01_brief_sha256": "df8e7d6e8b5b0a50d0f62560bcfe9ff784b767a19731b8a85e6cfffa28ed2143",
+    "project_id": "how-the-moon-formed-the-giant-impact-theory"
+  },
+  "runtime": {
+    "readiness_file": "/kaggle/working/UDE_OLLAMA_READY.json",
+    "readiness_file_sha256": "da93b72bcd12c38d738d888cecfbf2e904aa4ff28253dc4b4952e65bcf44e355",
+    "ollama_version": "0.40.19",
+    "installed_models": [
+      "qwen3:4b",
+      "gemma4:e4b"
+    ],
+    "resident_models": [
+      "gemma4:e4b"
+    ],
+    "model": "gemma4:e4b"
+  },
+  "model_metrics": {
+    "attempts": [
+      {
+        "elapsed_seconds": 46.212,
+        "prompt_tokens": 1465,
+        "generated_tokens": 2377,
+        "done_reason": "stop",
+        "response_chars": 9028,
+        "response_sha256": "df1ab23889e080ddb578a933c73f0be56919a1f9cfec3e16485860fab139fe61",
+        "attempt": 1
+      }
+    ],
+    "attempt_count": 1,
+    "elapsed_seconds_total": 46.212,
+    "response_chars": 9028,
+    "response_sha256": "df1ab23889e080ddb578a933c73f0be56919a1f9cfec3e16485860fab139fe61",
+    "generated_tokens_total": 2377,
+    "prompt_tokens_total": 1465,
+    "done_reason": "stop"
+  },
+  "outputs": {
+    "story_plan": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261203_141940/02_story_plan.json",
+    "story_plan_sha256": "fce7056795b9cd16a68428a87e6811e7b5cae4d3894fdd7eee9a953f07281308",
+    "test_report": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261203_141940/stage_02_test_report.json"
+  },
+  "validation": {
+    "schema_valid": true,
+    "authoritative_settings_preserved": true,
+    "metadata_source": "python_from_verified_stage_01",
+    "beat_schedule_source": "python_from_authoritative_duration_and_shot_length",
+    "model_metadata_ignored": true,
+    "narrative_validated": true,
+    "narrative_generation_attempts": 1,
+    "beat_count": 12,
+    "total_duration_seconds": 120,
+    "research_performed": false,
+    "factual_claims_approved": false
+  },
+  "elapsed_seconds": 46.24
+}
