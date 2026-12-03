@@ -1,0 +1,5340 @@
+{
+  "schema_version": "ude.research_audit_report.v1",
+  "stage_id": "03A_research_audit",
+  "stage_version": "0.1.1",
+  "run_id": "20261203_174307",
+  "source_stage_03_run_id": "20261203_172602",
+  "input_package_sha256": "137eba63cc448c17466ebb5b84ae85ad56afc5c5a3a65df99ff9b315676e7237",
+  "input_manifest_sha256": "a4649c758aef2a9d571576b0563578ac36843c9e1ce6d83bf3433e60b1e515ee",
+  "test_count": 24,
+  "passed": 24,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "reject_han_kang_fiction",
+      "status": "passed"
+    },
+    {
+      "name": "reject_neutrino_false_positive",
+      "status": "passed"
+    },
+    {
+      "name": "reject_aurora_false_positive",
+      "status": "passed"
+    },
+    {
+      "name": "reject_mars_moons_false_positive",
+      "status": "passed"
+    },
+    {
+      "name": "reject_daily_moon_guide",
+      "status": "passed"
+    },
+    {
+      "name": "reject_generic_apollo_history",
+      "status": "passed"
+    },
+    {
+      "name": "retain_sph_moon_forming_impact",
+      "status": "passed"
+    },
+    {
+      "name": "retain_collision_chains_moon_formation",
+      "status": "passed"
+    },
+    {
+      "name": "retain_synestia_origin",
+      "status": "passed"
+    },
+    {
+      "name": "retain_orbital_evolution",
+      "status": "passed"
+    },
+    {
+      "name": "retain_isotope_evidence",
+      "status": "passed"
+    },
+    {
+      "name": "retain_theia_abstract",
+      "status": "passed"
+    },
+    {
+      "name": "retain_impact_energy",
+      "status": "passed"
+    },
+    {
+      "name": "retain_protolunar_disk",
+      "status": "passed"
+    },
+    {
+      "name": "retain_accretion",
+      "status": "passed"
+    },
+    {
+      "name": "retain_uncertainty",
+      "status": "passed"
+    },
+    {
+      "name": "incidental_mars_mention_does_not_veto_lunar_paper",
+      "status": "passed"
+    },
+    {
+      "name": "beat_specificity_required",
+      "status": "passed"
+    },
+    {
+      "name": "title_only_direct_match_not_enough",
+      "status": "passed"
+    },
+    {
+      "name": "short_excerpt_fails_quality",
+      "status": "passed"
+    },
+    {
+      "name": "substantive_abstract_passes_quality",
+      "status": "passed"
+    },
+    {
+      "name": "doi_normalization_deduplicates",
+      "status": "passed"
+    },
+    {
+      "name": "url_fallback_deduplicates",
+      "status": "passed"
+    },
+    {
+      "name": "claims_never_auto_approved",
+      "status": "passed"
+    }
+  ],
+  "project_unique_works": 395,
+  "project_unique_work_index": {
+    "url:prespacetime.com/index.php/pst/article/view/2013": {
+      "work_key": "url:prespacetime.com/index.php/pst/article/view/2013",
+      "title": "Moon Is a Mysterious Object",
+      "doi": "",
+      "url": "https://prespacetime.com/index.php/pst/article/view/2013",
+      "beat_ids": [
+        "beat_01",
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.1126/sciadv.1602365": {
+      "work_key": "doi:10.1126/sciadv.1602365",
+      "title": "Early formation of the Moon 4.51 billion years ago",
+      "doi": "https://doi.org/10.1126/sciadv.1602365",
+      "url": "https://doi.org/10.1126/sciadv.1602365",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "direct_candidate",
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1098/rsta.2013.0168": {
+      "work_key": "doi:10.1098/rsta.2013.0168",
+      "title": "New approaches to the Moon's isotopic crisis",
+      "doi": "https://doi.org/10.1098/rsta.2013.0168",
+      "url": "https://royalsocietypublishing.org/doi/pdf/10.1098/rsta.2013.0168",
+      "beat_ids": [
+        "beat_01"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate"
+      }
+    },
+    "url:repository.exst.jaxa.jp/dspace/handle/a-is/66116": {
+      "work_key": "url:repository.exst.jaxa.jp/dspace/handle/a-is/66116",
+      "title": "Giant planets and their satellites: Cosmochemistry, evolution and structure",
+      "doi": "",
+      "url": "https://repository.exst.jaxa.jp/dspace/handle/a-is/66116",
+      "beat_ids": [
+        "beat_01"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate"
+      }
+    },
+    "doi:10.1073/pnas.2321070121": {
+      "work_key": "doi:10.1073/pnas.2321070121",
+      "title": "Oxygen isotope identity of the Earth and Moon with implications for the formation of the Moon and source of volatiles",
+      "doi": "https://doi.org/10.1073/pnas.2321070121",
+      "url": "https://doi.org/10.1073/pnas.2321070121",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_03",
+        "beat_04",
+        "beat_05",
+        "beat_08",
+        "beat_09",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "direct_candidate",
+        "beat_03": "direct_candidate",
+        "beat_04": "direct_candidate",
+        "beat_05": "contextual",
+        "beat_08": "contextual",
+        "beat_09": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1098/rsta.2014.0289": {
+      "work_key": "doi:10.1098/rsta.2014.0289",
+      "title": "The origin of the Moon",
+      "doi": "https://doi.org/10.1098/rsta.2014.0289",
+      "url": "https://doi.org/10.1098/rsta.2014.0289",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_05",
+        "beat_07",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "contextual",
+        "beat_05": "contextual",
+        "beat_07": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2017.05.033": {
+      "work_key": "doi:10.1016/j.epsl.2017.05.033",
+      "title": "Rubidium isotopic composition of the Earth, meteorites, and the Moon: Evidence for the origin of volatile loss during planetary accretion",
+      "doi": "https://doi.org/10.1016/j.epsl.2017.05.033",
+      "url": "https://doi.org/10.1016/j.epsl.2017.05.033",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_03",
+        "beat_04",
+        "beat_05",
+        "beat_06",
+        "beat_08",
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual",
+        "beat_03": "direct_candidate",
+        "beat_04": "direct_candidate",
+        "beat_05": "contextual",
+        "beat_06": "contextual",
+        "beat_08": "contextual",
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2014.01.015": {
+      "work_key": "doi:10.1016/j.epsl.2014.01.015",
+      "title": "The origin of water in the primitive Moon as revealed by the lunar highlands samples",
+      "doi": "https://doi.org/10.1016/j.epsl.2014.01.015",
+      "url": "https://doi.org/10.1016/j.epsl.2014.01.015",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1051/0004-6361/202243445": {
+      "work_key": "doi:10.1051/0004-6361/202243445",
+      "title": "The resonant tidal evolution of the Earth-Moon distance",
+      "doi": "https://doi.org/10.1051/0004-6361/202243445",
+      "url": "https://doi.org/10.1051/0004-6361/202243445",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_03",
+        "beat_04",
+        "beat_07",
+        "beat_08",
+        "beat_10",
+        "beat_11",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "contextual",
+        "beat_03": "contextual",
+        "beat_04": "contextual",
+        "beat_07": "contextual",
+        "beat_08": "contextual",
+        "beat_10": "direct_candidate",
+        "beat_11": "direct_candidate",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1134/s0038094618050040": {
+      "work_key": "doi:10.1134/s0038094618050040",
+      "title": "Formation of Embryos of the Earth and the Moon from a Common Rarefied Condensation and Their Subsequent Growth",
+      "doi": "https://doi.org/10.1134/s0038094618050040",
+      "url": "https://doi.org/10.1134/s0038094618050040",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_03",
+        "beat_04",
+        "beat_07",
+        "beat_08",
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "contextual",
+        "beat_03": "contextual",
+        "beat_04": "contextual",
+        "beat_07": "contextual",
+        "beat_08": "contextual",
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.36956/eps.v2i2.940": {
+      "work_key": "doi:10.36956/eps.v2i2.940",
+      "title": "Origin of the Moon and Lunar Water",
+      "doi": "https://doi.org/10.36956/eps.v2i2.940",
+      "url": "https://doi.org/10.36956/eps.v2i2.940",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_05",
+        "beat_06",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "contextual",
+        "beat_05": "contextual",
+        "beat_06": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.4236/ijaa.2014.41020": {
+      "work_key": "doi:10.4236/ijaa.2014.41020",
+      "title": "On the Expanding Earth and Shrinking Moon",
+      "doi": "https://doi.org/10.4236/ijaa.2014.41020",
+      "url": "https://doi.org/10.4236/ijaa.2014.41020",
+      "beat_ids": [
+        "beat_01",
+        "beat_10",
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_10": "contextual",
+        "beat_11": "direct_candidate"
+      }
+    },
+    "doi:10.1007/s11631-015-0080-4": {
+      "work_key": "doi:10.1007/s11631-015-0080-4",
+      "title": "The Moon",
+      "doi": "https://doi.org/10.1007/s11631-015-0080-4",
+      "url": "https://doi.org/10.1007/s11631-015-0080-4",
+      "beat_ids": [
+        "beat_01",
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.3390/rs16030513": {
+      "work_key": "doi:10.3390/rs16030513",
+      "title": "Comparison Study of Earth Observation Characteristics between Moon-Based Platform and L1 Point of Earth-Moon System",
+      "doi": "https://doi.org/10.3390/rs16030513",
+      "url": "https://doi.org/10.3390/rs16030513",
+      "beat_ids": [
+        "beat_01",
+        "beat_10",
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_10": "contextual",
+        "beat_11": "direct_candidate"
+      }
+    },
+    "doi:10.3389/fams.2018.00032": {
+      "work_key": "doi:10.3389/fams.2018.00032",
+      "title": "Two Periodic Models for the Earth-Moon System",
+      "doi": "https://doi.org/10.3389/fams.2018.00032",
+      "url": "https://doi.org/10.3389/fams.2018.00032",
+      "beat_ids": [
+        "beat_01",
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_11": "direct_candidate"
+      }
+    },
+    "url:ntrs.nasa.gov/search.jsp?r=19870033369": {
+      "work_key": "url:ntrs.nasa.gov/search.jsp?r=19870033369",
+      "title": "Moon origin - The impact-trigger hypothesis",
+      "doi": "",
+      "url": "https://ntrs.nasa.gov/search.jsp?R=19870033369",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "direct_candidate"
+      }
+    },
+    "doi:10.1007/bf00642541": {
+      "work_key": "doi:10.1007/bf00642541",
+      "title": "Paleocratering of the Moon: Review of post-Apollo data",
+      "doi": "https://doi.org/10.1007/bf00642541",
+      "url": "https://doi.org/10.1007/bf00642541",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_01": "supplementary",
+        "beat_02": "supplementary",
+        "beat_07": "supplementary"
+      }
+    },
+    "doi:10.1007/bf00620390": {
+      "work_key": "doi:10.1007/bf00620390",
+      "title": "Moon: Origin and evolution of multi-ring basins",
+      "doi": "https://doi.org/10.1007/bf00620390",
+      "url": "https://doi.org/10.1007/bf00620390",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1016/j.pss.2012.08.019": {
+      "work_key": "doi:10.1016/j.pss.2012.08.019",
+      "title": "Geology, geochemistry, and geophysics of the Moon: Status of current understanding",
+      "doi": "https://doi.org/10.1016/j.pss.2012.08.019",
+      "url": "https://doi.org/10.1016/j.pss.2012.08.019",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2017.10.018": {
+      "work_key": "doi:10.1016/j.epsl.2017.10.018",
+      "title": "Chromium isotopic homogeneity between the Moon, the Earth, and enstatite chondrites",
+      "doi": "https://doi.org/10.1016/j.epsl.2017.10.018",
+      "url": "https://doi.org/10.1016/j.epsl.2017.10.018",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_04",
+        "beat_05",
+        "beat_10",
+        "beat_11",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual",
+        "beat_04": "contextual",
+        "beat_05": "contextual",
+        "beat_10": "contextual",
+        "beat_11": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/2003aas...203.3601c/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/2003aas...203.3601c/abstract",
+      "title": "Satellite Formation and the Origin of the Moon",
+      "doi": "",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003AAS...203.3601C/abstract",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1029/jb094ib09p12133": {
+      "work_key": "doi:10.1029/jb094ib09p12133",
+      "title": "The competition between thermal contraction and differentiation in the stress history of the Moon",
+      "doi": "https://doi.org/10.1029/jb094ib09p12133",
+      "url": "https://doi.org/10.1029/jb094ib09p12133",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "direct_candidate"
+      }
+    },
+    "doi:10.1029/00eo00259": {
+      "work_key": "doi:10.1029/00eo00259",
+      "title": "New views of the Moon: Improved understanding through data integration",
+      "doi": "https://doi.org/10.1029/00eo00259",
+      "url": "https://doi.org/10.1029/00eo00259",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "contextual"
+      }
+    },
+    "url:digitalcommons.unf.edu/honors/15": {
+      "work_key": "url:digitalcommons.unf.edu/honors/15",
+      "title": "Mystery of the Moon's Origin",
+      "doi": "",
+      "url": "https://digitalcommons.unf.edu/honors/15",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "direct_candidate",
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.1038/504090a": {
+      "work_key": "doi:10.1038/504090a",
+      "title": "Shadows cast on Moon's origin",
+      "doi": "https://doi.org/10.1038/504090a",
+      "url": "https://doi.org/10.1038/504090a",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/2020agufmp074...05s/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/2020agufmp074...05s/abstract",
+      "title": "Formation of icy moons inside circumplanetary disks around Uranus and Neptune",
+      "doi": "",
+      "url": "https://ui.adsabs.harvard.edu/abs/2020AGUFMP074...05S/abstract",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1016/b978-0-444-53802-4.00177-9": {
+      "work_key": "doi:10.1016/b978-0-444-53802-4.00177-9",
+      "title": "The Origin of the Natural Satellites",
+      "doi": "https://doi.org/10.1016/b978-0-444-53802-4.00177-9",
+      "url": "https://doi.org/10.1016/b978-0-444-53802-4.00177-9",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "irrelevant",
+        "beat_02": "irrelevant"
+      }
+    },
+    "doi:10.1007/1-84628-243-8": {
+      "work_key": "doi:10.1007/1-84628-243-8",
+      "title": "The Moon and How to Observe It",
+      "doi": "https://doi.org/10.1007/1-84628-243-8",
+      "url": "https://doi.org/10.1007/1-84628-243-8",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/2003lpi....34.1433p/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/2003lpi....34.1433p/abstract",
+      "title": "Iron Isotope Evidence for Formation of the Moon Through Partial Vaporisation",
+      "doi": "",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003LPI....34.1433P/abstract",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1038/297210a0": {
+      "work_key": "doi:10.1038/297210a0",
+      "title": "Constraints on the Moon's origin from the partitioning behaviour of tungsten",
+      "doi": "https://doi.org/10.1038/297210a0",
+      "url": "https://doi.org/10.1038/297210a0",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "url:search.ebscohost.com/login.aspx?direct=true&scope=site&db=nlebk&db=nlabk&an=195956": {
+      "work_key": "url:search.ebscohost.com/login.aspx?direct=true&scope=site&db=nlebk&db=nlabk&an=195956",
+      "title": "Meteorites, comets and planets",
+      "doi": "",
+      "url": "http://search.ebscohost.com/login.aspx?direct=true&scope=site&db=nlebk&db=nlabk&AN=195956",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "irrelevant",
+        "beat_02": "irrelevant"
+      }
+    },
+    "doi:10.1007/3-540-37683-6_4": {
+      "work_key": "doi:10.1007/3-540-37683-6_4",
+      "title": "Moon’s Origin And Evolution: Alternatives and Implications",
+      "doi": "https://doi.org/10.1007/3-540-37683-6_4",
+      "url": "https://doi.org/10.1007/3-540-37683-6_4",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "url:ci.nii.ac.jp/ncid/ba50778978": {
+      "work_key": "url:ci.nii.ac.jp/ncid/ba50778978",
+      "title": "Observing the Moon",
+      "doi": "",
+      "url": "http://ci.nii.ac.jp/ncid/BA50778978",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1007/bf00562251": {
+      "work_key": "doi:10.1007/bf00562251",
+      "title": "Pre-capture orbits of the moon",
+      "doi": "https://doi.org/10.1007/bf00562251",
+      "url": "https://doi.org/10.1007/bf00562251",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/2011lpico1621...64t/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/2011lpico1621...64t/abstract",
+      "title": "Water in the Moon: Implications for Lunar Formation and Geochemical Evolution",
+      "doi": "",
+      "url": "https://ui.adsabs.harvard.edu/abs/2011LPICo1621...64T/abstract",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.5281/zenodo.18143583": {
+      "work_key": "doi:10.5281/zenodo.18143583",
+      "title": "Findings of the Split of the Moon",
+      "doi": "https://doi.org/10.5281/zenodo.18143583",
+      "url": "https://doi.org/10.5281/zenodo.18143583",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "direct_candidate",
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.5281/zenodo.18637196": {
+      "work_key": "doi:10.5281/zenodo.18637196",
+      "title": "Bonded Science Cosmology 2.0: Moons as Thermal Fossils of Planetary Formation",
+      "doi": "https://doi.org/10.5281/zenodo.18637196",
+      "url": "https://doi.org/10.5281/zenodo.18637196",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1063/pt.3.3593": {
+      "work_key": "doi:10.1063/pt.3.3593",
+      "title": "The new Moon",
+      "doi": "https://doi.org/10.1063/pt.3.3593",
+      "url": "https://doi.org/10.1063/pt.3.3593",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "url:hdl.handle.net/2060/20130013950": {
+      "work_key": "url:hdl.handle.net/2060/20130013950",
+      "title": "The Moon: Been there, done that?",
+      "doi": "",
+      "url": "http://hdl.handle.net/2060/20130013950",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.4172/2329-6542.1000120": {
+      "work_key": "doi:10.4172/2329-6542.1000120",
+      "title": "Distribution of Moons in the Solar System",
+      "doi": "https://doi.org/10.4172/2329-6542.1000120",
+      "url": "https://doi.org/10.4172/2329-6542.1000120",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1063/1.3128493": {
+      "work_key": "doi:10.1063/1.3128493",
+      "title": "The interior of the Moon",
+      "doi": "https://doi.org/10.1063/1.3128493",
+      "url": "https://doi.org/10.1063/1.3128493",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "direct_candidate"
+      }
+    },
+    "url:hdl.handle.net/20.500.11753/1330": {
+      "work_key": "url:hdl.handle.net/20.500.11753/1330",
+      "title": "How our Moon formed",
+      "doi": "",
+      "url": "https://hdl.handle.net/20.500.11753/1330",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "url:nusl.cz/ntk/nusl-309136": {
+      "work_key": "url:nusl.cz/ntk/nusl-309136",
+      "title": "Natural environment of the Moon",
+      "doi": "",
+      "url": "http://www.nusl.cz/ntk/nusl-309136",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "direct_candidate",
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1007/s11214-020-00736-0": {
+      "work_key": "doi:10.1007/s11214-020-00736-0",
+      "title": "Future Missions Related to the Determination of the Elemental and Isotopic Composition of Earth, Moon and the Terrestrial Planets",
+      "doi": "https://doi.org/10.1007/s11214-020-00736-0",
+      "url": "https://doi.org/10.1007/s11214-020-00736-0",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_10",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual",
+        "beat_10": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.5860/choice.29-3868": {
+      "work_key": "doi:10.5860/choice.29-3868",
+      "title": "Lunar sourcebook: a user's guide to the moon",
+      "doi": "https://doi.org/10.5860/choice.29-3868",
+      "url": "https://doi.org/10.5860/choice.29-3868",
+      "beat_ids": [
+        "beat_01",
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1038/35089010": {
+      "work_key": "doi:10.1038/35089010",
+      "title": "Origin of the Moon in a giant impact near the end of the Earth's formation",
+      "doi": "https://doi.org/10.1038/35089010",
+      "url": "https://doi.org/10.1038/35089010",
+      "beat_ids": [
+        "beat_01",
+        "beat_02",
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_01": "contextual",
+        "beat_02": "contextual",
+        "beat_03": "contextual"
+      }
+    },
+    "doi:10.1515/zna-1989-1004": {
+      "work_key": "doi:10.1515/zna-1989-1004",
+      "title": "The Earth-Moon Connection",
+      "doi": "https://doi.org/10.1515/zna-1989-1004",
+      "url": "https://doi.org/10.1515/zna-1989-1004",
+      "beat_ids": [
+        "beat_02",
+        "beat_03",
+        "beat_04",
+        "beat_11",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_02": "direct_candidate",
+        "beat_03": "direct_candidate",
+        "beat_04": "direct_candidate",
+        "beat_11": "direct_candidate",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.4236/ijg.2023.146030": {
+      "work_key": "doi:10.4236/ijg.2023.146030",
+      "title": "Theory of the Origin of Terrestrial and Lunar Ores",
+      "doi": "https://doi.org/10.4236/ijg.2023.146030",
+      "url": "http://dx.doi.org/10.4236/ijg.2023.146030",
+      "beat_ids": [
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1029/98eo00061": {
+      "work_key": "doi:10.1029/98eo00061",
+      "title": "Lunar Prospector searches for polar ice, a metallic core, gas release events, and the Moon's origin",
+      "doi": "https://doi.org/10.1029/98eo00061",
+      "url": "https://doi.org/10.1029/98eo00061",
+      "beat_ids": [
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1093/nsr/nwv074": {
+      "work_key": "doi:10.1093/nsr/nwv074",
+      "title": "Is lunar magma ocean (LMO) gone with the wind?",
+      "doi": "https://doi.org/10.1093/nsr/nwv074",
+      "url": "https://doi.org/10.1093/nsr/nwv074",
+      "beat_ids": [
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_02": "direct_candidate"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/2014lpi....45.1851t/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/2014lpi....45.1851t/abstract",
+      "title": "High-Precision W Isotope Composition of the Moon for Constraining Late Accretion and Lunar Formation",
+      "doi": "",
+      "url": "https://ui.adsabs.harvard.edu/abs/2014LPI....45.1851T/abstract",
+      "beat_ids": [
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_02": "contextual"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/2013dps....4541514c/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/2013dps....4541514c/abstract",
+      "title": "Formation of regular satellites from the spreading of massive rings : Why some planets have one moon and other have many ?",
+      "doi": "",
+      "url": "http://ui.adsabs.harvard.edu/abs/2013DPS....4541514C/abstract",
+      "beat_ids": [
+        "beat_02"
+      ],
+      "classification_by_beat": {
+        "beat_02": "contextual"
+      }
+    },
+    "doi:10.1126/science.1133355": {
+      "work_key": "doi:10.1126/science.1133355",
+      "title": "Highly Siderophile Element Constraints on Accretion and Differentiation of the Earth-Moon System",
+      "doi": "https://doi.org/10.1126/science.1133355",
+      "url": "https://doi.org/10.1126/science.1133355",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1088/0004-637x/752/1/8": {
+      "work_key": "doi:10.1088/0004-637x/752/1/8",
+      "title": "THE LAST STAGES OF TERRESTRIAL PLANET FORMATION: DYNAMICAL FRICTION AND THE LATE VENEER",
+      "doi": "https://doi.org/10.1088/0004-637x/752/1/8",
+      "url": "https://doi.org/10.1088/0004-637x/752/1/8",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1126/sciadv.aav3746": {
+      "work_key": "doi:10.1126/sciadv.aav3746",
+      "title": "Giant impacts stochastically change the internal pressures of terrestrial planets",
+      "doi": "https://doi.org/10.1126/sciadv.aav3746",
+      "url": "https://doi.org/10.1126/sciadv.aav3746",
+      "beat_ids": [
+        "beat_03",
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1029/92je02726": {
+      "work_key": "doi:10.1029/92je02726",
+      "title": "Magma ocean formation due to giant impacts",
+      "doi": "https://doi.org/10.1029/92je02726",
+      "url": "https://doi.org/10.1029/92je02726",
+      "beat_ids": [
+        "beat_03",
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.1126/science.1106818": {
+      "work_key": "doi:10.1126/science.1106818",
+      "title": "A Giant Impact Origin of Pluto-Charon",
+      "doi": "https://doi.org/10.1126/science.1106818",
+      "url": "https://doi.org/10.1126/science.1106818",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1126/science.aad0525": {
+      "work_key": "doi:10.1126/science.aad0525",
+      "title": "Oxygen isotopic evidence for vigorous mixing during the Moon-forming giant impact",
+      "doi": "https://doi.org/10.1126/science.aad0525",
+      "url": "https://doi.org/10.1126/science.aad0525",
+      "beat_ids": [
+        "beat_03",
+        "beat_05",
+        "beat_08",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_05": "direct_candidate",
+        "beat_08": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1002/2017je005333": {
+      "work_key": "doi:10.1002/2017je005333",
+      "title": "The Origin of the Moon Within a Terrestrial Synestia",
+      "doi": "https://doi.org/10.1002/2017je005333",
+      "url": "https://doi.org/10.1002/2017je005333",
+      "beat_ids": [
+        "beat_03",
+        "beat_06",
+        "beat_07",
+        "beat_08",
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_06": "direct_candidate",
+        "beat_07": "direct_candidate",
+        "beat_08": "direct_candidate",
+        "beat_09": "direct_candidate"
+      }
+    },
+    "doi:10.3847/0004-637x/821/2/126": {
+      "work_key": "doi:10.3847/0004-637x/821/2/126",
+      "title": "THE FREQUENCY OF GIANT IMPACTS ON EARTH-LIKE WORLDS",
+      "doi": "https://doi.org/10.3847/0004-637x/821/2/126",
+      "url": "https://doi.org/10.3847/0004-637x/821/2/126",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1016/j.icarus.2014.05.009": {
+      "work_key": "doi:10.1016/j.icarus.2014.05.009",
+      "title": "Water delivery and giant impacts in the ‘Grand Tack’ scenario",
+      "doi": "https://doi.org/10.1016/j.icarus.2014.05.009",
+      "url": "https://doi.org/10.1016/j.icarus.2014.05.009",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1111/j.1365-2966.2012.21546.x": {
+      "work_key": "doi:10.1111/j.1365-2966.2012.21546.x",
+      "title": "Debris from terrestrial planet formation: the Moon-forming collision",
+      "doi": "https://doi.org/10.1111/j.1365-2966.2012.21546.x",
+      "url": "https://doi.org/10.1111/j.1365-2966.2012.21546.x",
+      "beat_ids": [
+        "beat_03",
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.1029/2018je005826": {
+      "work_key": "doi:10.1029/2018je005826",
+      "title": "Are the Moon's Nearside‐Farside Asymmetries the Result of a Giant Impact?",
+      "doi": "https://doi.org/10.1029/2018je005826",
+      "url": "https://doi.org/10.1029/2018je005826",
+      "beat_ids": [
+        "beat_03",
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1098/rsta.2008.0209": {
+      "work_key": "doi:10.1098/rsta.2008.0209",
+      "title": "A young Moon-forming giant impact at 70–110 million years accompanied by late-stage mixing, core formation and degassing of the Earth",
+      "doi": "https://doi.org/10.1098/rsta.2008.0209",
+      "url": "https://doi.org/10.1098/rsta.2008.0209",
+      "beat_ids": [
+        "beat_03",
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.3847/2041-8213/abbffd": {
+      "work_key": "doi:10.3847/2041-8213/abbffd",
+      "title": "A Magnetized, Moon-forming Giant Impact",
+      "doi": "https://doi.org/10.3847/2041-8213/abbffd",
+      "url": "https://doi.org/10.3847/2041-8213/abbffd",
+      "beat_ids": [
+        "beat_03",
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.2113/gselements.7.1.41": {
+      "work_key": "doi:10.2113/gselements.7.1.41",
+      "title": "Chronometry of Meteorites and the Formation of the Earth and Moon",
+      "doi": "https://doi.org/10.2113/gselements.7.1.41",
+      "url": "https://doi.org/10.2113/gselements.7.1.41",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1029/2019je006042": {
+      "work_key": "doi:10.1029/2019je006042",
+      "title": "The Energy Budgets of Giant Impacts",
+      "doi": "https://doi.org/10.1029/2019je006042",
+      "url": "https://doi.org/10.1029/2019je006042",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1016/j.epsl.2016.07.010": {
+      "work_key": "doi:10.1016/j.epsl.2016.07.010",
+      "title": "Lead isotope evidence for a young formation age of the Earth–Moon system",
+      "doi": "https://doi.org/10.1016/j.epsl.2016.07.010",
+      "url": "https://doi.org/10.1016/j.epsl.2016.07.010",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1134/s1063776119100182": {
+      "work_key": "doi:10.1134/s1063776119100182",
+      "title": "Fragments of the Moon Formation: Geophysical Consequences of the Giant Impact",
+      "doi": "https://doi.org/10.1134/s1063776119100182",
+      "url": "https://doi.org/10.1134/s1063776119100182",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1098/rsta.2013.0174": {
+      "work_key": "doi:10.1098/rsta.2013.0174",
+      "title": "Lunar and terrestrial planet formation in the Grand Tack scenario",
+      "doi": "https://doi.org/10.1098/rsta.2013.0174",
+      "url": "https://doi.org/10.1098/rsta.2013.0174",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1126/sciadv.aba8949": {
+      "work_key": "doi:10.1126/sciadv.aba8949",
+      "title": "A long-lived magma ocean on a young Moon",
+      "doi": "https://doi.org/10.1126/sciadv.aba8949",
+      "url": "https://doi.org/10.1126/sciadv.aba8949",
+      "beat_ids": [
+        "beat_03",
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1126/sciadv.aao5928": {
+      "work_key": "doi:10.1126/sciadv.aao5928",
+      "title": "Oxygen isotopic evidence for accretion of Earth’s water before a high-energy Moon-forming giant impact",
+      "doi": "https://doi.org/10.1126/sciadv.aao5928",
+      "url": "https://doi.org/10.1126/sciadv.aao5928",
+      "beat_ids": [
+        "beat_03",
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.1111/j.1945-5100.2003.tb00001.x": {
+      "work_key": "doi:10.1111/j.1945-5100.2003.tb00001.x",
+      "title": "The shape and appearance of craters formed by oblique impact on the Moon and Venus",
+      "doi": "https://doi.org/10.1111/j.1945-5100.2003.tb00001.x",
+      "url": "https://doi.org/10.1111/j.1945-5100.2003.tb00001.x",
+      "beat_ids": [
+        "beat_03",
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual",
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.34133/space.0153": {
+      "work_key": "doi:10.34133/space.0153",
+      "title": "Research Advances in the Giant Impact Hypothesis of Moon Formation",
+      "doi": "10.34133/space.0153",
+      "url": "https://doi.org/10.34133/space.0153",
+      "beat_ids": [
+        "beat_03",
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1038/s41467-021-22155-7": {
+      "work_key": "doi:10.1038/s41467-021-22155-7",
+      "title": "Isotopic evidence for the formation of the Moon in a canonical giant impact",
+      "doi": "10.1038/s41467-021-22155-7",
+      "url": "https://doi.org/10.1038/s41467-021-22155-7",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "url:ntrs.nasa.gov/search.jsp?r=20020051031": {
+      "work_key": "url:ntrs.nasa.gov/search.jsp?r=20020051031",
+      "title": "The Formation of the Earth-Moon System and the Planets",
+      "doi": "",
+      "url": "https://ntrs.nasa.gov/search.jsp?R=20020051031",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1016/j.icarus.2015.02.011": {
+      "work_key": "doi:10.1016/j.icarus.2015.02.011",
+      "title": "Formation of Phobos and Deimos via a giant impact",
+      "doi": "https://doi.org/10.1016/j.icarus.2015.02.011",
+      "url": "https://doi.org/10.1016/j.icarus.2015.02.011",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "url:nrs.harvard.edu/urn-3:hul.instrepos:12271793": {
+      "work_key": "url:nrs.harvard.edu/urn-3:hul.instrepos:12271793",
+      "title": "Volatiles in the Earth and Moon: Constraints on planetary formation and evolution",
+      "doi": "",
+      "url": "http://nrs.harvard.edu/urn-3:HUL.InstRepos:12271793",
+      "beat_ids": [
+        "beat_03",
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1016/j.icarus.2012.07.021": {
+      "work_key": "doi:10.1016/j.icarus.2012.07.021",
+      "title": "A hit-and-run giant impact scenario",
+      "doi": "https://doi.org/10.1016/j.icarus.2012.07.021",
+      "url": "https://doi.org/10.1016/j.icarus.2012.07.021",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2007.07.055": {
+      "work_key": "doi:10.1016/j.epsl.2007.07.055",
+      "title": "Equilibration in the aftermath of the lunar-forming giant impact",
+      "doi": "https://doi.org/10.1016/j.epsl.2007.07.055",
+      "url": "https://doi.org/10.1016/j.epsl.2007.07.055",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/2019epsc...13..393a/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/2019epsc...13..393a/abstract",
+      "title": "Early formation of satellites around 1000 km-sized trans-Neptunian objects via giant impacts",
+      "doi": "",
+      "url": "http://ui.adsabs.harvard.edu/abs/2019EPSC...13..393A/abstract",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "doi:10.1093/oso/9780195066197.003.0005": {
+      "work_key": "doi:10.1093/oso/9780195066197.003.0005",
+      "title": "Terrestrial Effects Of The Giant Impact",
+      "doi": "https://doi.org/10.1093/oso/9780195066197.003.0005",
+      "url": "https://doi.org/10.1093/oso/9780195066197.003.0005",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/1985lpi....16..901w/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/1985lpi....16..901w/abstract",
+      "title": "Giant Impacts and the Formation of the Moon",
+      "doi": "",
+      "url": "https://ui.adsabs.harvard.edu/abs/1985LPI....16..901W/abstract",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "doi:10.1007/978-3-030-49958-7_5": {
+      "work_key": "doi:10.1007/978-3-030-49958-7_5",
+      "title": "The Lunar Argon Exosphere",
+      "doi": "https://doi.org/10.1007/978-3-030-49958-7_5",
+      "url": "https://doi.org/10.1007/978-3-030-49958-7_5",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "doi:10.1038/ngeo2866": {
+      "work_key": "doi:10.1038/ngeo2866",
+      "title": "A multiple-impact origin for the Moon",
+      "doi": "https://doi.org/10.1038/ngeo2866",
+      "url": "https://doi.org/10.1038/ngeo2866",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "doi:10.5194/epsc2026-599": {
+      "work_key": "doi:10.5194/epsc2026-599",
+      "title": "The formation of long-wavelength variations in crustal thickness on Mars, Mercury and the Moon.",
+      "doi": "https://doi.org/10.5194/epsc2026-599",
+      "url": "https://doi.org/10.5194/epsc2026-599",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1016/b978-044452748-6.00167-x": {
+      "work_key": "doi:10.1016/b978-044452748-6.00167-x",
+      "title": "The Origin of the Natural Satellites",
+      "doi": "https://doi.org/10.1016/b978-044452748-6.00167-x",
+      "url": "https://doi.org/10.1016/b978-044452748-6.00167-x",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "irrelevant"
+      }
+    },
+    "doi:10.1038/42206": {
+      "work_key": "doi:10.1038/42206",
+      "title": "Core formation on Mars and differentiated asteroids",
+      "doi": "https://doi.org/10.1038/42206",
+      "url": "https://doi.org/10.1038/42206",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "irrelevant"
+      }
+    },
+    "doi:10.1006/icar.2000.6496": {
+      "work_key": "doi:10.1006/icar.2000.6496",
+      "title": "Evolution of a Circumterrestrial Disk and Formation of a Single Moon",
+      "doi": "https://doi.org/10.1006/icar.2000.6496",
+      "url": "https://doi.org/10.1006/icar.2000.6496",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "doi:10.1016/j.gca.2022.02.023": {
+      "work_key": "doi:10.1016/j.gca.2022.02.023",
+      "title": "The absence of an effect of nickel on iron isotope fractionation during core formation",
+      "doi": "https://doi.org/10.1016/j.gca.2022.02.023",
+      "url": "https://doi.org/10.1016/j.gca.2022.02.023",
+      "beat_ids": [
+        "beat_03",
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_03": "irrelevant",
+        "beat_05": "irrelevant"
+      }
+    },
+    "url:resolver.caltech.edu/caltechauthors:20130725-095027450": {
+      "work_key": "url:resolver.caltech.edu/caltechauthors:20130725-095027450",
+      "title": "Implications of the giant planets for the formation and evolution of Planetary Systems",
+      "doi": "",
+      "url": "https://resolver.caltech.edu/CaltechAUTHORS:20130725-095027450",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1038/nature13172": {
+      "work_key": "doi:10.1038/nature13172",
+      "title": "Highly siderophile elements in Earth’s mantle as a clock for the Moon-forming impact",
+      "doi": "https://doi.org/10.1038/nature13172",
+      "url": "https://doi.org/10.1038/nature13172",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "doi:10.1139/cjes-2018-0068": {
+      "work_key": "doi:10.1139/cjes-2018-0068",
+      "title": "The history of the core dynamos of Mars and the Moon inferred from their crustal magnetization: a brief review",
+      "doi": "https://doi.org/10.1139/cjes-2018-0068",
+      "url": "https://doi.org/10.1139/cjes-2018-0068",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1146/annurev-earth-050212-124057": {
+      "work_key": "doi:10.1146/annurev-earth-050212-124057",
+      "title": "Impact Origin of the Moon?",
+      "doi": "https://doi.org/10.1146/annurev-earth-050212-124057",
+      "url": "https://doi.org/10.1146/annurev-earth-050212-124057",
+      "beat_ids": [
+        "beat_03",
+        "beat_06",
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_06": "contextual",
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1016/j.gca.2011.10.032": {
+      "work_key": "doi:10.1016/j.gca.2011.10.032",
+      "title": "Silicon isotopes in lunar rocks: Implications for the Moon’s formation and the early history of the Earth",
+      "doi": "https://doi.org/10.1016/j.gca.2011.10.032",
+      "url": "https://doi.org/10.1016/j.gca.2011.10.032",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "doi:10.1007/bf01808281": {
+      "work_key": "doi:10.1007/bf01808281",
+      "title": "Impact constraints on the environment for chemical evolution and the continuity of life",
+      "doi": "https://doi.org/10.1007/bf01808281",
+      "url": "https://doi.org/10.1007/bf01808281",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "irrelevant"
+      }
+    },
+    "doi:10.1038/s41550-019-0797-9": {
+      "work_key": "doi:10.1038/s41550-019-0797-9",
+      "title": "Early formation of moons around large trans-Neptunian objects via giant impacts",
+      "doi": "https://doi.org/10.1038/s41550-019-0797-9",
+      "url": "https://doi.org/10.1038/s41550-019-0797-9",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "doi:10.1006/icar.2002.6859": {
+      "work_key": "doi:10.1006/icar.2002.6859",
+      "title": "Does the Moon Have a Metallic Core? Constraints from Giant Impact Modeling and Siderophile Elements",
+      "doi": "https://doi.org/10.1006/icar.2002.6859",
+      "url": "https://doi.org/10.1006/icar.2002.6859",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "doi:10.1146/annurev-earth-031621-055545": {
+      "work_key": "doi:10.1146/annurev-earth-031621-055545",
+      "title": "The Role of Giant Impacts in Planet Formation",
+      "doi": "https://doi.org/10.1146/annurev-earth-031621-055545",
+      "url": "https://doi.org/10.1146/annurev-earth-031621-055545",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "url:hal.science/hal-04616013": {
+      "work_key": "url:hal.science/hal-04616013",
+      "title": "The absence of nickel effect on iron isotope fractionation during core formation",
+      "doi": "",
+      "url": "https://hal.science/hal-04616013",
+      "beat_ids": [
+        "beat_03",
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1088/0004-637x/744/2/137": {
+      "work_key": "doi:10.1088/0004-637x/744/2/137",
+      "title": "MERGING CRITERIA FOR GIANT IMPACTS OF PROTOPLANETS",
+      "doi": "https://doi.org/10.1088/0004-637x/744/2/137",
+      "url": "https://doi.org/10.1088/0004-637x/744/2/137",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate"
+      }
+    },
+    "doi:10.1016/j.epsl.2017.07.021": {
+      "work_key": "doi:10.1016/j.epsl.2017.07.021",
+      "title": "Tungsten isotopes and the origin of the Moon",
+      "doi": "https://doi.org/10.1016/j.epsl.2017.07.021",
+      "url": "https://doi.org/10.1016/j.epsl.2017.07.021",
+      "beat_ids": [
+        "beat_03"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual"
+      }
+    },
+    "doi:10.1016/b978-0-08-102908-4.00147-8": {
+      "work_key": "doi:10.1016/b978-0-08-102908-4.00147-8",
+      "title": "The Moon",
+      "doi": "https://doi.org/10.1016/b978-0-08-102908-4.00147-8",
+      "url": "https://doi.org/10.1016/b978-0-08-102908-4.00147-8",
+      "beat_ids": [
+        "beat_03",
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual",
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.1023/a1017036503318": {
+      "work_key": "doi:10.1023/a1017036503318",
+      "title": "The Moon and Life on Earth",
+      "doi": "https://doi.org/10.1023/a:1017036503318",
+      "url": "https://doi.org/10.1023/a:1017036503318",
+      "beat_ids": [
+        "beat_03",
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_03": "contextual",
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.3929/ethz-b-000351171": {
+      "work_key": "doi:10.3929/ethz-b-000351171",
+      "title": "Titanium isotope fractionation on the Earth and Moon: Constraints on magmatic processes and Moon formation",
+      "doi": "https://doi.org/10.3929/ethz-b-000351171",
+      "url": "http://hdl.handle.net/20.500.11850/351171",
+      "beat_ids": [
+        "beat_03",
+        "beat_08",
+        "beat_10",
+        "beat_11",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_03": "direct_candidate",
+        "beat_08": "contextual",
+        "beat_10": "contextual",
+        "beat_11": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1126/science.1251117": {
+      "work_key": "doi:10.1126/science.1251117",
+      "title": "Identification of the giant impactor Theia in lunar rocks",
+      "doi": "https://doi.org/10.1126/science.1251117",
+      "url": "https://doi.org/10.1126/science.1251117",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.1126/science.1063037": {
+      "work_key": "doi:10.1126/science.1063037",
+      "title": "Oxygen Isotopes and the Moon-Forming Giant Impact",
+      "doi": "https://doi.org/10.1126/science.1063037",
+      "url": "https://doi.org/10.1126/science.1063037",
+      "beat_ids": [
+        "beat_04",
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate",
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.3847/psj/ac19b2": {
+      "work_key": "doi:10.3847/psj/ac19b2",
+      "title": "Collision Chains among the Terrestrial Planets. III. Formation of the Moon",
+      "doi": "https://doi.org/10.3847/psj/ac19b2",
+      "url": "https://doi.org/10.3847/psj/ac19b2",
+      "beat_ids": [
+        "beat_04",
+        "beat_05",
+        "beat_07",
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate",
+        "beat_05": "direct_candidate",
+        "beat_07": "contextual",
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1002/asna.201613209": {
+      "work_key": "doi:10.1002/asna.201613209",
+      "title": "Possible origin of Theia, the Moon‐forming impactor with Earth",
+      "doi": "https://doi.org/10.1002/asna.201613209",
+      "url": "https://doi.org/10.1002/asna.201613209",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.1016/j.epsl.2016.05.022": {
+      "work_key": "doi:10.1016/j.epsl.2016.05.022",
+      "title": "Zirconium isotope constraints on the composition of Theia and current Moon-forming theories",
+      "doi": "https://doi.org/10.1016/j.epsl.2016.05.022",
+      "url": "https://doi.org/10.1016/j.epsl.2016.05.022",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.3847/2041-8213/ae91e9": {
+      "work_key": "doi:10.3847/2041-8213/ae91e9",
+      "title": "Collisional Capture of an Intact Moon Depends on Strength",
+      "doi": "https://doi.org/10.3847/2041-8213/ae91e9",
+      "url": "https://doi.org/10.3847/2041-8213/ae91e9",
+      "beat_ids": [
+        "beat_04",
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate",
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1093/mnrasl/slae109": {
+      "work_key": "doi:10.1093/mnrasl/slae109",
+      "title": "The moon-forming impact as a constraint for the inner Solar system’s formation",
+      "doi": "https://doi.org/10.1093/mnrasl/slae109",
+      "url": "https://doi.org/10.1093/mnrasl/slae109",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.1126/science.344.6188.1128-g": {
+      "work_key": "doi:10.1126/science.344.6188.1128-g",
+      "title": "An analysis of motes of the Moon maker",
+      "doi": "https://doi.org/10.1126/science.344.6188.1128-g",
+      "url": "https://doi.org/10.1126/science.344.6188.1128-g",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.1016/j.epsl.2026.120392": {
+      "work_key": "doi:10.1016/j.epsl.2026.120392",
+      "title": "Constraining the structure and composition of Theia and implications for its origin",
+      "doi": "https://doi.org/10.1016/j.epsl.2026.120392",
+      "url": "https://doi.org/10.1016/j.epsl.2026.120392",
+      "beat_ids": [
+        "beat_04",
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate",
+        "beat_09": "direct_candidate"
+      }
+    },
+    "doi:10.1073/pnas.2115726119": {
+      "work_key": "doi:10.1073/pnas.2115726119",
+      "title": "The origin of volatile elements in the Earth–Moon system",
+      "doi": "https://doi.org/10.1073/pnas.2115726119",
+      "url": "https://doi.org/10.1073/pnas.2115726119",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.1126/sciadv.abc0444": {
+      "work_key": "doi:10.1126/sciadv.abc0444",
+      "title": "A pebble accretion model for the formation of the terrestrial planets in the Solar System",
+      "doi": "https://doi.org/10.1126/sciadv.abc0444",
+      "url": "https://doi.org/10.1126/sciadv.abc0444",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.1016/j.icarus.2025.116724": {
+      "work_key": "doi:10.1016/j.icarus.2025.116724",
+      "title": "Dynamical origin of Theia, the last giant impactor on Earth",
+      "doi": "https://doi.org/10.1016/j.icarus.2025.116724",
+      "url": "https://doi.org/10.1016/j.icarus.2025.116724",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.1029/2024je008562": {
+      "work_key": "doi:10.1029/2024je008562",
+      "title": "Using the Melosh Model of Acoustic Fluidization to Simulate Impact Crater Collapse on the Earth and Moon",
+      "doi": "https://doi.org/10.1029/2024je008562",
+      "url": "https://doi.org/10.1029/2024je008562",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.1126/science.ado0623": {
+      "work_key": "doi:10.1126/science.ado0623",
+      "title": "The Moon-forming impactor Theia originated from the inner Solar System",
+      "doi": "10.1126/science.ado0623",
+      "url": "https://doi.org/10.1126/science.ado0623",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.1016/s0012-821x0100479-4": {
+      "work_key": "doi:10.1016/s0012-821x0100479-4",
+      "title": "In search of lost planets – the paleocosmochemistry of the inner solar system",
+      "doi": "https://doi.org/10.1016/s0012-821x(01)00479-4",
+      "url": "https://doi.org/10.1016/s0012-821x(01)00479-4",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "irrelevant"
+      }
+    },
+    "doi:10.46299/979-8-90214-588-2.4": {
+      "work_key": "doi:10.46299/979-8-90214-588-2.4",
+      "title": "The influence of volcanism on the surface formation and current geological state of the Moon",
+      "doi": "https://doi.org/10.46299/979-8-90214-588-2.4",
+      "url": "https://doi.org/10.46299/979-8-90214-588-2.4",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.2138/rmg.2024.90.04": {
+      "work_key": "doi:10.2138/rmg.2024.90.04",
+      "title": "Meteorites and Planet Formation",
+      "doi": "https://doi.org/10.2138/rmg.2024.90.04",
+      "url": "https://doi.org/10.2138/rmg.2024.90.04",
+      "beat_ids": [
+        "beat_04",
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual",
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.5281/zenodo.19018531": {
+      "work_key": "doi:10.5281/zenodo.19018531",
+      "title": "Moon: \"Random Natural Satellite\" Hypothesis Nullification and the Establishment of \"The Lunar Synchronization Base and Orbital Stabilizer\"",
+      "doi": "https://doi.org/10.5281/zenodo.19018531",
+      "url": "https://doi.org/10.5281/zenodo.19018531",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate"
+      }
+    },
+    "doi:10.5281/zenodo.23107553": {
+      "work_key": "doi:10.5281/zenodo.23107553",
+      "title": "what-is-it-or-i-dont-know-the-moon",
+      "doi": "https://doi.org/10.5281/zenodo.23107553",
+      "url": "https://doi.org/10.5281/zenodo.23107553",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.1016/j.icarus.2015.01.013": {
+      "work_key": "doi:10.1016/j.icarus.2015.01.013",
+      "title": "The feeding zones of terrestrial planets and insights into Moon formation",
+      "doi": "https://doi.org/10.1016/j.icarus.2015.01.013",
+      "url": "https://doi.org/10.1016/j.icarus.2015.01.013",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.32396/usurj.v4i1.288": {
+      "work_key": "doi:10.32396/usurj.v4i1.288",
+      "title": "Effects of the Moon on the Earth in the Past, Present and Future",
+      "doi": "https://doi.org/10.32396/usurj.v4i1.288",
+      "url": "https://doi.org/10.32396/usurj.v4i1.288",
+      "beat_ids": [
+        "beat_04",
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual",
+        "beat_10": "contextual"
+      }
+    },
+    "doi:10.1016/s0012-821x9900317-9": {
+      "work_key": "doi:10.1016/s0012-821x9900317-9",
+      "title": "Terrestrial accretion rates and the origin of the Moon",
+      "doi": "https://doi.org/10.1016/s0012-821x(99)00317-9",
+      "url": "https://doi.org/10.1016/s0012-821x(99)00317-9",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.20944/preprints202507.2503.v1": {
+      "work_key": "doi:10.20944/preprints202507.2503.v1",
+      "title": "Mega Structures in the Lunar Interior:An Exposition on the Topology and Sizes of the Mega Cubes Embedded in the Lunar Interior",
+      "doi": "https://doi.org/10.20944/preprints202507.2503.v1",
+      "url": "https://doi.org/10.20944/preprints202507.2503.v1",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.1016/j.icarus.2014.10.044": {
+      "work_key": "doi:10.1016/j.icarus.2014.10.044",
+      "title": "Dynamical evolution of the Earth–Moon progenitors – Whence Theia?",
+      "doi": "https://doi.org/10.1016/j.icarus.2014.10.044",
+      "url": "https://doi.org/10.1016/j.icarus.2014.10.044",
+      "beat_ids": [
+        "beat_04",
+        "beat_05",
+        "beat_10",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual",
+        "beat_05": "contextual",
+        "beat_10": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.11648/j.ajaa.20180603.12": {
+      "work_key": "doi:10.11648/j.ajaa.20180603.12",
+      "title": "Chime’s Laws for Distribution of Planets, Moons and Planetary Ring-Systems: Critical Examination of Their Predictions and the Implications",
+      "doi": "https://doi.org/10.11648/j.ajaa.20180603.12",
+      "url": "https://doi.org/10.11648/j.ajaa.20180603.12",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.1029/2020je006643": {
+      "work_key": "doi:10.1029/2020je006643",
+      "title": "The Fundamental Connections between the Solar System and Exoplanetary Science",
+      "doi": "https://doi.org/10.1029/2020je006643",
+      "url": "https://doi.org/10.1029/2020je006643",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.22339/jbh.v2i1.2252": {
+      "work_key": "doi:10.22339/jbh.v2i1.2252",
+      "title": "Evolution of the Early Solar System in Terms of Big History and Universal Evolution",
+      "doi": "https://doi.org/10.22339/jbh.v2i1.2252",
+      "url": "https://doi.org/10.22339/jbh.v2i1.2252",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "irrelevant"
+      }
+    },
+    "doi:10.21608/acl.2019.89671": {
+      "work_key": "doi:10.21608/acl.2019.89671",
+      "title": "تأثیر القمر على الإنسان بین الرؤیة الأدبیة والحقیقة العلمیة عند الیونان والرومان",
+      "doi": "https://doi.org/10.21608/acl.2019.89671",
+      "url": "https://doi.org/10.21608/acl.2019.89671",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "irrelevant"
+      }
+    },
+    "doi:10.1038/s41561-020-0550-0": {
+      "work_key": "doi:10.1038/s41561-020-0550-0",
+      "title": "Distinct oxygen isotope compositions of the Earth and Moon",
+      "doi": "https://doi.org/10.1038/s41561-020-0550-0",
+      "url": "https://doi.org/10.1038/s41561-020-0550-0",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "url:digitalcollections.dordt.edu/faculty_work/551": {
+      "work_key": "url:digitalcollections.dordt.edu/faculty_work/551",
+      "title": "Lunar Stories: The Violence of Creation",
+      "doi": "",
+      "url": "https://digitalcollections.dordt.edu/faculty_work/551",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.1103/k13g-z9s8": {
+      "work_key": "doi:10.1103/k13g-z9s8",
+      "title": "Colloquium: Planetary radar at the Arecibo Observatory",
+      "doi": "https://doi.org/10.1103/k13g-z9s8",
+      "url": "https://doi.org/10.1103/k13g-z9s8",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "url:hdl.handle.net/2060/19840025249": {
+      "work_key": "url:hdl.handle.net/2060/19840025249",
+      "title": "A geographic comparison of selected large-scale planetary surface features",
+      "doi": "",
+      "url": "http://hdl.handle.net/2060/19840025249",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.5281/zenodo.20351296": {
+      "work_key": "doi:10.5281/zenodo.20351296",
+      "title": "THE LUNAR REGULATORY COMPONENT",
+      "doi": "https://doi.org/10.5281/zenodo.20351296",
+      "url": "https://doi.org/10.5281/zenodo.20351296",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.5281/zenodo.3677287": {
+      "work_key": "doi:10.5281/zenodo.3677287",
+      "title": "Evolution of the Early Solar System in Terms of Big History and Universal Evolution",
+      "doi": "https://doi.org/10.5281/zenodo.3677287",
+      "url": "https://doi.org/10.5281/zenodo.3677287",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "irrelevant"
+      }
+    },
+    "doi:10.5281/zenodo.19820261": {
+      "work_key": "doi:10.5281/zenodo.19820261",
+      "title": "The Lunar Gravity Plough (Part I): How Extreme Tidal Mechanics Faceted Earth's Biological Diamond",
+      "doi": "https://doi.org/10.5281/zenodo.19820261",
+      "url": "https://doi.org/10.5281/zenodo.19820261",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.5194/epsc2020-485": {
+      "work_key": "doi:10.5194/epsc2020-485",
+      "title": "Moon Formation in Three Acts",
+      "doi": "https://doi.org/10.5194/epsc2020-485",
+      "url": "https://doi.org/10.5194/epsc2020-485",
+      "beat_ids": [
+        "beat_04",
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate",
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1016/j.icarus.2014.08.003": {
+      "work_key": "doi:10.1016/j.icarus.2014.08.003",
+      "title": "On the origin and composition of Theia: Constraints from new models of the Giant Impact",
+      "doi": "https://doi.org/10.1016/j.icarus.2014.08.003",
+      "url": "https://doi.org/10.1016/j.icarus.2014.08.003",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.1146/annurev-earth-031621-060538": {
+      "work_key": "doi:10.1146/annurev-earth-031621-060538",
+      "title": "The Evolving Chronology of Moon Formation",
+      "doi": "https://doi.org/10.1146/annurev-earth-031621-060538",
+      "url": "https://doi.org/10.1146/annurev-earth-031621-060538",
+      "beat_ids": [
+        "beat_04",
+        "beat_05",
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_04": "direct_candidate",
+        "beat_05": "contextual",
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.3390/aerospace11090693": {
+      "work_key": "doi:10.3390/aerospace11090693",
+      "title": "A Physical and Spectroscopic Survey of the Lunar South Pole with the Galileo Telescope of the Asiago Astrophysical Observatory",
+      "doi": "https://doi.org/10.3390/aerospace11090693",
+      "url": "https://doi.org/10.3390/aerospace11090693",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.1007/s11214-026-01325-3": {
+      "work_key": "doi:10.1007/s11214-026-01325-3",
+      "title": "What the Solar System Can Teach Us About Rocky Exoplanets",
+      "doi": "https://doi.org/10.1007/s11214-026-01325-3",
+      "url": "https://doi.org/10.1007/s11214-026-01325-3",
+      "beat_ids": [
+        "beat_04"
+      ],
+      "classification_by_beat": {
+        "beat_04": "contextual"
+      }
+    },
+    "doi:10.1073/pnas.1108544108": {
+      "work_key": "doi:10.1073/pnas.1108544108",
+      "title": "Fast accretion of the Earth with a late Moon-forming giant impact",
+      "doi": "https://doi.org/10.1073/pnas.1108544108",
+      "url": "https://doi.org/10.1073/pnas.1108544108",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.1038/s41598-018-25505-6": {
+      "work_key": "doi:10.1038/s41598-018-25505-6",
+      "title": "Depletion of potassium and sodium in mantles of Mars, Moon and Vesta by core formation",
+      "doi": "https://doi.org/10.1038/s41598-018-25505-6",
+      "url": "https://doi.org/10.1038/s41598-018-25505-6",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.3847/1538-4357/ab50b9": {
+      "work_key": "doi:10.3847/1538-4357/ab50b9",
+      "title": "Primordial Earth Mantle Heterogeneity Caused by the Moon-forming Giant Impact?",
+      "doi": "https://doi.org/10.3847/1538-4357/ab50b9",
+      "url": "https://doi.org/10.3847/1538-4357/ab50b9",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.1002/2017gl075225": {
+      "work_key": "doi:10.1002/2017gl075225",
+      "title": "Geochemical Constraints on the Size of the Moon‐Forming Giant Impact",
+      "doi": "https://doi.org/10.1002/2017gl075225",
+      "url": "https://doi.org/10.1002/2017gl075225",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.3847/1538-4357/acfc40": {
+      "work_key": "doi:10.3847/1538-4357/acfc40",
+      "title": "A Systematic Survey of Moon-forming Giant Impacts. I. Nonrotating Bodies",
+      "doi": "https://doi.org/10.3847/1538-4357/acfc40",
+      "url": "https://doi.org/10.3847/1538-4357/acfc40",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.3847/1538-4357/ad9248": {
+      "work_key": "doi:10.3847/1538-4357/ad9248",
+      "title": "A Systematic Survey of Moon-forming Giant Impacts. II. Rotating Bodies",
+      "doi": "https://doi.org/10.3847/1538-4357/ad9248",
+      "url": "https://doi.org/10.3847/1538-4357/ad9248",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.3847/psj/ad02f7": {
+      "work_key": "doi:10.3847/psj/ad02f7",
+      "title": "Effect of Equation of State and Cutoff Density in Smoothed Particle Hydrodynamics Simulations of the Moon-forming Giant Impact",
+      "doi": "https://doi.org/10.3847/psj/ad02f7",
+      "url": "https://doi.org/10.3847/psj/ad02f7",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.3847/1538-4357/ae8fce": {
+      "work_key": "doi:10.3847/1538-4357/ae8fce",
+      "title": "Earth’s Rapid Rotation and Magma Ocean Solidification Drastically Limit Angular Momentum Removal by the Evection Resonance After a High-angular-momentum Moon-forming Giant Impact",
+      "doi": "https://doi.org/10.3847/1538-4357/ae8fce",
+      "url": "https://doi.org/10.3847/1538-4357/ae8fce",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.1098/rsta.2008.0125": {
+      "work_key": "doi:10.1098/rsta.2008.0125",
+      "title": "Early differentiation of the Earth and the Moon",
+      "doi": "https://doi.org/10.1098/rsta.2008.0125",
+      "url": "https://doi.org/10.1098/rsta.2008.0125",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.1098/rsta.2013.0258": {
+      "work_key": "doi:10.1098/rsta.2013.0258",
+      "title": "Siderophile element constraints on the origin of the Moon",
+      "doi": "https://doi.org/10.1098/rsta.2013.0258",
+      "url": "https://doi.org/10.1098/rsta.2013.0258",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.1038/s41598-019-42224-8": {
+      "work_key": "doi:10.1038/s41598-019-42224-8",
+      "title": "An extremely heavy chlorine reservoir in the Moon: Insights from the apatite in lunar meteorites",
+      "doi": "https://doi.org/10.1038/s41598-019-42224-8",
+      "url": "https://doi.org/10.1038/s41598-019-42224-8",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.3847/2041-8213/ab4a16": {
+      "work_key": "doi:10.3847/2041-8213/ab4a16",
+      "title": "Vapor Drainage in the Protolunar Disk as the Cause for the Depletion in Volatile Elements of the Moon",
+      "doi": "https://doi.org/10.3847/2041-8213/ab4a16",
+      "url": "https://doi.org/10.3847/2041-8213/ab4a16",
+      "beat_ids": [
+        "beat_05",
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate",
+        "beat_09": "direct_candidate"
+      }
+    },
+    "doi:10.1111/maps.13005": {
+      "work_key": "doi:10.1111/maps.13005",
+      "title": "Volatile element signatures in the mantles of Earth, Moon, and Mars: Core formation fingerprints from Bi, Cd, In, and Sn",
+      "doi": "https://doi.org/10.1111/maps.13005",
+      "url": "https://doi.org/10.1111/maps.13005",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.1007/s11214-020-00669-8": {
+      "work_key": "doi:10.1007/s11214-020-00669-8",
+      "title": "What is the Oxygen Isotope Composition of Venus? The Scientific Case for Sample Return from Earth’s “Sister” Planet",
+      "doi": "https://doi.org/10.1007/s11214-020-00669-8",
+      "url": "https://doi.org/10.1007/s11214-020-00669-8",
+      "beat_ids": [
+        "beat_05",
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual",
+        "beat_08": "direct_candidate"
+      }
+    },
+    "doi:10.1029/2019je006312": {
+      "work_key": "doi:10.1029/2019je006312",
+      "title": "Tidal Evolution of the Evection Resonance/Quasi‐Resonance and the Angular Momentum of the Earth‐Moon System",
+      "doi": "https://doi.org/10.1029/2019je006312",
+      "url": "https://doi.org/10.1029/2019je006312",
+      "beat_ids": [
+        "beat_05",
+        "beat_06",
+        "beat_08",
+        "beat_09",
+        "beat_10",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual",
+        "beat_06": "contextual",
+        "beat_08": "direct_candidate",
+        "beat_09": "contextual",
+        "beat_10": "direct_candidate",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1017/njg.2015.24": {
+      "work_key": "doi:10.1017/njg.2015.24",
+      "title": "Boundary conditions for the formation of the Moon",
+      "doi": "https://doi.org/10.1017/njg.2015.24",
+      "url": "https://doi.org/10.1017/njg.2015.24",
+      "beat_ids": [
+        "beat_05",
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual",
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.3724/j.issn.1007-2802.20240086": {
+      "work_key": "doi:10.3724/j.issn.1007-2802.20240086",
+      "title": "The origin of the Moon and its isotopic geochemical constraints",
+      "doi": "https://doi.org/10.3724/j.issn.1007-2802.20240086",
+      "url": "http://dx.doi.org/10.3724/j.issn.1007-2802.20240086",
+      "beat_ids": [
+        "beat_05",
+        "beat_08",
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual",
+        "beat_08": "contextual",
+        "beat_09": "direct_candidate"
+      }
+    },
+    "doi:10.1126/science.1226073": {
+      "work_key": "doi:10.1126/science.1226073",
+      "title": "Forming a Moon with an Earth-like Composition via a Giant Impact",
+      "doi": "10.1126/science.1226073",
+      "url": "https://doi.org/10.1126/science.1226073",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.5194/epsc2024-74": {
+      "work_key": "doi:10.5194/epsc2024-74",
+      "title": "A Systematic Survey of Moon-Forming Giant Impacts",
+      "doi": "https://doi.org/10.5194/epsc2024-74",
+      "url": "http://dx.doi.org/10.5194/epsc2024-74",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.7185/gold2025.29787": {
+      "work_key": "doi:10.7185/gold2025.29787",
+      "title": "The formation of Earth's habitability：the key role of Moon-forming giant impact",
+      "doi": "https://doi.org/10.7185/gold2025.29787",
+      "url": "https://doi.org/10.7185/gold2025.29787",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1016/j.gca.2019.09.035": {
+      "work_key": "doi:10.1016/j.gca.2019.09.035",
+      "title": "A reassessment of the iron isotope composition of the Moon and its implications for the accretion and differentiation of terrestrial planets",
+      "doi": "https://doi.org/10.1016/j.gca.2019.09.035",
+      "url": "https://doi.org/10.1016/j.gca.2019.09.035",
+      "beat_ids": [
+        "beat_05",
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual",
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1016/b978-044452748-6.00139-5": {
+      "work_key": "doi:10.1016/b978-044452748-6.00139-5",
+      "title": "The Composition and Major Reservoirs of the Earth Around the Time of the Moon-Forming Giant Impact",
+      "doi": "https://doi.org/10.1016/b978-044452748-6.00139-5",
+      "url": "https://doi.org/10.1016/b978-044452748-6.00139-5",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1016/j.gca.2018.05.006": {
+      "work_key": "doi:10.1016/j.gca.2018.05.006",
+      "title": "Crystallization of the lunar magma ocean and the primordial mantle-crust differentiation of the Moon",
+      "doi": "https://doi.org/10.1016/j.gca.2018.05.006",
+      "url": "https://doi.org/10.1016/j.gca.2018.05.006",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2019.115885": {
+      "work_key": "doi:10.1016/j.epsl.2019.115885",
+      "title": "The energy budget and figure of Earth during recovery from the Moon-forming giant impact",
+      "doi": "https://doi.org/10.1016/j.epsl.2019.115885",
+      "url": "https://doi.org/10.1016/j.epsl.2019.115885",
+      "beat_ids": [
+        "beat_05",
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual",
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1016/b978-0-444-53802-4.00152-4": {
+      "work_key": "doi:10.1016/b978-0-444-53802-4.00152-4",
+      "title": "The Composition and Major Reservoirs of the Earth Around the Time of the Moon-Forming Giant Impact",
+      "doi": "https://doi.org/10.1016/b978-0-444-53802-4.00152-4",
+      "url": "https://doi.org/10.1016/b978-0-444-53802-4.00152-4",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1038/nature11507": {
+      "work_key": "doi:10.1038/nature11507",
+      "title": "Zinc isotopic evidence for the origin of the Moon",
+      "doi": "https://doi.org/10.1038/nature11507",
+      "url": "https://doi.org/10.1038/nature11507",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2019.02.025": {
+      "work_key": "doi:10.1016/j.epsl.2019.02.025",
+      "title": "The effect of core composition on iron isotope fractionation between planetary cores and mantles",
+      "doi": "https://doi.org/10.1016/j.epsl.2019.02.025",
+      "url": "https://doi.org/10.1016/j.epsl.2019.02.025",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "irrelevant"
+      }
+    },
+    "doi:10.1007/s11214-020-00724-4": {
+      "work_key": "doi:10.1007/s11214-020-00724-4",
+      "title": "Editorial to the Topical Collection: Role of Sample Return in Addressing Major Questions in Planetary Sciences",
+      "doi": "https://doi.org/10.1007/s11214-020-00724-4",
+      "url": "https://doi.org/10.1007/s11214-020-00724-4",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "irrelevant"
+      }
+    },
+    "doi:10.1038/nature09072": {
+      "work_key": "doi:10.1038/nature09072",
+      "title": "The lead isotopic age of the Earth can be explained by core formation alone",
+      "doi": "https://doi.org/10.1038/nature09072",
+      "url": "https://doi.org/10.1038/nature09072",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "irrelevant"
+      }
+    },
+    "doi:10.3319/tao.2019.05.08.01": {
+      "work_key": "doi:10.3319/tao.2019.05.08.01",
+      "title": "Origin and early evolution of terrestrial planet atmospheres and oceans",
+      "doi": "https://doi.org/10.3319/tao.2019.05.08.01",
+      "url": "https://doi.org/10.3319/tao.2019.05.08.01",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual"
+      }
+    },
+    "url:meetingorganizer.copernicus.org/egu2010/egu2010-15267.pdf": {
+      "work_key": "url:meetingorganizer.copernicus.org/egu2010/egu2010-15267.pdf",
+      "title": "The formation and early differentiation of the Earth",
+      "doi": "",
+      "url": "http://meetingorganizer.copernicus.org/EGU2010/EGU2010-15267.pdf",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "url:hdl.handle.net/2060/20060056239": {
+      "work_key": "url:hdl.handle.net/2060/20060056239",
+      "title": "Early Planetary Differentiation: Comparative Planetology",
+      "doi": "",
+      "url": "http://hdl.handle.net/2060/20060056239",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1038/nature04129": {
+      "work_key": "doi:10.1038/nature04129",
+      "title": "Cooling of the Earth and core formation after the giant impact",
+      "doi": "https://doi.org/10.1038/nature04129",
+      "url": "https://doi.org/10.1038/nature04129",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1007/s11214-020-00729-z": {
+      "work_key": "doi:10.1007/s11214-020-00729-z",
+      "title": "Geochemical Constraints on the Origin of the Moon and Preservation of Ancient Terrestrial Heterogeneities",
+      "doi": "https://doi.org/10.1007/s11214-020-00729-z",
+      "url": "https://doi.org/10.1007/s11214-020-00729-z",
+      "beat_ids": [
+        "beat_05",
+        "beat_08",
+        "beat_09",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual",
+        "beat_08": "contextual",
+        "beat_09": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1038/ngeo417": {
+      "work_key": "doi:10.1038/ngeo417",
+      "title": "Timing of crystallization of the lunar magma ocean constrained by the oldest zircon",
+      "doi": "https://doi.org/10.1038/ngeo417",
+      "url": "https://doi.org/10.1038/ngeo417",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1007/s11430-019-9520-6": {
+      "work_key": "doi:10.1007/s11430-019-9520-6",
+      "title": "Tracing the formation and differentiation of the Earth by non-traditional stable isotopes",
+      "doi": "https://doi.org/10.1007/s11430-019-9520-6",
+      "url": "https://doi.org/10.1007/s11430-019-9520-6",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "irrelevant"
+      }
+    },
+    "doi:10.1016/j.epsl.2024.119008": {
+      "work_key": "doi:10.1016/j.epsl.2024.119008",
+      "title": "Earth-Moon refractory element similarity constrains a thoroughly-mixed Moon-forming disk",
+      "doi": "https://doi.org/10.1016/j.epsl.2024.119008",
+      "url": "https://doi.org/10.1016/j.epsl.2024.119008",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.1038/s41586-022-05265-0": {
+      "work_key": "doi:10.1038/s41586-022-05265-0",
+      "title": "Nd isotope variation between the Earth–Moon system and enstatite chondrites",
+      "doi": "https://doi.org/10.1038/s41586-022-05265-0",
+      "url": "https://doi.org/10.1038/s41586-022-05265-0",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "contextual"
+      }
+    },
+    "doi:10.5194/egusphere-egu24-19385": {
+      "work_key": "doi:10.5194/egusphere-egu24-19385",
+      "title": "The conceptual model of the formation of Earth’s habitability",
+      "doi": "https://doi.org/10.5194/egusphere-egu24-19385",
+      "url": "https://doi.org/10.5194/egusphere-egu24-19385",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.5281/zenodo.19009227": {
+      "work_key": "doi:10.5281/zenodo.19009227",
+      "title": "South Atlantic Giant Impact Hypothesis and the Early Energy Architecture of the Earth–Moon System",
+      "doi": "https://doi.org/10.5281/zenodo.19009227",
+      "url": "https://doi.org/10.5281/zenodo.19009227",
+      "beat_ids": [
+        "beat_05"
+      ],
+      "classification_by_beat": {
+        "beat_05": "direct_candidate"
+      }
+    },
+    "doi:10.1038/ncomms8617": {
+      "work_key": "doi:10.1038/ncomms8617",
+      "title": "Extensive volatile loss during formation and differentiation of the Moon",
+      "doi": "https://doi.org/10.1038/ncomms8617",
+      "url": "https://doi.org/10.1038/ncomms8617",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.1186/bf03352462": {
+      "work_key": "doi:10.1186/bf03352462",
+      "title": "Modification of a proto-lunar disk by hydrodynamic escape of silicate vapor",
+      "doi": "https://doi.org/10.1186/bf03352462",
+      "url": "https://doi.org/10.1186/bf03352462",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/2008psrd.repte.123t/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/2008psrd.repte.123t/abstract",
+      "title": "Compositional Balancing Before Moon Formation",
+      "doi": "",
+      "url": "http://ui.adsabs.harvard.edu/abs/2008psrd.reptE.123T/abstract",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.1016/j.epsl.2014.10.053": {
+      "work_key": "doi:10.1016/j.epsl.2014.10.053",
+      "title": "Water in the Moon's interior: Truth and consequences",
+      "doi": "https://doi.org/10.1016/j.epsl.2014.10.053",
+      "url": "https://doi.org/10.1016/j.epsl.2014.10.053",
+      "beat_ids": [
+        "beat_06",
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate",
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1016/j.icarus.2022.115143": {
+      "work_key": "doi:10.1016/j.icarus.2022.115143",
+      "title": "Trace element volatility and the conditions of liquid-vapor separation in the proto-lunar disk",
+      "doi": "https://doi.org/10.1016/j.icarus.2022.115143",
+      "url": "https://doi.org/10.1016/j.icarus.2022.115143",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.1016/j.icarus.2024.116164": {
+      "work_key": "doi:10.1016/j.icarus.2024.116164",
+      "title": "Rb-Sr constraints on the age of Moon formation",
+      "doi": "https://doi.org/10.1016/j.icarus.2024.116164",
+      "url": "https://doi.org/10.1016/j.icarus.2024.116164",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.1002/2016je005098": {
+      "work_key": "doi:10.1002/2016je005098",
+      "title": "On the origin of Earth's Moon",
+      "doi": "https://doi.org/10.1002/2016je005098",
+      "url": "https://doi.org/10.1002/2016je005098",
+      "beat_ids": [
+        "beat_06",
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate",
+        "beat_09": "direct_candidate"
+      }
+    },
+    "doi:10.1093/mnras/stab2188": {
+      "work_key": "doi:10.1093/mnras/stab2188",
+      "title": "Can a jumping-Jupiter trigger the Moon’s formation impact?",
+      "doi": "https://doi.org/10.1093/mnras/stab2188",
+      "url": "https://doi.org/10.1093/mnras/stab2188",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.1038/s41598-017-15203-0": {
+      "work_key": "doi:10.1038/s41598-017-15203-0",
+      "title": "The lunar core can be a major reservoir for volatile elements S, Se, Te and Sb",
+      "doi": "https://doi.org/10.1038/s41598-017-15203-0",
+      "url": "https://doi.org/10.1038/s41598-017-15203-0",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.1177/00218286241240072": {
+      "work_key": "doi:10.1177/00218286241240072",
+      "title": "Elias von Löwen (Crätschmair): An unrecognized pioneer of the research on optical libration of the Moon",
+      "doi": "https://doi.org/10.1177/00218286241240072",
+      "url": "https://doi.org/10.1177/00218286241240072",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.1051/0004-6361/202558833": {
+      "work_key": "doi:10.1051/0004-6361/202558833",
+      "title": "Two-stage formation of the Moon from accreting fragmentation and resonance captures",
+      "doi": "https://doi.org/10.1051/0004-6361/202558833",
+      "url": "https://doi.org/10.1051/0004-6361/202558833",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.1093/nsr/nwae151": {
+      "work_key": "doi:10.1093/nsr/nwae151",
+      "title": "Origin of water in the Moon",
+      "doi": "https://doi.org/10.1093/nsr/nwae151",
+      "url": "https://doi.org/10.1093/nsr/nwae151",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.1126/sciadv.aau7658": {
+      "work_key": "doi:10.1126/sciadv.aau7658",
+      "title": "Volatile element depletion of the Moon—The roles of precursors, post-impact disk dynamics, and core formation",
+      "doi": "https://doi.org/10.1126/sciadv.aau7658",
+      "url": "https://doi.org/10.1126/sciadv.aau7658",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.3390/rs16224181": {
+      "work_key": "doi:10.3390/rs16224181",
+      "title": "Unveiling Illumination Variations During a Lunar Eclipse: Multi-Wavelength Spaceborne Observations of the January 21, 2019 Event",
+      "doi": "https://doi.org/10.3390/rs16224181",
+      "url": "https://doi.org/10.3390/rs16224181",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.1086/427539": {
+      "work_key": "doi:10.1086/427539",
+      "title": "Where Did the Moon Come From?",
+      "doi": "https://doi.org/10.1086/427539",
+      "url": "https://doi.org/10.1086/427539",
+      "beat_ids": [
+        "beat_06",
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual",
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.33140/jmtcm.02.01.06": {
+      "work_key": "doi:10.33140/jmtcm.02.01.06",
+      "title": "The Past, Present and the Futuristic Earth-Moon Orbital-Globe Dynamics - and its Habitability",
+      "doi": "https://doi.org/10.33140/jmtcm.02.01.06",
+      "url": "http://doi.org/10.33140/jmtcm.02.01.06",
+      "beat_ids": [
+        "beat_06",
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual",
+        "beat_10": "direct_candidate"
+      }
+    },
+    "doi:10.3847/1538-4357/ad8d52": {
+      "work_key": "doi:10.3847/1538-4357/ad8d52",
+      "title": "Realistic Outcomes of Moon–Moon Collisions in Lunar Formation Theory",
+      "doi": "10.3847/1538-4357/ad8d52",
+      "url": "https://doi.org/10.3847/1538-4357/ad8d52",
+      "beat_ids": [
+        "beat_06",
+        "beat_07",
+        "beat_08",
+        "beat_11",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual",
+        "beat_07": "direct_candidate",
+        "beat_08": "contextual",
+        "beat_11": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/2010els..conf..302v/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/2010els..conf..302v/abstract",
+      "title": "Opposition effect of the Moon from ground-based and space observations",
+      "doi": "",
+      "url": "https://ui.adsabs.harvard.edu/abs/2010els..conf..302V/abstract",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.1134/s106377370701001x": {
+      "work_key": "doi:10.1134/s106377370701001x",
+      "title": "Giant flare in SGR 1806-20 and its Compton reflection from the Moon",
+      "doi": "https://doi.org/10.1134/s106377370701001x",
+      "url": "https://doi.org/10.1134/s106377370701001x",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.1017/s0016756800165379": {
+      "work_key": "doi:10.1017/s0016756800165379",
+      "title": "On the Glacial Condition of the Moon's Surface",
+      "doi": "https://doi.org/10.1017/s0016756800165379",
+      "url": "https://doi.org/10.1017/s0016756800165379",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.1117/1.jrs.16.038502": {
+      "work_key": "doi:10.1117/1.jrs.16.038502",
+      "title": "Multiple-instrument-based spectral irradiance of the Moon",
+      "doi": "https://doi.org/10.1117/1.jrs.16.038502",
+      "url": "https://doi.org/10.1117/1.jrs.16.038502",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "url:hdl.handle.net/2060/20040075498": {
+      "work_key": "url:hdl.handle.net/2060/20040075498",
+      "title": "Survey of the Physical and Environmental Parameters of the Moon",
+      "doi": "",
+      "url": "http://hdl.handle.net/2060/20040075498",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.1016/j.gca.2019.06.021": {
+      "work_key": "doi:10.1016/j.gca.2019.06.021",
+      "title": "Evaporation of moderately volatile elements from silicate melts: experiments and theory",
+      "doi": "https://doi.org/10.1016/j.gca.2019.06.021",
+      "url": "https://doi.org/10.1016/j.gca.2019.06.021",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "irrelevant"
+      }
+    },
+    "url:hdl.handle.net/1721.1/84919": {
+      "work_key": "url:hdl.handle.net/1721.1/84919",
+      "title": "Geophysical evolution of planetary interiors and surfaces : Moon & Mars",
+      "doi": "",
+      "url": "http://hdl.handle.net/1721.1/84919",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.3133/pp1046b": {
+      "work_key": "doi:10.3133/pp1046b",
+      "title": "Lunar remote sensing and measurements",
+      "doi": "https://doi.org/10.3133/pp1046b",
+      "url": "https://doi.org/10.3133/pp1046b",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.1007/s11038-017-9510-0": {
+      "work_key": "doi:10.1007/s11038-017-9510-0",
+      "title": "Range-Doppler Mapping of Space-Based Targets Using the JRO 50 MHz Radar",
+      "doi": "https://doi.org/10.1007/s11038-017-9510-0",
+      "url": "https://doi.org/10.1007/s11038-017-9510-0",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "irrelevant"
+      }
+    },
+    "doi:10.5281/zenodo.1317484": {
+      "work_key": "doi:10.5281/zenodo.1317484",
+      "title": "Reconsidering The Moon'S Formation And Tidal Evolution",
+      "doi": "https://doi.org/10.5281/zenodo.1317484",
+      "url": "http://ui.adsabs.harvard.edu/abs/2018dmss.confE..11C/abstract",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "url:hdl.handle.net/20.500.11753/1055": {
+      "work_key": "url:hdl.handle.net/20.500.11753/1055",
+      "title": "Workshop on Space Weathering of Airless Bodies : November 2-4, 2015, Houston, Texas",
+      "doi": "",
+      "url": "https://hdl.handle.net/20.500.11753/1055",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.48550/arxiv.2603.05322": {
+      "work_key": "doi:10.48550/arxiv.2603.05322",
+      "title": "Hydrodynamic escape from the proto-lunar disk and the origin of the Earth-Moon volatile dichotomy",
+      "doi": "https://doi.org/10.48550/arxiv.2603.05322",
+      "url": "https://arxiv.org/abs/2603.05322",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.5281/zenodo.7437717": {
+      "work_key": "doi:10.5281/zenodo.7437717",
+      "title": "METHOD FOR OBSERVING A LUNAR ECLIPSE",
+      "doi": "https://doi.org/10.5281/zenodo.7437717",
+      "url": "https://zenodo.org/record/7437718",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2016.04.015": {
+      "work_key": "doi:10.1016/j.epsl.2016.04.015",
+      "title": "Speciation and dissolution of hydrogen in the proto-lunar disk",
+      "doi": "https://doi.org/10.1016/j.epsl.2016.04.015",
+      "url": "https://doi.org/10.1016/j.epsl.2016.04.015",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/1985baas...17..713b/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/1985baas...17..713b/abstract",
+      "title": "Protoearth Mass Shedding and the Origin of the Moon.",
+      "doi": "",
+      "url": "https://ui.adsabs.harvard.edu/abs/1985BAAS...17..713B/abstract",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.1086/124122": {
+      "work_key": "doi:10.1086/124122",
+      "title": "The Measurement of Lunar Color Differences",
+      "doi": "https://doi.org/10.1086/124122",
+      "url": "https://doi.org/10.1086/124122",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.3133/ofr6767": {
+      "work_key": "doi:10.3133/ofr6767",
+      "title": "A survey of lunar geology, 10 January through 10 June, 1966",
+      "doi": "https://doi.org/10.3133/ofr6767",
+      "url": "https://doi.org/10.3133/ofr6767",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.48550/arxiv.2512.22375": {
+      "work_key": "doi:10.48550/arxiv.2512.22375",
+      "title": "Formation of the Moon and Binary Asteroids",
+      "doi": "https://doi.org/10.48550/arxiv.2512.22375",
+      "url": "http://arxiv.org/abs/2512.22375",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2025.119697": {
+      "work_key": "doi:10.1016/j.epsl.2025.119697",
+      "title": "Lunar refractory element evidence challenges the canonical giant-impact hypothesis",
+      "doi": "https://doi.org/10.1016/j.epsl.2025.119697",
+      "url": "https://doi.org/10.1016/j.epsl.2025.119697",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.3847/25c2cfeb.6e7d4ab6": {
+      "work_key": "doi:10.3847/25c2cfeb.6e7d4ab6",
+      "title": "The Origin of the Earth-Moon System as Revealed by the Moon",
+      "doi": "https://doi.org/10.3847/25c2cfeb.6e7d4ab6",
+      "url": "https://doi.org/10.3847/25c2cfeb.6e7d4ab6",
+      "beat_ids": [
+        "beat_06",
+        "beat_10",
+        "beat_11",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual",
+        "beat_10": "contextual",
+        "beat_11": "direct_candidate",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.5194/epsc2020-942": {
+      "work_key": "doi:10.5194/epsc2020-942",
+      "title": "New Virtual Moon Atlas freeware version 7",
+      "doi": "https://doi.org/10.5194/epsc2020-942",
+      "url": "https://doi.org/10.5194/epsc2020-942",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "url:hdl.handle.net/2060/20010103856": {
+      "work_key": "url:hdl.handle.net/2060/20010103856",
+      "title": "Did We Really Land on the Moon? Suggestions for Science Teachers",
+      "doi": "",
+      "url": "http://hdl.handle.net/2060/20010103856",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.48550/arxiv.2103.02045": {
+      "work_key": "doi:10.48550/arxiv.2103.02045",
+      "title": "Origin of the Moon",
+      "doi": "https://doi.org/10.48550/arxiv.2103.02045",
+      "url": "http://arxiv.org/abs/2103.02045",
+      "beat_ids": [
+        "beat_06",
+        "beat_09",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual",
+        "beat_09": "direct_candidate",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2018.01.026": {
+      "work_key": "doi:10.1016/j.epsl.2018.01.026",
+      "title": "Inefficient volatile loss from the Moon-forming disk: Reconciling the giant impact hypothesis and a wet Moon",
+      "doi": "https://doi.org/10.1016/j.epsl.2018.01.026",
+      "url": "https://doi.org/10.1016/j.epsl.2018.01.026",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.1093/mnras/stx1054": {
+      "work_key": "doi:10.1093/mnras/stx1054",
+      "title": "The composition of Solar system asteroids and Earth/Mars moons, and the Earth–Moon composition similarity",
+      "doi": "https://doi.org/10.1093/mnras/stx1054",
+      "url": "https://doi.org/10.1093/mnras/stx1054",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "irrelevant"
+      }
+    },
+    "doi:10.15083/00006655": {
+      "work_key": "doi:10.15083/00006655",
+      "title": "Bulk composition of the Moon constrained by the conditions of anorthosite crust formation",
+      "doi": "https://doi.org/10.15083/00006655",
+      "url": "https://repository.dl.itc.u-tokyo.ac.jp/records/6664",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.1016/b978-0-323-99762-1.00138-8": {
+      "work_key": "doi:10.1016/b978-0-323-99762-1.00138-8",
+      "title": "Composition, structure, and origin of the Moon",
+      "doi": "https://doi.org/10.1016/b978-0-323-99762-1.00138-8",
+      "url": "https://doi.org/10.1016/b978-0-323-99762-1.00138-8",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "contextual"
+      }
+    },
+    "doi:10.21203/rs.3.rs-6762675/v1": {
+      "work_key": "doi:10.21203/rs.3.rs-6762675/v1",
+      "title": "Sulfur geochemical evidence for a high-energy impact lunar origin",
+      "doi": "https://doi.org/10.21203/rs.3.rs-6762675/v1",
+      "url": "https://doi.org/10.21203/rs.3.rs-6762675/v1",
+      "beat_ids": [
+        "beat_06"
+      ],
+      "classification_by_beat": {
+        "beat_06": "direct_candidate"
+      }
+    },
+    "doi:10.1088/0004-637x/760/1/83": {
+      "work_key": "doi:10.1088/0004-637x/760/1/83",
+      "title": "LUNAR ACCRETION FROM A ROCHE-INTERIOR FLUID DISK",
+      "doi": "https://doi.org/10.1088/0004-637x/760/1/83",
+      "url": "https://doi.org/10.1088/0004-637x/760/1/83",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.3847/1538-4357/aab369": {
+      "work_key": "doi:10.3847/1538-4357/aab369",
+      "title": "Particle Number Dependence of the N-body Simulations of Moon Formation",
+      "doi": "https://doi.org/10.3847/1538-4357/aab369",
+      "url": "https://doi.org/10.3847/1538-4357/aab369",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.1088/0004-637x/799/1/40": {
+      "work_key": "doi:10.1088/0004-637x/799/1/40",
+      "title": "FORMATION OF MULTIPLE-SATELLITE SYSTEMS FROM LOW-MASS CIRCUMPLANETARY PARTICLE DISKS",
+      "doi": "https://doi.org/10.1088/0004-637x/799/1/40",
+      "url": "https://doi.org/10.1088/0004-637x/799/1/40",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.1086/108375": {
+      "work_key": "doi:10.1086/108375",
+      "title": "Tidal deformations and the origin of the moon",
+      "doi": "https://doi.org/10.1086/108375",
+      "url": "https://doi.org/10.1086/108375",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.1126/science.231.4736.341": {
+      "work_key": "doi:10.1126/science.231.4736.341",
+      "title": "The Origin of the Moon",
+      "doi": "https://doi.org/10.1126/science.231.4736.341",
+      "url": "https://doi.org/10.1126/science.231.4736.341",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.3847/1538-4357/aaca2d": {
+      "work_key": "doi:10.3847/1538-4357/aaca2d",
+      "title": "The Role of Multiple Giant Impacts in the Formation of the Earth–Moon System",
+      "doi": "https://doi.org/10.3847/1538-4357/aaca2d",
+      "url": "https://doi.org/10.3847/1538-4357/aaca2d",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1098/rsta.2013.0257": {
+      "work_key": "doi:10.1098/rsta.2013.0257",
+      "title": "Isotopes as tracers of the sources of the lunar material and processes of lunar origin",
+      "doi": "https://doi.org/10.1098/rsta.2013.0257",
+      "url": "https://doi.org/10.1098/rsta.2013.0257",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.17265/2162-5263/2020.01.003": {
+      "work_key": "doi:10.17265/2162-5263/2020.01.003",
+      "title": "Formation of the Moon and Its Influence on Earth’s Environment",
+      "doi": "https://doi.org/10.17265/2162-5263/2020.01.003",
+      "url": "https://doi.org/10.17265/2162-5263/2020.01.003",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1098/rsta.1977.0041": {
+      "work_key": "doi:10.1098/rsta.1977.0041",
+      "title": "Element correlations and the bulk composition of the Moon",
+      "doi": "https://doi.org/10.1098/rsta.1977.0041",
+      "url": "https://doi.org/10.1098/rsta.1977.0041",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.1029/rg013i002p00363": {
+      "work_key": "doi:10.1029/rg013i002p00363",
+      "title": "Dynamics of lunar origin and orbital evolution",
+      "doi": "https://doi.org/10.1029/rg013i002p00363",
+      "url": "https://doi.org/10.1029/rg013i002p00363",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1111/j.1945-5100.1997.tb01248.x": {
+      "work_key": "doi:10.1111/j.1945-5100.1997.tb01248.x",
+      "title": "The Hadley Rille enstatite chondrite and its agglutinate‐like rim: Impact melting during accretion to the Moon",
+      "doi": "https://doi.org/10.1111/j.1945-5100.1997.tb01248.x",
+      "url": "https://doi.org/10.1111/j.1945-5100.1997.tb01248.x",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1098/rsta.1977.0045": {
+      "work_key": "doi:10.1098/rsta.1977.0045",
+      "title": "The early chronology of the Moon: evidence for the early collisional history of the solar system",
+      "doi": "https://doi.org/10.1098/rsta.1977.0045",
+      "url": "https://doi.org/10.1098/rsta.1977.0045",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/1973metic...8q.331b/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/1973metic...8q.331b/abstract",
+      "title": "The lunar crust: a product of heterogeneous accretion or differentiation of a homogeneous moon?",
+      "doi": "",
+      "url": "https://ui.adsabs.harvard.edu/abs/1973Metic...8Q.331B/abstract",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1002/2015je004865": {
+      "work_key": "doi:10.1002/2015je004865",
+      "title": "Kinetic simulations of kilometer-scale mini-magnetosphere formation on the Moon: SMALL LUNAR MINI-MAGNETOSPHERES",
+      "doi": "https://doi.org/10.1002/2015je004865",
+      "url": "https://doi.org/10.1002/2015je004865",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1029/2021je006875": {
+      "work_key": "doi:10.1029/2021je006875",
+      "title": "Long‐Term Earth‐Moon Evolution With High‐Level Orbit and Ocean Tide Models",
+      "doi": "https://doi.org/10.1029/2021je006875",
+      "url": "https://doi.org/10.1029/2021je006875",
+      "beat_ids": [
+        "beat_07",
+        "beat_08",
+        "beat_09",
+        "beat_10",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual",
+        "beat_08": "contextual",
+        "beat_09": "contextual",
+        "beat_10": "direct_candidate",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.3847/psj/ac12d1": {
+      "work_key": "doi:10.3847/psj/ac12d1",
+      "title": "Tidal Evolution of the Earth–Moon System with a High Initial Obliquity",
+      "doi": "https://doi.org/10.3847/psj/ac12d1",
+      "url": "https://doi.org/10.3847/psj/ac12d1",
+      "beat_ids": [
+        "beat_07",
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual",
+        "beat_08": "direct_candidate"
+      }
+    },
+    "doi:10.1029/90eo00086": {
+      "work_key": "doi:10.1029/90eo00086",
+      "title": "Lunar samples, lunar accretion and the early bombardment of the Moon",
+      "doi": "10.1029/90eo00086",
+      "url": "https://doi.org/10.1029/90eo00086",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.1146/annurev.astro.41.082201.113457": {
+      "work_key": "doi:10.1146/annurev.astro.41.082201.113457",
+      "title": "Dynamics of Lunar Formation",
+      "doi": "https://doi.org/10.1146/annurev.astro.41.082201.113457",
+      "url": "https://doi.org/10.1146/annurev.astro.41.082201.113457",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.1017/s0074180900206992": {
+      "work_key": "doi:10.1017/s0074180900206992",
+      "title": "Lunar Accretion from an Impact-Generated Disk",
+      "doi": "https://doi.org/10.1017/s0074180900206992",
+      "url": "https://doi.org/10.1017/s0074180900206992",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.5194/egusphere-egu26-17808": {
+      "work_key": "doi:10.5194/egusphere-egu26-17808",
+      "title": "Consequences of a volatile-rich bulk silicate Moon for its core and transient atmosphere",
+      "doi": "https://doi.org/10.5194/egusphere-egu26-17808",
+      "url": "https://doi.org/10.5194/egusphere-egu26-17808",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "url:ntrs.nasa.gov/search.jsp?r=19920019353": {
+      "work_key": "url:ntrs.nasa.gov/search.jsp?r=19920019353",
+      "title": "Origin of the moon and lunar core formation",
+      "doi": "",
+      "url": "https://ntrs.nasa.gov/search.jsp?R=19920019353",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.1007/bf00562108": {
+      "work_key": "doi:10.1007/bf00562108",
+      "title": "The chemical composition and structure of the moon",
+      "doi": "https://doi.org/10.1007/bf00562108",
+      "url": "https://doi.org/10.1007/bf00562108",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1007/bf00577902": {
+      "work_key": "doi:10.1007/bf00577902",
+      "title": "Basaltic magmatism and the bulk composition of the moon: II.Siderophile and Volatile Elements in Moon, Earth and Chondrites: Implications for Lunar Origin",
+      "doi": "https://doi.org/10.1007/bf00577902",
+      "url": "https://doi.org/10.1007/bf00577902",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.5281/zenodo.22894247": {
+      "work_key": "doi:10.5281/zenodo.22894247",
+      "title": "A Non-Collisional Pathway for Moon Formation from a Secondary Circumterrestrial Reservoir and Delayed Water Delivery by the Same Planetary Flyby",
+      "doi": "https://doi.org/10.5281/zenodo.22894247",
+      "url": "https://doi.org/10.5281/zenodo.22894247",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.1007/bf00562926": {
+      "work_key": "doi:10.1007/bf00562926",
+      "title": "Thermal evolution of the moon",
+      "doi": "https://doi.org/10.1007/bf00562926",
+      "url": "https://doi.org/10.1007/bf00562926",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "url:hdl.handle.net/2060/19780004985": {
+      "work_key": "url:hdl.handle.net/2060/19780004985",
+      "title": "Geochemical zoning and early differentiation in the moon",
+      "doi": "",
+      "url": "http://hdl.handle.net/2060/19780004985",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.1007/bf00562012": {
+      "work_key": "doi:10.1007/bf00562012",
+      "title": "Accretion process of the moon",
+      "doi": "https://doi.org/10.1007/bf00562012",
+      "url": "https://doi.org/10.1007/bf00562012",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "url:hdl.handle.net/2060/19760020054": {
+      "work_key": "url:hdl.handle.net/2060/19760020054",
+      "title": "Impact ejecta on the moon",
+      "doi": "",
+      "url": "http://hdl.handle.net/2060/19760020054",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2021.117318": {
+      "work_key": "doi:10.1016/j.epsl.2021.117318",
+      "title": "The gallium isotopic composition of the Moon",
+      "doi": "https://doi.org/10.1016/j.epsl.2021.117318",
+      "url": "https://doi.org/10.1016/j.epsl.2021.117318",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "url:hdl.handle.net/2060/19690007870": {
+      "work_key": "url:hdl.handle.net/2060/19690007870",
+      "title": "On the formation of the moon by accretion of solar or planetary material",
+      "doi": "",
+      "url": "http://hdl.handle.net/2060/19690007870",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "url:ui.adsabs.harvard.edu/abs/2015dps....4730206c/abstract": {
+      "work_key": "url:ui.adsabs.harvard.edu/abs/2015dps....4730206c/abstract",
+      "title": "Moon formation coupled with the protolular disk",
+      "doi": "",
+      "url": "http://ui.adsabs.harvard.edu/abs/2015DPS....4730206C/abstract",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1016/0031-92017290113-6": {
+      "work_key": "doi:10.1016/0031-92017290113-6",
+      "title": "Origin, evolution and present thermal state of the Moon",
+      "doi": "https://doi.org/10.1016/0031-9201(72)90113-6",
+      "url": "https://doi.org/10.1016/0031-9201(72)90113-6",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.21203/rs.3.rs-54621/v1": {
+      "work_key": "doi:10.21203/rs.3.rs-54621/v1",
+      "title": "High obliquity, high angular momentum Earth as Moon's origin revisited by Advanced Kinematic Model of Earth-Moon System",
+      "doi": "https://doi.org/10.21203/rs.3.rs-54621/v1",
+      "url": "https://doi.org/10.21203/rs.3.rs-54621/v1",
+      "beat_ids": [
+        "beat_07",
+        "beat_08",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate",
+        "beat_08": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1016/0012-821x8990001-0": {
+      "work_key": "doi:10.1016/0012-821x8990001-0",
+      "title": "Lunar meteorites: siderophile element contents, and implications for the composition and origin of the Moon",
+      "doi": "https://doi.org/10.1016/0012-821x(89)90001-0",
+      "url": "https://doi.org/10.1016/0012-821x(89)90001-0",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1016/0016-70377390276-7": {
+      "work_key": "doi:10.1016/0016-70377390276-7",
+      "title": "The lunar crust: a product of heterogeneous accretion or differentiation of a homogeneous Moon?",
+      "doi": "https://doi.org/10.1016/0016-7037(73)90276-7",
+      "url": "https://doi.org/10.1016/0016-7037(73)90276-7",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1088/2041-8205/788/2/l42": {
+      "work_key": "doi:10.1088/2041-8205/788/2/l42",
+      "title": "EARTHSHINE ON A YOUNG MOON: EXPLAINING THE LUNAR FARSIDE HIGHLANDS",
+      "doi": "https://doi.org/10.1088/2041-8205/788/2/l42",
+      "url": "https://doi.org/10.1088/2041-8205/788/2/l42",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1016/0019-10357590101-3": {
+      "work_key": "doi:10.1016/0019-10357590101-3",
+      "title": "Formation of the lunar crust: An electrical source of heating",
+      "doi": "https://doi.org/10.1016/0019-1035(75)90101-3",
+      "url": "https://doi.org/10.1016/0019-1035(75)90101-3",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "url:confit.atlas.jp/guide/event/jpgu2019/subject/pps06-06/detail": {
+      "work_key": "url:confit.atlas.jp/guide/event/jpgu2019/subject/pps06-06/detail",
+      "title": "N-body simulations of Moon formation with cooling evolution of the protolunar disk",
+      "doi": "",
+      "url": "https://confit.atlas.jp/guide/event/jpgu2019/subject/PPS06-06/detail",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1007/978-3-031-09883-3_20": {
+      "work_key": "doi:10.1007/978-3-031-09883-3_20",
+      "title": "Moon’s Formation from Gas-Dust Cloud: New Geochemical and Astronomical Data",
+      "doi": "https://doi.org/10.1007/978-3-031-09883-3_20",
+      "url": "https://doi.org/10.1007/978-3-031-09883-3_20",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "url:resolver.caltech.edu/caltechauthors:20130812-103033691": {
+      "work_key": "url:resolver.caltech.edu/caltechauthors:20130812-103033691",
+      "title": "Thermal constraints on the Origin of the Moon",
+      "doi": "",
+      "url": "https://resolver.caltech.edu/CaltechAUTHORS:20130812-103033691",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.48550/arxiv.2311.00516": {
+      "work_key": "doi:10.48550/arxiv.2311.00516",
+      "title": "Outcomes of Planetary Collisions: Importance of Gravity and Material Properties",
+      "doi": "https://doi.org/10.48550/arxiv.2311.00516",
+      "url": "http://arxiv.org/abs/2311.00516",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "direct_candidate"
+      }
+    },
+    "doi:10.1007/s12040-022-01966-2": {
+      "work_key": "doi:10.1007/s12040-022-01966-2",
+      "title": "Early thermal evolution and planetary differentiation of the Moon: A giant impact perspective",
+      "doi": "https://doi.org/10.1007/s12040-022-01966-2",
+      "url": "https://doi.org/10.1007/s12040-022-01966-2",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2023.118146": {
+      "work_key": "doi:10.1016/j.epsl.2023.118146",
+      "title": "Gallium isotopic constraints for the origin of the Earth-Moon system",
+      "doi": "https://doi.org/10.1016/j.epsl.2023.118146",
+      "url": "https://doi.org/10.1016/j.epsl.2023.118146",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.1007/bf00578813": {
+      "work_key": "doi:10.1007/bf00578813",
+      "title": "Lunar evolution: How well do we know it now?",
+      "doi": "https://doi.org/10.1007/bf00578813",
+      "url": "https://doi.org/10.1007/bf00578813",
+      "beat_ids": [
+        "beat_07"
+      ],
+      "classification_by_beat": {
+        "beat_07": "contextual"
+      }
+    },
+    "doi:10.3847/psj/ad4863": {
+      "work_key": "doi:10.3847/psj/ad4863",
+      "title": "The Limited Role of the Streaming Instability during Moon and Exomoon Formation",
+      "doi": "https://doi.org/10.3847/psj/ad4863",
+      "url": "https://doi.org/10.3847/psj/ad4863",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.3847/1538-4357/ae4491": {
+      "work_key": "doi:10.3847/1538-4357/ae4491",
+      "title": "Origin of the Lunar Inclination from Tidal Interaction of Multiple-Moon System",
+      "doi": "https://doi.org/10.3847/1538-4357/ae4491",
+      "url": "https://doi.org/10.3847/1538-4357/ae4491",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.7185/geochemlet.1928": {
+      "work_key": "doi:10.7185/geochemlet.1928",
+      "title": "The effect of core segregation on the Cu and Zn isotope composition of the silicate Moon",
+      "doi": "https://doi.org/10.7185/geochemlet.1928",
+      "url": "https://doi.org/10.7185/geochemlet.1928",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1038/s43247-023-00974-4": {
+      "work_key": "doi:10.1038/s43247-023-00974-4",
+      "title": "Moon’s high-energy giant-impact origin and differentiation timeline inferred from Ca and Mg stable isotopes",
+      "doi": "https://doi.org/10.1038/s43247-023-00974-4",
+      "url": "https://doi.org/10.1038/s43247-023-00974-4",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1126/sciadv.ado2412": {
+      "work_key": "doi:10.1126/sciadv.ado2412",
+      "title": "A 650-Myr history of Earth’s axial precession frequency and the evolution of the Earth-Moon system derived from cyclostratigraphy",
+      "doi": "https://doi.org/10.1126/sciadv.ado2412",
+      "url": "https://doi.org/10.1126/sciadv.ado2412",
+      "beat_ids": [
+        "beat_08",
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual",
+        "beat_10": "direct_candidate"
+      }
+    },
+    "doi:10.3847/psj/abbe13": {
+      "work_key": "doi:10.3847/psj/abbe13",
+      "title": "Evidence for Transient Atmospheres during Eruptive Outgassing on the Moon",
+      "doi": "https://doi.org/10.3847/psj/abbe13",
+      "url": "https://doi.org/10.3847/psj/abbe13",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.5281/zenodo.17782546": {
+      "work_key": "doi:10.5281/zenodo.17782546",
+      "title": "Twin-Embryo Planet Formation, Large Moons, the Drake Equation and the Lunar Isotopic Crisis",
+      "doi": "https://doi.org/10.5281/zenodo.17782546",
+      "url": "https://doi.org/10.5281/zenodo.17782546",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "url:oversea.cnki.net/kcms/detail/detail.aspx?dbcode=cjfd&filename=dqhx201001009": {
+      "work_key": "url:oversea.cnki.net/kcms/detail/detail.aspx?dbcode=cjfd&filename=dqhx201001009",
+      "title": "Lunar isotopic geochronology and its evolution",
+      "doi": "",
+      "url": "https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&filename=DQHX201001009",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.48550/arxiv.2509.06519": {
+      "work_key": "doi:10.48550/arxiv.2509.06519",
+      "title": "Origin of the lunar isotopic crisis from solidification of a stratified lunar magma ocean",
+      "doi": "https://doi.org/10.48550/arxiv.2509.06519",
+      "url": "http://arxiv.org/abs/2509.06519",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1007/978-3-319-14541-9": {
+      "work_key": "doi:10.1007/978-3-319-14541-9",
+      "title": "Encyclopedia of Lunar Science",
+      "doi": "https://doi.org/10.1007/978-3-319-14541-9",
+      "url": "https://doi.org/10.1007/978-3-319-14541-9",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.48550/arxiv.2606.20398": {
+      "work_key": "doi:10.48550/arxiv.2606.20398",
+      "title": "Giant impact between high-viscosity Theia and low-viscosity proto-Earth: Origin of lunar isotopic crisis",
+      "doi": "https://doi.org/10.48550/arxiv.2606.20398",
+      "url": "https://arxiv.org/abs/2606.20398",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1038/nature14333": {
+      "work_key": "doi:10.1038/nature14333",
+      "title": "A primordial origin for the compositional similarity between the Earth and the Moon",
+      "doi": "https://doi.org/10.1038/nature14333",
+      "url": "https://doi.org/10.1038/nature14333",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.5281/zenodo.21929822": {
+      "work_key": "doi:10.5281/zenodo.21929822",
+      "title": "Moon as Witness 2.0: A Comprehensive Model of the Proto-Earth Collision with a Differentiated Icy Impactor within the MIR Framework",
+      "doi": "https://doi.org/10.5281/zenodo.21929822",
+      "url": "https://doi.org/10.5281/zenodo.21929822",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "url:academicworks.cuny.edu/gc_etds/1555": {
+      "work_key": "url:academicworks.cuny.edu/gc_etds/1555",
+      "title": "Comprehensive Mass Balance Isotope Schematics for Determining the Provenance of the Moon Forming Impactor.",
+      "doi": "",
+      "url": "https://academicworks.cuny.edu/gc_etds/1555",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1038/nature19846": {
+      "work_key": "doi:10.1038/nature19846",
+      "title": "Tidal evolution of the Moon from a high-obliquity, high-angular-momentum Earth",
+      "doi": "https://doi.org/10.1038/nature19846",
+      "url": "https://doi.org/10.1038/nature19846",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.48550/arxiv.1909.01075": {
+      "work_key": "doi:10.48550/arxiv.1909.01075",
+      "title": "High obliquity, high Angular Momentum Earth as Moon origin revisited by Advanced Kinematic Model of Earth-Moon System",
+      "doi": "https://doi.org/10.48550/arxiv.1909.01075",
+      "url": "http://arxiv.org/abs/1909.01075",
+      "beat_ids": [
+        "beat_08",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.7907/ypp1-aq73": {
+      "work_key": "doi:10.7907/ypp1-aq73",
+      "title": "Chemical and Isotopic Consequences of Lunar Formation via Giant Impact",
+      "doi": "https://doi.org/10.7907/ypp1-aq73",
+      "url": "https://thesis.library.caltech.edu/5937/1/thesis-final.pdf",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "direct_candidate"
+      }
+    },
+    "doi:10.1038/s43247-025-02960-4": {
+      "work_key": "doi:10.1038/s43247-025-02960-4",
+      "title": "Terrestrial atmospheric ion implantation occurred in the nearside lunar regolith during the history of Earth’s dynamo",
+      "doi": "https://doi.org/10.1038/s43247-025-02960-4",
+      "url": "https://doi.org/10.1038/s43247-025-02960-4",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.5287/ora-gj6bm4209": {
+      "work_key": "doi:10.5287/ora-gj6bm4209",
+      "title": "Vanadium and zinc isotope ratios in lunar basalts",
+      "doi": "https://doi.org/10.5287/ora-gj6bm4209",
+      "url": "https://ora.ox.ac.uk/objects/uuid:2794159a-2b01-42a4-a180-72a031efc5e7/files/me19361ced2d60752def8efad92297465",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2010.10.036": {
+      "work_key": "doi:10.1016/j.epsl.2010.10.036",
+      "title": "Chemical fractionation in the silicate vapor atmosphere of the Earth",
+      "doi": "https://doi.org/10.1016/j.epsl.2010.10.036",
+      "url": "https://doi.org/10.1016/j.epsl.2010.10.036",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "irrelevant"
+      }
+    },
+    "doi:10.1016/j.icarus.2015.06.019": {
+      "work_key": "doi:10.1016/j.icarus.2015.06.019",
+      "title": "Brief follow-up on recent studies of Theia’s accretion",
+      "doi": "https://doi.org/10.1016/j.icarus.2015.06.019",
+      "url": "https://doi.org/10.1016/j.icarus.2015.06.019",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1029/rg013i003p00013": {
+      "work_key": "doi:10.1029/rg013i003p00013",
+      "title": "Lunar science: The Apollo Legacy",
+      "doi": "https://doi.org/10.1029/rg013i003p00013",
+      "url": "https://doi.org/10.1029/rg013i003p00013",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "supplementary"
+      }
+    },
+    "doi:10.3847/psj/abea7d": {
+      "work_key": "doi:10.3847/psj/abea7d",
+      "title": "Fractionation of Solar Wind Minor Ion Precipitation by the Lunar Paleomagnetosphere",
+      "doi": "https://doi.org/10.3847/psj/abea7d",
+      "url": "https://doi.org/10.3847/psj/abea7d",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.5287/ora-nrzmq1av4": {
+      "work_key": "doi:10.5287/ora-nrzmq1av4",
+      "title": "Nickel stable isotope fractionation in planetary materials",
+      "doi": "https://doi.org/10.5287/ora-nrzmq1av4",
+      "url": "https://ora.ox.ac.uk/objects/uuid:7b1701d4-317d-4630-9110-5846d92b528e/files/m89517966f77558c40397691dd6660564",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1002/2016je005239": {
+      "work_key": "doi:10.1002/2016je005239",
+      "title": "The structure of terrestrial bodies: Impact heating, corotation limits, and synestias",
+      "doi": "https://doi.org/10.1002/2016je005239",
+      "url": "https://doi.org/10.1002/2016je005239",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1146/annurev-earth-060115-012157": {
+      "work_key": "doi:10.1146/annurev-earth-060115-012157",
+      "title": "Mass Fractionation Laws, Mass-Independent Effects, and Isotopic Anomalies",
+      "doi": "https://doi.org/10.1146/annurev-earth-060115-012157",
+      "url": "https://doi.org/10.1146/annurev-earth-060115-012157",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.5281/zenodo.23741627": {
+      "work_key": "doi:10.5281/zenodo.23741627",
+      "title": "The Making of Earth: From the first particle to a finished planet, element by element",
+      "doi": "https://doi.org/10.5281/zenodo.23741627",
+      "url": "https://doi.org/10.5281/zenodo.23741627",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "contextual"
+      }
+    },
+    "doi:10.1017/9781316650684.019": {
+      "work_key": "doi:10.1017/9781316650684.019",
+      "title": "The Elusive Origin of Mercury",
+      "doi": "https://doi.org/10.1017/9781316650684.019",
+      "url": "https://doi.org/10.1017/9781316650684.019",
+      "beat_ids": [
+        "beat_08"
+      ],
+      "classification_by_beat": {
+        "beat_08": "irrelevant"
+      }
+    },
+    "doi:10.1134/s0038094619050046": {
+      "work_key": "doi:10.1134/s0038094619050046",
+      "title": "Probabilities of Collisions of Planetesimals from Different Regions of the Feeding Zone of the Terrestrial Planets with the Forming Planets and the Moon",
+      "doi": "https://doi.org/10.1134/s0038094619050046",
+      "url": "https://doi.org/10.1134/s0038094619050046",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1073/pnas.2120682119": {
+      "work_key": "doi:10.1073/pnas.2120682119",
+      "title": "How was the Earth–Moon system formed? New insights from the geodynamo",
+      "doi": "https://doi.org/10.1073/pnas.2120682119",
+      "url": "https://doi.org/10.1073/pnas.2120682119",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1029/2018je005798": {
+      "work_key": "doi:10.1029/2018je005798",
+      "title": "Impact Dynamics of Moons Within a Planetary Potential",
+      "doi": "https://doi.org/10.1029/2018je005798",
+      "url": "https://doi.org/10.1029/2018je005798",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "direct_candidate"
+      }
+    },
+    "doi:10.1029/2022je007498": {
+      "work_key": "doi:10.1029/2022je007498",
+      "title": "Impact Generation of Holes in the Early Lunar Crust: Scaling Relations",
+      "doi": "https://doi.org/10.1029/2022je007498",
+      "url": "https://doi.org/10.1029/2022je007498",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "direct_candidate"
+      }
+    },
+    "doi:10.3847/0004-637x/828/1/58": {
+      "work_key": "doi:10.3847/0004-637x/828/1/58",
+      "title": "A HOT BIG BANG THEORY: MAGNETIC FIELDS AND THE EARLY EVOLUTION OF THE PROTOLUNAR DISK",
+      "doi": "https://doi.org/10.3847/0004-637x/828/1/58",
+      "url": "https://doi.org/10.3847/0004-637x/828/1/58",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1029/2017je005512": {
+      "work_key": "doi:10.1029/2017je005512",
+      "title": "Effect of Reimpacting Debris on the Solidification of the Lunar Magma Ocean",
+      "doi": "https://doi.org/10.1029/2017je005512",
+      "url": "https://doi.org/10.1029/2017je005512",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "direct_candidate"
+      }
+    },
+    "url:ntrs.nasa.gov/search.jsp?r=19770058146": {
+      "work_key": "url:ntrs.nasa.gov/search.jsp?r=19770058146",
+      "title": "Origin of earth's moon",
+      "doi": "",
+      "url": "https://ntrs.nasa.gov/search.jsp?R=19770058146",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "direct_candidate"
+      }
+    },
+    "doi:10.1017/9781108304160.013": {
+      "work_key": "doi:10.1017/9781108304160.013",
+      "title": "The solar system",
+      "doi": "https://doi.org/10.1017/9781108304160.013",
+      "url": "https://doi.org/10.1017/9781108304160.013",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "direct_candidate"
+      }
+    },
+    "doi:10.22541/essoar.169903612.23910188/v1": {
+      "work_key": "doi:10.22541/essoar.169903612.23910188/v1",
+      "title": "Tidally-induced acceleration as a potential cause of the Lunar Crustal Dichotomy",
+      "doi": "https://doi.org/10.22541/essoar.169903612.23910188/v1",
+      "url": "https://doi.org/10.22541/essoar.169903612.23910188/v1",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1007/978-3-031-41598-2_5": {
+      "work_key": "doi:10.1007/978-3-031-41598-2_5",
+      "title": "Origin of the Moon",
+      "doi": "https://doi.org/10.1007/978-3-031-41598-2_5",
+      "url": "https://doi.org/10.1007/978-3-031-41598-2_5",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2015.08.019": {
+      "work_key": "doi:10.1016/j.epsl.2015.08.019",
+      "title": "The earliest Lunar Magma Ocean differentiation recorded in Fe isotopes",
+      "doi": "https://doi.org/10.1016/j.epsl.2015.08.019",
+      "url": "https://doi.org/10.1016/j.epsl.2015.08.019",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1016/b978-0-323-95717-5.00001-3": {
+      "work_key": "doi:10.1016/b978-0-323-95717-5.00001-3",
+      "title": "Solar/planetary formation and evolution",
+      "doi": "https://doi.org/10.1016/b978-0-323-95717-5.00001-3",
+      "url": "https://doi.org/10.1016/b978-0-323-95717-5.00001-3",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "irrelevant"
+      }
+    },
+    "url:hal.science/hal-01146604v1": {
+      "work_key": "url:hal.science/hal-01146604v1",
+      "title": "The Genesis of the Earth’s Moon",
+      "doi": "",
+      "url": "https://hal.science/hal-01146604v1",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1111/maps.13119": {
+      "work_key": "doi:10.1111/maps.13119",
+      "title": "Thermal evolution of the early Moon",
+      "doi": "https://doi.org/10.1111/maps.13119",
+      "url": "https://doi.org/10.1111/maps.13119",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1134/s0038094624010040": {
+      "work_key": "doi:10.1134/s0038094624010040",
+      "title": "Growth of the Moon Due To Bodies Ejected from the Earth",
+      "doi": "https://doi.org/10.1134/s0038094624010040",
+      "url": "https://doi.org/10.1134/s0038094624010040",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2018.07.042": {
+      "work_key": "doi:10.1016/j.epsl.2018.07.042",
+      "title": "Early loss, fractionation, and redistribution of chlorine in the Moon as revealed by the low-Ti lunar mare basalt suite",
+      "doi": "https://doi.org/10.1016/j.epsl.2018.07.042",
+      "url": "https://doi.org/10.1016/j.epsl.2018.07.042",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.48550/arxiv.2604.12104": {
+      "work_key": "doi:10.48550/arxiv.2604.12104",
+      "title": "Active moons in our Solar System and beyond -- Io, Europa, Enceladus, Triton, and exomoons",
+      "doi": "https://doi.org/10.48550/arxiv.2604.12104",
+      "url": "https://arxiv.org/abs/2604.12104",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.31857/s0016-7525646567-584": {
+      "work_key": "doi:10.31857/s0016-7525646567-584",
+      "title": "Effect of thermal state on the chemical composition of the mantle and the sizes of the moon’s core",
+      "doi": "https://doi.org/10.31857/s0016-7525646567-584",
+      "url": "https://doi.org/10.31857/s0016-7525646567-584",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1016/j.epsl.2017.06.031": {
+      "work_key": "doi:10.1016/j.epsl.2017.06.031",
+      "title": "A model of the primordial lunar atmosphere",
+      "doi": "https://doi.org/10.1016/j.epsl.2017.06.031",
+      "url": "https://doi.org/10.1016/j.epsl.2017.06.031",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "url:hdl.handle.net/11250/5543170": {
+      "work_key": "url:hdl.handle.net/11250/5543170",
+      "title": "The effect of different numerical SPH models for giant-impact simulations",
+      "doi": "",
+      "url": "https://hdl.handle.net/11250/5543170",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1016/j.gca.2017.08.041": {
+      "work_key": "doi:10.1016/j.gca.2017.08.041",
+      "title": "Stepwise heating of lunar anorthosites 60025, 60215, 65315 possibly reveals an indigenous noble gas component on the Moon",
+      "doi": "https://doi.org/10.1016/j.gca.2017.08.041",
+      "url": "https://doi.org/10.1016/j.gca.2017.08.041",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1088/0004-6256/141/2/35": {
+      "work_key": "doi:10.1088/0004-6256/141/2/35",
+      "title": "ON A GIANT IMPACT ORIGIN OF CHARON, NIX, AND HYDRA",
+      "doi": "https://doi.org/10.1088/0004-6256/141/2/35",
+      "url": "https://doi.org/10.1088/0004-6256/141/2/35",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1186/s40623-021-01452-x": {
+      "work_key": "doi:10.1186/s40623-021-01452-x",
+      "title": "In situ observations of ions and magnetic field around Phobos: the mass spectrum analyzer (MSA) for the Martian Moons eXploration (MMX) mission",
+      "doi": "https://doi.org/10.1186/s40623-021-01452-x",
+      "url": "https://doi.org/10.1186/s40623-021-01452-x",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "irrelevant"
+      }
+    },
+    "url:hdl.handle.net/2060/19800023802": {
+      "work_key": "url:hdl.handle.net/2060/19800023802",
+      "title": "Mineralogic and petrologic studies of lunar samples and meteorites",
+      "doi": "",
+      "url": "http://hdl.handle.net/2060/19800023802",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1088/1742-6596/218/1/012004": {
+      "work_key": "doi:10.1088/1742-6596/218/1/012004",
+      "title": "Planet formation – implication of statistical properties of exoplanets",
+      "doi": "https://doi.org/10.1088/1742-6596/218/1/012004",
+      "url": "https://doi.org/10.1088/1742-6596/218/1/012004",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "irrelevant"
+      }
+    },
+    "doi:10.1086/425209": {
+      "work_key": "doi:10.1086/425209",
+      "title": "The Evolution of an Impact‐generated Partially Vaporized Circumplanetary Disk",
+      "doi": "https://doi.org/10.1086/425209",
+      "url": "https://doi.org/10.1086/425209",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1134/s0038094623600105": {
+      "work_key": "doi:10.1134/s0038094623600105",
+      "title": "Migration of Celestial Bodies in the Solar System and in Some Exoplanetary Systems",
+      "doi": "https://doi.org/10.1134/s0038094623600105",
+      "url": "https://doi.org/10.1134/s0038094623600105",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.2458/azu_uapress_9780816540945-ch021": {
+      "work_key": "doi:10.2458/azu_uapress_9780816540945-ch021",
+      "title": "On the Origin of the Pluto System",
+      "doi": "https://doi.org/10.2458/azu_uapress_9780816540945-ch021",
+      "url": "https://doi.org/10.2458/azu_uapress_9780816540945-ch021",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1017/s0252921100089247": {
+      "work_key": "doi:10.1017/s0252921100089247",
+      "title": "The Martian Satellites",
+      "doi": "https://doi.org/10.1017/s0252921100089247",
+      "url": "https://doi.org/10.1017/s0252921100089247",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1016/j.ijms.2022.116849": {
+      "work_key": "doi:10.1016/j.ijms.2022.116849",
+      "title": "Development towards stable chlorine isotope measurements of astromaterials using the modified Middleton source of an accelerator mass spectrometer",
+      "doi": "https://doi.org/10.1016/j.ijms.2022.116849",
+      "url": "https://doi.org/10.1016/j.ijms.2022.116849",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "irrelevant"
+      }
+    },
+    "doi:10.1111/j.1945-5100.2002.tb00904.x": {
+      "work_key": "doi:10.1111/j.1945-5100.2002.tb00904.x",
+      "title": "Oral histories in meteoritics and planetary science: VII. Alastair G. W. Cameron",
+      "doi": "https://doi.org/10.1111/j.1945-5100.2002.tb00904.x",
+      "url": "https://doi.org/10.1111/j.1945-5100.2002.tb00904.x",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.3847/1538-3881/ae17ca": {
+      "work_key": "doi:10.3847/1538-3881/ae17ca",
+      "title": "A Deep Search for Exomoons around WISE 0855 with JWST",
+      "doi": "https://doi.org/10.3847/1538-3881/ae17ca",
+      "url": "https://doi.org/10.3847/1538-3881/ae17ca",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1126/sciadv.aed4951": {
+      "work_key": "doi:10.1126/sciadv.aed4951",
+      "title": "Impact-processed nitrogen-bearing organics in Chang’e-5 and Chang’e-6 lunar regolith",
+      "doi": "https://doi.org/10.1126/sciadv.aed4951",
+      "url": "https://doi.org/10.1126/sciadv.aed4951",
+      "beat_ids": [
+        "beat_09"
+      ],
+      "classification_by_beat": {
+        "beat_09": "contextual"
+      }
+    },
+    "doi:10.1016/j.palaeo.2020.109735": {
+      "work_key": "doi:10.1016/j.palaeo.2020.109735",
+      "title": "Astronomical forcing of Middle Permian terrestrial climate recorded in a large paleolake in northwestern China",
+      "doi": "https://doi.org/10.1016/j.palaeo.2020.109735",
+      "url": "https://doi.org/10.1016/j.palaeo.2020.109735",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "direct_candidate"
+      }
+    },
+    "doi:10.3847/psj/abe53f": {
+      "work_key": "doi:10.3847/psj/abe53f",
+      "title": "On the Tidal History and Future of the Earth–Moon Orbital System",
+      "doi": "https://doi.org/10.3847/psj/abe53f",
+      "url": "https://doi.org/10.3847/psj/abe53f",
+      "beat_ids": [
+        "beat_10",
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_10": "direct_candidate",
+        "beat_11": "direct_candidate"
+      }
+    },
+    "doi:10.1093/mnras/staa809": {
+      "work_key": "doi:10.1093/mnras/staa809",
+      "title": "On the orbital evolution of meteoroid 2020 CD3, a temporarily captured orbiter of the Earth–Moon system",
+      "doi": "https://doi.org/10.1093/mnras/staa809",
+      "url": "https://doi.org/10.1093/mnras/staa809",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual"
+      }
+    },
+    "doi:10.5281/zenodo.18822546": {
+      "work_key": "doi:10.5281/zenodo.18822546",
+      "title": "The Moon as Constraint Architecture: Virial Equilibrium, Tidal Void, and the Prohibition-Ritual Pair at Planetary Scale",
+      "doi": "https://doi.org/10.5281/zenodo.18822546",
+      "url": "https://doi.org/10.5281/zenodo.18822546",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual"
+      }
+    },
+    "doi:10.1088/0004-637x/704/2/1341": {
+      "work_key": "doi:10.1088/0004-637x/704/2/1341",
+      "title": "MASSIVE SATELLITES OF CLOSE-IN GAS GIANT EXOPLANETS",
+      "doi": "https://doi.org/10.1088/0004-637x/704/2/1341",
+      "url": "https://doi.org/10.1088/0004-637x/704/2/1341",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "irrelevant"
+      }
+    },
+    "url:nssa.com.au/ocs/viewabstract.php?id=125&cf=7": {
+      "work_key": "url:nssa.com.au/ocs/viewabstract.php?id=125&cf=7",
+      "title": "Why on Earth Are We Going Back to the Moon: Scientific and Cultural Rationales?",
+      "doi": "",
+      "url": "http://www.nssa.com.au/ocs/viewabstract.php?id=125&cf=7",
+      "beat_ids": [
+        "beat_10",
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual",
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.1080/17538947.2017.1356879": {
+      "work_key": "doi:10.1080/17538947.2017.1356879",
+      "title": "Moon-based Earth observation: scientific concept and potential applications",
+      "doi": "https://doi.org/10.1080/17538947.2017.1356879",
+      "url": "https://doi.org/10.1080/17538947.2017.1356879",
+      "beat_ids": [
+        "beat_10",
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual",
+        "beat_11": "contextual"
+      }
+    },
+    "url:philpapers.org/rec/yanncs": {
+      "work_key": "url:philpapers.org/rec/yanncs",
+      "title": "Natural Civilization: Scientific-Philosophical Analysis of the Dao–Sun–Earth–Moon System",
+      "doi": "",
+      "url": "https://philpapers.org/rec/YANNCS",
+      "beat_ids": [
+        "beat_10",
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual",
+        "beat_11": "direct_candidate"
+      }
+    },
+    "doi:10.1142/s021827180901500x": {
+      "work_key": "doi:10.1142/s021827180901500x",
+      "title": "LUNAR LASER RANGING TESTS OF THE EQUIVALENCE PRINCIPLE WITH THE EARTH AND MOON",
+      "doi": "https://doi.org/10.1142/s021827180901500x",
+      "url": "https://doi.org/10.1142/s021827180901500x",
+      "beat_ids": [
+        "beat_10",
+        "beat_11",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual",
+        "beat_11": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "url:hdl.handle.net/1885/30332": {
+      "work_key": "url:hdl.handle.net/1885/30332",
+      "title": "Return to the Moon: Scientific and Cultural Rationales",
+      "doi": "",
+      "url": "http://hdl.handle.net/1885/30332",
+      "beat_ids": [
+        "beat_10",
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual",
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.3390/resources6030040": {
+      "work_key": "doi:10.3390/resources6030040",
+      "title": "Sources of Extraterrestrial Rare Earth Elements: To the Moon and Beyond",
+      "doi": "https://doi.org/10.3390/resources6030040",
+      "url": "https://doi.org/10.3390/resources6030040",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual"
+      }
+    },
+    "url:hdl.handle.net/2060/19680013800": {
+      "work_key": "url:hdl.handle.net/2060/19680013800",
+      "title": "Periodic orbits in the restricted three-body problem with earth-moon masses",
+      "doi": "",
+      "url": "http://hdl.handle.net/2060/19680013800",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual"
+      }
+    },
+    "url:hdl.handle.net/20.500.11753/1734": {
+      "work_key": "url:hdl.handle.net/20.500.11753/1734",
+      "title": "Sample Return from the Earth’s Moon",
+      "doi": "",
+      "url": "https://hdl.handle.net/20.500.11753/1734",
+      "beat_ids": [
+        "beat_10",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1007/s11214-025-01260-9": {
+      "work_key": "doi:10.1007/s11214-025-01260-9",
+      "title": "Lava Tubes on Earth, the Moon, and Mars: Detection, Evolution, and Exploration Potential",
+      "doi": "https://doi.org/10.1007/s11214-025-01260-9",
+      "url": "https://doi.org/10.1007/s11214-025-01260-9",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual"
+      }
+    },
+    "doi:10.3847/25c2cfeb.200ff1a8": {
+      "work_key": "doi:10.3847/25c2cfeb.200ff1a8",
+      "title": "Long-Term Commitment to Explore and Sustain our Earth-Moon Environment",
+      "doi": "https://doi.org/10.3847/25c2cfeb.200ff1a8",
+      "url": "https://doi.org/10.3847/25c2cfeb.200ff1a8",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual"
+      }
+    },
+    "doi:10.1016/j.earscirev.2020.103288": {
+      "work_key": "doi:10.1016/j.earscirev.2020.103288",
+      "title": "Lava tubes on Earth, Moon and Mars: A review on their size and morphology revealed by comparative planetology",
+      "doi": "https://doi.org/10.1016/j.earscirev.2020.103288",
+      "url": "https://doi.org/10.1016/j.earscirev.2020.103288",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual"
+      }
+    },
+    "url:philpapers.org/rec/yandit-3": {
+      "work_key": "url:philpapers.org/rec/yandit-3",
+      "title": "Dao Is the Milky Way — The Sun, the Earth, the Moon, and the Natural Control System",
+      "doi": "",
+      "url": "https://philpapers.org/rec/YANDIT-3",
+      "beat_ids": [
+        "beat_10",
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual",
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.3390/rs12172848": {
+      "work_key": "doi:10.3390/rs12172848",
+      "title": "Spatio-Temporal Characteristics for Moon-Based Earth Observations",
+      "doi": "https://doi.org/10.3390/rs12172848",
+      "url": "https://doi.org/10.3390/rs12172848",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual"
+      }
+    },
+    "doi:10.2514/1.a33235": {
+      "work_key": "doi:10.2514/1.a33235",
+      "title": "Generalized Multicommodity Network Flow Model for the Earth–Moon–Mars Logistics System",
+      "doi": "https://doi.org/10.2514/1.a33235",
+      "url": "https://doi.org/10.2514/1.a33235",
+      "beat_ids": [
+        "beat_10",
+        "beat_11",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual",
+        "beat_11": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1016/j.asr.2022.08.035": {
+      "work_key": "doi:10.1016/j.asr.2022.08.035",
+      "title": "Optimal transfers from Moon to L2 halo orbit of the Earth-Moon system",
+      "doi": "https://doi.org/10.1016/j.asr.2022.08.035",
+      "url": "https://doi.org/10.1016/j.asr.2022.08.035",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual"
+      }
+    },
+    "doi:10.32604/cmes.2022.022585": {
+      "work_key": "doi:10.32604/cmes.2022.022585",
+      "title": "Overview of Earth-Moon Transfer Trajectory Modeling and Design",
+      "doi": "https://doi.org/10.32604/cmes.2022.022585",
+      "url": "https://doi.org/10.32604/cmes.2022.022585",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual"
+      }
+    },
+    "doi:10.53846/goediss-9028": {
+      "work_key": "doi:10.53846/goediss-9028",
+      "title": "Triple oxygen isotope study on the Earth-Moon system",
+      "doi": "https://doi.org/10.53846/goediss-9028",
+      "url": "https://doi.org/10.53846/goediss-9028",
+      "beat_ids": [
+        "beat_10",
+        "beat_11",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual",
+        "beat_11": "direct_candidate",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1016/j.icarus.2010.02.015": {
+      "work_key": "doi:10.1016/j.icarus.2010.02.015",
+      "title": "Long-term degradation of optical devices on the Moon",
+      "doi": "https://doi.org/10.1016/j.icarus.2010.02.015",
+      "url": "https://doi.org/10.1016/j.icarus.2010.02.015",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual"
+      }
+    },
+    "doi:10.17265/2159-5313/2022.12.001": {
+      "work_key": "doi:10.17265/2159-5313/2022.12.001",
+      "title": "Effect of the Earth Movement on the Measured Moon Trajectory",
+      "doi": "https://doi.org/10.17265/2159-5313/2022.12.001",
+      "url": "http://dx.doi.org/10.17265/2159-5313/2022.12.001",
+      "beat_ids": [
+        "beat_10"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual"
+      }
+    },
+    "doi:10.1016/j.pss.2012.06.002": {
+      "work_key": "doi:10.1016/j.pss.2012.06.002",
+      "title": "Back to the Moon: The scientific rationale for resuming lunar surface exploration",
+      "doi": "https://doi.org/10.1016/j.pss.2012.06.002",
+      "url": "https://doi.org/10.1016/j.pss.2012.06.002",
+      "beat_ids": [
+        "beat_10",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_10": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.13187/rjar.2022.1.32": {
+      "work_key": "doi:10.13187/rjar.2022.1.32",
+      "title": "Study of the \"Earth-Moon\" System",
+      "doi": "https://doi.org/10.13187/rjar.2022.1.32",
+      "url": "https://doi.org/10.13187/rjar.2022.1.32",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "direct_candidate"
+      }
+    },
+    "doi:10.34133/space.0094": {
+      "work_key": "doi:10.34133/space.0094",
+      "title": "Key Questions of Earth Wind–Moon Interaction",
+      "doi": "https://doi.org/10.34133/space.0094",
+      "url": "https://doi.org/10.34133/space.0094",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "direct_candidate"
+      }
+    },
+    "doi:10.5802/msia.5": {
+      "work_key": "doi:10.5802/msia.5",
+      "title": "Eight-shaped Lissajous orbits in the Earth-Moon system",
+      "doi": "https://doi.org/10.5802/msia.5",
+      "url": "https://doi.org/10.5802/msia.5",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "direct_candidate"
+      }
+    },
+    "doi:10.1103/revmodphys.70.589": {
+      "work_key": "doi:10.1103/revmodphys.70.589",
+      "title": "Moon-Earth-Sun: The oldest three-body problem",
+      "doi": "https://doi.org/10.1103/revmodphys.70.589",
+      "url": "https://doi.org/10.1103/revmodphys.70.589",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.1017/cbo9780511980374.013": {
+      "work_key": "doi:10.1017/cbo9780511980374.013",
+      "title": "The Moon: a looking glass to mirror the ancient Earth",
+      "doi": "https://doi.org/10.1017/cbo9780511980374.013",
+      "url": "https://doi.org/10.1017/cbo9780511980374.013",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "direct_candidate"
+      }
+    },
+    "doi:10.7910/dvn/3pvs1e": {
+      "work_key": "doi:10.7910/dvn/3pvs1e",
+      "title": "A Kinematic Turning-Point Result for the Earth–Moon System: An Independent Technical Contribution Supporting Ian Beardsley’s Earth–Moon Resonance Study",
+      "doi": "https://doi.org/10.7910/dvn/3pvs1e",
+      "url": "https://doi.org/10.7910/dvn/3pvs1e",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "direct_candidate"
+      }
+    },
+    "url:digitalcommons.cedarville.edu/cgi/viewcontent.cgi?article=1433&context=icc_proceedings": {
+      "work_key": "url:digitalcommons.cedarville.edu/cgi/viewcontent.cgi?article=1433&context=icc_proceedings",
+      "title": "The Earth-Moon System",
+      "doi": "",
+      "url": "https://digitalcommons.cedarville.edu/cgi/viewcontent.cgi?article=1433&context=icc_proceedings",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "direct_candidate"
+      }
+    },
+    "doi:10.1051/shsconf/20162601116": {
+      "work_key": "doi:10.1051/shsconf/20162601116",
+      "title": "Three in one: The model of Sun–Earth–Moon",
+      "doi": "https://doi.org/10.1051/shsconf/20162601116",
+      "url": "https://doi.org/10.1051/shsconf/20162601116",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "direct_candidate"
+      }
+    },
+    "doi:10.1080/10288457.2011.10740709": {
+      "work_key": "doi:10.1080/10288457.2011.10740709",
+      "title": "South African primary school teachers' scientific and indigenous conceptions of the Earth-Moon-Sun system",
+      "doi": "https://doi.org/10.1080/10288457.2011.10740709",
+      "url": "https://doi.org/10.1080/10288457.2011.10740709",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.1109/jstars.2020.2996613": {
+      "work_key": "doi:10.1109/jstars.2020.2996613",
+      "title": "Geometry Numerical Simulation and Analysis for Moon-Based Earth Observation",
+      "doi": "https://doi.org/10.1109/jstars.2020.2996613",
+      "url": "https://doi.org/10.1109/jstars.2020.2996613",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.1109/igarss.2018.8519583": {
+      "work_key": "doi:10.1109/igarss.2018.8519583",
+      "title": "The Geometry Numerical Simulation and Analysis for Moon-Based Earth Observation",
+      "doi": "https://doi.org/10.1109/igarss.2018.8519583",
+      "url": "https://doi.org/10.1109/igarss.2018.8519583",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.13189/ujer.2017.051404": {
+      "work_key": "doi:10.13189/ujer.2017.051404",
+      "title": "7th Class Students' Opinions on Sun, Earth and Moon System",
+      "doi": "https://doi.org/10.13189/ujer.2017.051404",
+      "url": "https://doi.org/10.13189/ujer.2017.051404",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.1007/978-981-13-8031-0": {
+      "work_key": "doi:10.1007/978-981-13-8031-0",
+      "title": "Scientific Satellite and Moon-Based Earth Observation for Global Change",
+      "doi": "https://doi.org/10.1007/978-981-13-8031-0",
+      "url": "https://doi.org/10.1007/978-981-13-8031-0",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.1038/scientificamerican08201892-112a": {
+      "work_key": "doi:10.1038/scientificamerican08201892-112a",
+      "title": "The Earth and the Inner Moon of Mars",
+      "doi": "https://doi.org/10.1038/scientificamerican08201892-112a",
+      "url": "https://doi.org/10.1038/scientificamerican08201892-112a",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "contextual"
+      }
+    },
+    "url:hdl.handle.net/2142/17930": {
+      "work_key": "url:hdl.handle.net/2142/17930",
+      "title": "A cross cultural investigation of children's conceptions about the earth, the sun, and the moon: Greek and American data",
+      "doi": "",
+      "url": "https://hdl.handle.net/2142/17930",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.1093/astrogeo/atv199": {
+      "work_key": "doi:10.1093/astrogeo/atv199",
+      "title": "Exploring the Moon on Earth",
+      "doi": "https://doi.org/10.1093/astrogeo/atv199",
+      "url": "https://doi.org/10.1093/astrogeo/atv199",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.3934/dcds.2006.14.261": {
+      "work_key": "doi:10.3934/dcds.2006.14.261",
+      "title": "Homoclinic and heteroclinic transfer trajectories between planar Lyapunov orbits in the sun-earth and earth-moon systems",
+      "doi": "https://doi.org/10.3934/dcds.2006.14.261",
+      "url": "https://doi.org/10.3934/dcds.2006.14.261",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "direct_candidate"
+      }
+    },
+    "doi:10.1109/eei63073.2024.10696086": {
+      "work_key": "doi:10.1109/eei63073.2024.10696086",
+      "title": "Research on Mission Reliability Analysis Methods for Earth-Moon Space Measurement and Control Systems",
+      "doi": "https://doi.org/10.1109/eei63073.2024.10696086",
+      "url": "https://doi.org/10.1109/eei63073.2024.10696086",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "contextual"
+      }
+    },
+    "url:hdl.handle.net/11311/1055454": {
+      "work_key": "url:hdl.handle.net/11311/1055454",
+      "title": "LUMIO: a Cubesat at Earth-Moon L2",
+      "doi": "",
+      "url": "http://hdl.handle.net/11311/1055454",
+      "beat_ids": [
+        "beat_11",
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_11": "contextual",
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1080/17538947.2025.2586902": {
+      "work_key": "doi:10.1080/17538947.2025.2586902",
+      "title": "Multi-angle characteristics of a Moon-based platform for Earth observation",
+      "doi": "https://doi.org/10.1080/17538947.2025.2586902",
+      "url": "https://doi.org/10.1080/17538947.2025.2586902",
+      "beat_ids": [
+        "beat_11"
+      ],
+      "classification_by_beat": {
+        "beat_11": "contextual"
+      }
+    },
+    "doi:10.1002/jgre.20045": {
+      "work_key": "doi:10.1002/jgre.20045",
+      "title": "Normal faulting origin for the Cordillera and Outer Rook Rings of Orientale Basin, the Moon",
+      "doi": "https://doi.org/10.1002/jgre.20045",
+      "url": "https://doi.org/10.1002/jgre.20045",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "url:pubmed.ncbi.nlm.nih.gov/25114319": {
+      "work_key": "url:pubmed.ncbi.nlm.nih.gov/25114319",
+      "title": "The origin of the Moon. Preface.",
+      "doi": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25114319",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.31223/x5s733": {
+      "work_key": "doi:10.31223/x5s733",
+      "title": "Biogenic origins and moon",
+      "doi": "https://doi.org/10.31223/x5s733",
+      "url": "https://doi.org/10.31223/x5s733",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.3133/pp599e": {
+      "work_key": "doi:10.3133/pp599e",
+      "title": "A photoelectric-photographic study of the normal albedo of the Moon, accompanied by an Albedo map of the Moon",
+      "doi": "https://doi.org/10.3133/pp599e",
+      "url": "https://doi.org/10.3133/pp599e",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1111/j.1945-5100.1999.tb01726.x": {
+      "work_key": "doi:10.1111/j.1945-5100.1999.tb01726.x",
+      "title": "“Origin of the Earth and Moon” Monterey, California 1998 December 1–3",
+      "doi": "https://doi.org/10.1111/j.1945-5100.1999.tb01726.x",
+      "url": "https://doi.org/10.1111/j.1945-5100.1999.tb01726.x",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1029/1999je001129": {
+      "work_key": "doi:10.1029/1999je001129",
+      "title": "Polar hydrogen deposits on the Moon",
+      "doi": "https://doi.org/10.1029/1999je001129",
+      "url": "https://doi.org/10.1029/1999je001129",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1016/j.pepi.2011.06.015": {
+      "work_key": "doi:10.1016/j.pepi.2011.06.015",
+      "title": "Very preliminary reference Moon model",
+      "doi": "https://doi.org/10.1016/j.pepi.2011.06.015",
+      "url": "https://doi.org/10.1016/j.pepi.2011.06.015",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1029/96je02940": {
+      "work_key": "doi:10.1029/96je02940",
+      "title": "Topography of the Moon from the Clementine lidar",
+      "doi": "https://doi.org/10.1029/96je02940",
+      "url": "https://doi.org/10.1029/96je02940",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1093/gji/62.3.729": {
+      "work_key": "doi:10.1093/gji/62.3.729",
+      "title": "Origin of the Earth and Moon A. E. Ringwood, Springer-Verlag pp. 295, 12.25",
+      "doi": "https://doi.org/10.1093/gji/62.3.729",
+      "url": "https://doi.org/10.1093/gji/62.3.729",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.3389/fspas.2018.00045": {
+      "work_key": "doi:10.3389/fspas.2018.00045",
+      "title": "Rendezvous Strategies in the Vicinity of Earth-Moon Lagrangian Points",
+      "doi": "https://doi.org/10.3389/fspas.2018.00045",
+      "url": "https://doi.org/10.3389/fspas.2018.00045",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.1103/physrevd.53.4177": {
+      "work_key": "doi:10.1103/physrevd.53.4177",
+      "title": "Equivalence principle and the Moon",
+      "doi": "https://doi.org/10.1103/physrevd.53.4177",
+      "url": "https://doi.org/10.1103/physrevd.53.4177",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "url:hdl.handle.net/1721.1/16053": {
+      "work_key": "url:hdl.handle.net/1721.1/16053",
+      "title": "The rotation of the moon",
+      "doi": "",
+      "url": "http://hdl.handle.net/1721.1/16053",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.5281/zenodo.19212054": {
+      "work_key": "doi:10.5281/zenodo.19212054",
+      "title": "Past. Present and Future of Earth and Moon",
+      "doi": "https://doi.org/10.5281/zenodo.19212054",
+      "url": "https://doi.org/10.5281/zenodo.19212054",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "url:hdl.handle.net/1721.1/39606": {
+      "work_key": "url:hdl.handle.net/1721.1/39606",
+      "title": "The orbit of the moon.",
+      "doi": "",
+      "url": "http://hdl.handle.net/1721.1/39606",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    },
+    "doi:10.48550/arxiv.2108.03522": {
+      "work_key": "doi:10.48550/arxiv.2108.03522",
+      "title": "Space-based weather observatory at Earth-Moon Lagrange point L1 to monitor earth's magnetotail effects on the Moon",
+      "doi": "https://doi.org/10.48550/arxiv.2108.03522",
+      "url": "http://arxiv.org/abs/2108.03522",
+      "beat_ids": [
+        "beat_12"
+      ],
+      "classification_by_beat": {
+        "beat_12": "contextual"
+      }
+    }
+  },
+  "beat_results": [
+    {
+      "beat_id": "beat_01",
+      "title": "The Silent Companion",
+      "direct_candidates": 20,
+      "contextual": 23,
+      "supplementary": 1,
+      "rejected": 2,
+      "status": "evidence_collected"
+    },
+    {
+      "beat_id": "beat_02",
+      "title": "A Cosmic Enigma",
+      "direct_candidates": 9,
+      "contextual": 33,
+      "supplementary": 1,
+      "rejected": 2,
+      "status": "evidence_collected"
+    },
+    {
+      "beat_id": "beat_03",
+      "title": "The Hypothesis Emerges",
+      "direct_candidates": 36,
+      "contextual": 19,
+      "supplementary": 0,
+      "rejected": 4,
+      "status": "evidence_collected"
+    },
+    {
+      "beat_id": "beat_04",
+      "title": "The Impactor's Approach",
+      "direct_candidates": 22,
+      "contextual": 24,
+      "supplementary": 0,
+      "rejected": 4,
+      "status": "evidence_collected"
+    },
+    {
+      "beat_id": "beat_05",
+      "title": "The Cataclysmic Strike",
+      "direct_candidates": 24,
+      "contextual": 32,
+      "supplementary": 0,
+      "rejected": 5,
+      "status": "evidence_collected"
+    },
+    {
+      "beat_id": "beat_06",
+      "title": "Ejecta and Orbital Ring",
+      "direct_candidates": 19,
+      "contextual": 30,
+      "supplementary": 0,
+      "rejected": 3,
+      "status": "evidence_collected"
+    },
+    {
+      "beat_id": "beat_07",
+      "title": "Accretion and Formation",
+      "direct_candidates": 18,
+      "contextual": 36,
+      "supplementary": 1,
+      "rejected": 0,
+      "status": "evidence_collected"
+    },
+    {
+      "beat_id": "beat_08",
+      "title": "A New System Stabilized",
+      "direct_candidates": 5,
+      "contextual": 39,
+      "supplementary": 1,
+      "rejected": 2,
+      "status": "evidence_collected"
+    },
+    {
+      "beat_id": "beat_09",
+      "title": "The Evidence Trail",
+      "direct_candidates": 11,
+      "contextual": 33,
+      "supplementary": 0,
+      "rejected": 4,
+      "status": "evidence_collected"
+    },
+    {
+      "beat_id": "beat_10",
+      "title": "Shared Origins",
+      "direct_candidates": 7,
+      "contextual": 30,
+      "supplementary": 0,
+      "rejected": 1,
+      "status": "evidence_collected"
+    },
+    {
+      "beat_id": "beat_11",
+      "title": "Cosmic Power and Precision",
+      "direct_candidates": 17,
+      "contextual": 24,
+      "supplementary": 0,
+      "rejected": 0,
+      "status": "evidence_collected"
+    },
+    {
+      "beat_id": "beat_12",
+      "title": "The Enduring Mystery Solved",
+      "direct_candidates": 0,
+      "contextual": 40,
+      "supplementary": 0,
+      "rejected": 0,
+      "status": "insufficient_evidence"
+    }
+  ],
+  "scientific_claims_approved": false,
+  "script_lock_authorized": false,
+  "created_at_utc": "2026-12-03T17:43:07.798615+00:00"
+}
