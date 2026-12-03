@@ -1,0 +1,79 @@
+{
+  "schema_version": "ude.stage_test_report.v1",
+  "stage_id": "03_research",
+  "stage_version": "0.1.3",
+  "run_id": "20261203_152858",
+  "test_count": 17,
+  "passed": 17,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "text_normalization",
+      "status": "passed"
+    },
+    {
+      "name": "tokenizer",
+      "status": "passed"
+    },
+    {
+      "name": "relevance_positive",
+      "status": "passed"
+    },
+    {
+      "name": "relevance_negative",
+      "status": "passed"
+    },
+    {
+      "name": "no_description_assumption",
+      "status": "passed"
+    },
+    {
+      "name": "query_uses_project_topic",
+      "status": "passed"
+    },
+    {
+      "name": "recovery_queries_are_distinct",
+      "status": "passed"
+    },
+    {
+      "name": "abstract_reconstruction",
+      "status": "passed"
+    },
+    {
+      "name": "doi_deduplication",
+      "status": "passed"
+    },
+    {
+      "name": "url_canonicalization",
+      "status": "passed"
+    },
+    {
+      "name": "peer_review_not_assumed",
+      "status": "passed"
+    },
+    {
+      "name": "supplementary_not_qualifying",
+      "status": "passed"
+    },
+    {
+      "name": "script_lock_never_authorized",
+      "status": "passed"
+    },
+    {
+      "name": "manifest_sha_format_validation",
+      "status": "passed"
+    },
+    {
+      "name": "manifest_artifact_resolver_fallback",
+      "status": "passed"
+    },
+    {
+      "name": "timeline_contract_rejects_gap",
+      "status": "passed"
+    },
+    {
+      "name": "timeline_contract_accepts_valid_plan",
+      "status": "passed"
+    }
+  ]
+}
