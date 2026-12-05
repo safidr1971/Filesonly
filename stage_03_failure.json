@@ -1,0 +1,68 @@
+{
+  "stage_id": "03_atomic_claims",
+  "stage_version": "0.1.9",
+  "implementation_revision": "coverage-audit-2",
+  "schema_version": "ude.atomic_claims.v1",
+  "run_id": "20261205_211500_963908_189ee5e3",
+  "started_at_utc": "2026-12-05T21:15:00.964101+00:00",
+  "status": "failed",
+  "execution_status": "failed",
+  "structural_validation_status": "pending",
+  "evidence_sufficiency_status": "not_applicable",
+  "human_approval_status": "not_requested",
+  "current_operation": "model_extraction",
+  "last_completed_operation": "discover_and_verify_stage_02",
+  "scope": {
+    "research_performed": false,
+    "evidence_extracted": false,
+    "claims_approved": false
+  },
+  "completed_at_utc": "2026-12-05T21:16:28.026866+00:00",
+  "error": "ValueError: non_factual_framing[1] text is not an exact contiguous substring of its beat's allowed text.",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/ipykernel_50/2575365508.py\", line 1794, in main\n    validate_claim_payload(payload, plan)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/tmp/ipykernel_50/2575365508.py\", line 600, in validate_claim_payload\n    validate_assertion_structure(source_text, claim[\"subject\"], claim[\"predicate\"], f\"Claim {idx}\")\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/ipykernel_50/2575365508.py\", line 219, in validate_assertion_structure\n    require(has_finite_predicate(predicate),\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            f\"{claim_label} predicate has no recognized finite verb; noun phrases and bare participles are not claims.\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/ipykernel_50/2575365508.py\", line 47, in require\n    raise ValueError(message)\nValueError: Claim 2 predicate has no recognized finite verb; noun phrases and bare participles are not claims.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/ipykernel_50/2575365508.py\", line 1813, in main\n    validate_claim_payload(payload, plan)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/tmp/ipykernel_50/2575365508.py\", line 621, in validate_claim_payload\n    require(classification_source in beat_source_text(beats[item[\"beat_index\"]]),\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            f\"{key}[{idx}] text is not an exact contiguous substring of its beat's allowed text.\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/ipykernel_50/2575365508.py\", line 47, in require\n    raise ValueError(message)\nValueError: non_factual_framing[1] text is not an exact contiguous substring of its beat's allowed text.\n",
+  "model_attempts": [
+    {
+      "attempt": 1,
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_211500_963908_189ee5e3/stage_03_model_response_attempt_1.txt",
+      "response_sha256": "09fbe5e80d5a70abe48f7cb27468326c136bffd9ae94e790eec347aaa5f8c584",
+      "response_chars": 3887,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2320,
+        "generated_tokens": 3524,
+        "response_chars": 3887,
+        "response_sha256": "09fbe5e80d5a70abe48f7cb27468326c136bffd9ae94e790eec347aaa5f8c584"
+      },
+      "validation_status": "failed",
+      "validation_error": "ValueError: Claim 2 predicate has no recognized finite verb; noun phrases and bare participles are not claims."
+    },
+    {
+      "attempt": 2,
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_211500_963908_189ee5e3/stage_03_model_response_attempt_2.txt",
+      "response_sha256": "b2933af23f2598fc533637d5f0a549cda2e243a239ed9c42c266d925e5ae2b1c",
+      "response_chars": 3552,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2432,
+        "generated_tokens": 3263,
+        "response_chars": 3552,
+        "response_sha256": "b2933af23f2598fc533637d5f0a549cda2e243a239ed9c42c266d925e5ae2b1c"
+      },
+      "validation_status": "failed",
+      "validation_error": "ValueError: non_factual_framing[1] text is not an exact contiguous substring of its beat's allowed text."
+    }
+  ],
+  "diagnostic_response_files": [
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_211500_963908_189ee5e3/stage_03_model_response_attempt_1.txt",
+      "sha256": "09fbe5e80d5a70abe48f7cb27468326c136bffd9ae94e790eec347aaa5f8c584",
+      "bytes": 3891
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_211500_963908_189ee5e3/stage_03_model_response_attempt_2.txt",
+      "sha256": "b2933af23f2598fc533637d5f0a549cda2e243a239ed9c42c266d925e5ae2b1c",
+      "bytes": 3556
+    }
+  ],
+  "elapsed_seconds": 87.066
+}
