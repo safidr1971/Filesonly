@@ -1,0 +1,212 @@
+{
+  "schema_version": "ude.story_plan.v1",
+  "stage_id": "02_story_planning",
+  "stage_version": "0.1.5",
+  "status": "passed",
+  "project_id": "how-the-moon-formed-the-giant-impact-theory",
+  "topic": "How the Moon Formed: The Giant Impact Theory",
+  "target_duration_seconds": 120,
+  "target_shot_seconds": 10.0,
+  "language": "English",
+  "planning_decisions": [
+    {
+      "decision": "The narrative will adopt a grand, cosmic scale, emphasizing the immense forces and geological drama of the impact to maintain a cinematic tone.",
+      "basis": "model_proposal",
+      "user_authoritative": false
+    },
+    {
+      "decision": "The scientific explanation will be presented as a compelling hypothesis, focusing on the evidence (like isotopic similarity) rather than presenting it as an absolute, proven fact.",
+      "basis": "model_proposal",
+      "user_authoritative": false
+    },
+    {
+      "decision": "The pacing will be deliberate, allowing time for the visual spectacle of the impact and the subsequent formation of the Moon, fitting the 120-second runtime.",
+      "basis": "model_proposal",
+      "user_authoritative": false
+    }
+  ],
+  "story_arc": {
+    "opening_hook": "A dramatic opening contrasting the serene, distant Moon with the violent, chaotic forces required for its creation.",
+    "central_question": "How did a small, rocky body like Earth manage to generate a massive, stable companion like the Moon?",
+    "progression": "The narrative progresses from the initial conditions of the early solar system to the specific mechanics of the hypothesized collision, detailing the resulting debris and accretion.",
+    "climax": "The moment of impact and the subsequent massive ejection of material, forming the proto-Moon from the resulting debris cloud.",
+    "resolution": "A concluding reflection on the Moon's role in stabilizing Earth's axial tilt and its enduring mystery."
+  },
+  "beats": [
+    {
+      "beat_index": 1,
+      "start_seconds": 0.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 10.0,
+      "title": "The Silent Sentinel",
+      "narrative_role": "Opening Hook/Establishment",
+      "narration_intent": "Establish the Moon's presence and its enduring, mysterious relationship with Earth.",
+      "visual_intent": "Cinematic, wide shot of the Earth and Moon in space. Slow, majestic camera movement.",
+      "transition_to_next": "Transition from the quiet observation of the Moon to the violent, chaotic past.",
+      "continuity_notes": "Establishes the subject (Moon) and the setting (Earth-Moon system)."
+    },
+    {
+      "beat_index": 2,
+      "start_seconds": 10.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 20.0,
+      "title": "A Young Solar System",
+      "narrative_role": "Context Setting",
+      "narration_intent": "Briefly set the scene in the early, volatile period of planetary formation.",
+      "visual_intent": "Time-lapse or simulation of a young, protoplanetary disk, showing forming bodies.",
+      "transition_to_next": "Introduce the concept of a catastrophic event that changed everything.",
+      "continuity_notes": "Shifts focus from the final system to its primordial state."
+    },
+    {
+      "beat_index": 3,
+      "start_seconds": 20.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 30.0,
+      "title": "The Collision Hypothesis",
+      "narrative_role": "Introducing the Theory",
+      "narration_intent": "Introduce the Giant Impact Theory as the leading scientific explanation for the Moon's origin.",
+      "visual_intent": "Diagrammatic representation of two large bodies approaching each other in space.",
+      "transition_to_next": "Zoom in on the mechanics of the impact itself.",
+      "continuity_notes": "Moves from general context to the specific mechanism."
+    },
+    {
+      "beat_index": 4,
+      "start_seconds": 30.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 40.0,
+      "title": "The Impact Event",
+      "narrative_role": "Action/Climax Build-up",
+      "narration_intent": "Describe the immense scale and energy of the hypothesized collision.",
+      "visual_intent": "High-energy simulation of the impact, showing massive shockwaves and planetary deformation.",
+      "transition_to_next": "Show the immediate aftermath: the ejection of material.",
+      "continuity_notes": "Focuses on the kinetic energy transfer and resulting chaos."
+    },
+    {
+      "beat_index": 5,
+      "start_seconds": 40.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 50.0,
+      "title": "The Debris Cloud",
+      "narrative_role": "Process Explanation",
+      "narration_intent": "Explain how the impact vaporized and ejected vast amounts of material into orbit.",
+      "visual_intent": "A massive, swirling cloud of molten, incandescent debris orbiting the Earth.",
+      "transition_to_next": "Focus on the material coalescing into a new body.",
+      "continuity_notes": "Maintains the visual continuity of the ejected material."
+    },
+    {
+      "beat_index": 6,
+      "start_seconds": 50.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 60.0,
+      "title": "Accretion and Formation",
+      "narrative_role": "Mechanism Detail",
+      "narration_intent": "Detail the process of this debris cloud cooling and gravitationally aggregating to form the Moon.",
+      "visual_intent": "Simulation showing the debris cloud slowly clumping and solidifying into a distinct, spherical body.",
+      "transition_to_next": "Introduce the evidence that supports this formation model.",
+      "continuity_notes": "The cloud transitions from diffuse gas/plasma to a solid satellite."
+    },
+    {
+      "beat_index": 7,
+      "start_seconds": 60.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 70.0,
+      "title": "The Isotopic Link",
+      "narrative_role": "Scientific Evidence",
+      "narration_intent": "Introduce the concept of scientific evidence, specifically the similarities in isotopic composition between Earth and Moon.",
+      "visual_intent": "Microscopic or abstract visualization of atomic structures, highlighting shared elemental signatures.",
+      "transition_to_next": "Connect the evidence back to the violent formation process.",
+      "continuity_notes": "Shifts focus from the physical process to the chemical proof."
+    },
+    {
+      "beat_index": 8,
+      "start_seconds": 70.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 80.0,
+      "title": "A Shared Origin",
+      "narrative_role": "Evidence Interpretation",
+      "narration_intent": "Explain how the shared composition supports the idea that the Moon formed from Earth-related material.",
+      "visual_intent": "Side-by-side comparison graphic (stylized) of Earth's and Moon's composition profiles.",
+      "transition_to_next": "Transition to the Moon's current role in the solar system.",
+      "continuity_notes": "Reinforces the conceptual link between the two bodies."
+    },
+    {
+      "beat_index": 9,
+      "start_seconds": 80.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 90.0,
+      "title": "Orbital Dynamics",
+      "narrative_role": "System Stabilization",
+      "narration_intent": "Discuss the Moon's gravitational influence and its role in stabilizing Earth's axial tilt.",
+      "visual_intent": "Animation showing Earth's rotation and the stabilizing effect of the Moon's gravitational pull.",
+      "transition_to_next": "Move from scientific mechanism to the enduring legacy of the event.",
+      "continuity_notes": "Expands the scope from formation to long-term planetary stability."
+    },
+    {
+      "beat_index": 10,
+      "start_seconds": 90.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 100.0,
+      "title": "The Cosmic Legacy",
+      "narrative_role": "Synthesis/Reflection",
+      "narration_intent": "Summarize the theory, framing it as a powerful example of planetary evolution.",
+      "visual_intent": "Return to a wide, beautiful shot of the Earth and Moon, now in their stable orbits.",
+      "transition_to_next": "Final thought/closing statement.",
+      "continuity_notes": "Brings the visual scale back to the majestic, stable state."
+    },
+    {
+      "beat_index": 11,
+      "start_seconds": 100.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 110.0,
+      "title": "A Window to the Past",
+      "narrative_role": "Concluding Thought",
+      "narration_intent": "Offer a final, evocative thought on how the Moon serves as a record of cosmic violence and creation.",
+      "visual_intent": "Slow zoom onto the Moon's surface, emphasizing its ancient, scarred landscape.",
+      "transition_to_next": "Final fade to black/credits.",
+      "continuity_notes": "Provides a reflective, philosophical close."
+    },
+    {
+      "beat_index": 12,
+      "start_seconds": 110.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 120.0,
+      "title": "Enduring Mystery",
+      "narrative_role": "Resolution/Closing",
+      "narration_intent": "A final, powerful statement that leaves the audience with the magnitude of the event and the ongoing nature of scientific inquiry.",
+      "visual_intent": "Final, breathtaking cinematic shot of the Earth and Moon together, slowly fading out.",
+      "transition_to_next": "Closure.",
+      "continuity_notes": "Completes the narrative arc, returning to the initial majestic tone."
+    }
+  ],
+  "factual_content_policy": {
+    "research_performed": false,
+    "claims_approved": false,
+    "research_required_before_script_lock": true,
+    "note": "Story structure only; factual claims must be extracted and researched in later stages."
+  },
+  "unresolved_items": [
+    {
+      "item": "What is the desired level of scientific complexity (e.g., should orbital mechanics be simplified or detailed)?",
+      "handling": "Later stages must define a clear level of simplification for orbital mechanics, ensuring the explanation remains accessible to a general audience without sacrificing scientific integrity."
+    },
+    {
+      "item": "Are there specific expert voices or types of interviews required for the narration?",
+      "handling": "The production team must decide whether the narration should be purely voice-over or incorporate stylized, brief expert commentary, and define the required expertise (e.g., planetary geologist, astrophysicist)."
+    },
+    {
+      "item": "What is the desired emotional arc or narrative hook for the 2-minute runtime?",
+      "handling": "The narrative structure currently leans toward 'Awe and Scientific Wonder.' This should be confirmed or adjusted to meet the specific emotional goals of the project."
+    }
+  ],
+  "provenance": {
+    "input_stage_id": "01_understand_request",
+    "input_stage_version": "0.1.1",
+    "input_project_brief_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_01/20261205_130118_538627_66768397/01_project_brief.json",
+    "input_project_brief_sha256": "5bbff074e531a58f7e58cbffb21d5fc9a4e82c25fb52ae5b97f04ebd444fb908",
+    "input_project_id": "how-the-moon-formed-the-giant-impact-theory",
+    "model": "gemma4:e4b",
+    "ollama_version": "0.40.21",
+    "model_response_sha256": "278123d3ae488de8972e3b4d4b7b8aae0cf94f51afb42c83c27e8b48a36cad73"
+  },
+  "created_at_utc": "2026-12-05T13:02:39.880593+00:00"
+}
