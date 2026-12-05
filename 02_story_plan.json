@@ -1,0 +1,212 @@
+{
+  "schema_version": "ude.story_plan.v1",
+  "stage_id": "02_story_planning",
+  "stage_version": "0.1.5",
+  "status": "passed",
+  "project_id": "how-the-moon-formed-the-giant-impact-theory",
+  "topic": "How the Moon Formed: The Giant Impact Theory",
+  "target_duration_seconds": 120,
+  "target_shot_seconds": 10.0,
+  "language": "English",
+  "planning_decisions": [
+    {
+      "decision": "The narrative will adopt a dramatic, awe-inspiring tone, framing the formation of the Moon not just as a scientific event, but as a cosmic collision of immense scale.",
+      "basis": "model_proposal",
+      "user_authoritative": false
+    },
+    {
+      "decision": "Scientific complexity will be maintained at a high level of accessibility, focusing on the 'what' and 'why' of the theory rather than complex mathematical modeling of orbital mechanics.",
+      "basis": "model_proposal",
+      "user_authoritative": false
+    },
+    {
+      "decision": "The emotional arc will move from mystery (the Moon's origin) to dramatic conflict (the impact) to intellectual satisfaction (the evidence).",
+      "basis": "model_proposal",
+      "user_authoritative": false
+    }
+  ],
+  "story_arc": {
+    "opening_hook": "The Moon: a silent, enigmatic companion whose origin remains one of the universe's greatest mysteries.",
+    "central_question": "How did a massive, stable satellite form from the debris of a catastrophic planetary collision?",
+    "progression": "The narrative progresses from the initial state of the early Earth to the dramatic impact event, the subsequent formation of a massive ring of debris, and the accretion of that debris into a new satellite.",
+    "climax": "The moment of the Giant Impact itself—the violent collision that reshaped the Earth and launched the material that would become the Moon.",
+    "resolution": "The theory's validation through scientific evidence, demonstrating the profound link between the Earth and Moon's chemical composition."
+  },
+  "beats": [
+    {
+      "beat_index": 1,
+      "start_seconds": 0.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 10.0,
+      "title": "The Silent Sentinel",
+      "narrative_role": "Opening Hook/Establishment",
+      "narration_intent": "Introduce the Moon as a constant, beautiful, yet fundamentally mysterious object, setting the stage for the inquiry.",
+      "visual_intent": "Cinematic, sweeping shots of the Moon against the night sky, transitioning to detailed, high-resolution imagery of its surface.",
+      "transition_to_next": "Shift from the Moon's current state to the chaotic, early history of the solar system.",
+      "continuity_notes": "Establish the visual contrast between the serene present and the violent past."
+    },
+    {
+      "beat_index": 2,
+      "start_seconds": 10.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 20.0,
+      "title": "A Young Earth",
+      "narrative_role": "Context Setting",
+      "narration_intent": "Describe the early Earth—a volatile, molten, and rapidly forming planet—to establish the environment for the collision.",
+      "visual_intent": "Simulations of a young, fiery, molten Earth, showing early planetary formation processes.",
+      "transition_to_next": "Introduce the potential impactor, building tension.",
+      "continuity_notes": "Maintain a sense of immense scale and geological violence."
+    },
+    {
+      "beat_index": 3,
+      "start_seconds": 20.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 30.0,
+      "title": "The Cosmic Visitor",
+      "narrative_role": "Inciting Incident",
+      "narration_intent": "Introduce the hypothetical impactor—a large, rogue body—and describe its trajectory toward the nascent Earth.",
+      "visual_intent": "A large, distinct celestial body approaching the Earth from deep space, rendered with dramatic speed and scale.",
+      "transition_to_next": "The moment of impact, the narrative climax.",
+      "continuity_notes": "Focus on the inevitability of the collision."
+    },
+    {
+      "beat_index": 4,
+      "start_seconds": 30.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 40.0,
+      "title": "The Giant Collision",
+      "narrative_role": "Climax (Action)",
+      "narration_intent": "Describe the catastrophic impact event itself—the immense energy release, the vaporization, and the massive ejection of material.",
+      "visual_intent": "A highly dramatic, high-energy simulation of the impact, showing massive shockwaves and planetary disruption.",
+      "transition_to_next": "The immediate aftermath: the formation of the debris disk.",
+      "continuity_notes": "The visual intensity must peak here, conveying overwhelming power."
+    },
+    {
+      "beat_index": 5,
+      "start_seconds": 40.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 50.0,
+      "title": "The Debris Ring",
+      "narrative_role": "Progression (Mechanism)",
+      "narration_intent": "Explain the immediate aftermath: the formation of a vast, orbiting ring of superheated, ejected material surrounding the Earth.",
+      "visual_intent": "A visualization of the Earth surrounded by a massive, glowing, rapidly spinning ring of planetary debris.",
+      "transition_to_next": "The process of accretion—how the debris gathers.",
+      "continuity_notes": "Shift the focus from destruction to creation."
+    },
+    {
+      "beat_index": 6,
+      "start_seconds": 50.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 60.0,
+      "title": "Accretion and Growth",
+      "narrative_role": "Progression (Formation)",
+      "narration_intent": "Detail the process of accretion—how gravity pulls the fine dust and rock fragments together to form a cohesive, solid body.",
+      "visual_intent": "Micro-level simulation showing particles colliding and merging under gravitational influence, gradually forming a sphere.",
+      "transition_to_next": "The final separation and stabilization of the Moon.",
+      "continuity_notes": "The visual pace should slow down here, emphasizing the slow, powerful force of gravity."
+    },
+    {
+      "beat_index": 7,
+      "start_seconds": 60.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 70.0,
+      "title": "The New Satellite",
+      "narrative_role": "Resolution (Outcome)",
+      "narration_intent": "Show the newly formed Moon stabilizing in orbit, completing the formation process and establishing the Earth-Moon system.",
+      "visual_intent": "The newly formed Moon separating from the debris field and settling into its current, stable orbital path relative to Earth.",
+      "transition_to_next": "Transition from the physical formation to the scientific validation.",
+      "continuity_notes": "Return to a sense of cosmic order after the chaos."
+    },
+    {
+      "beat_index": 8,
+      "start_seconds": 70.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 80.0,
+      "title": "The Evidence of Similarity",
+      "narrative_role": "Validation (Scientific Proof)",
+      "narration_intent": "Introduce the key scientific evidence—the remarkable isotopic similarities between lunar and terrestrial rocks.",
+      "visual_intent": "Visual representation of rock samples (Earth and Moon) side-by-side, overlaid with abstract data graphics illustrating chemical/isotopic matching.",
+      "transition_to_next": "Explain what this similarity implies about the formation process.",
+      "continuity_notes": "Shift the tone from dramatic action to rigorous scientific analysis."
+    },
+    {
+      "beat_index": 9,
+      "start_seconds": 80.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 90.0,
+      "title": "A Shared Origin",
+      "narrative_role": "Interpretation",
+      "narration_intent": "Explain that the shared composition strongly supports the idea that the Moon formed from material ejected from the Earth itself.",
+      "visual_intent": "Animated graphic showing material being ejected from the Earth and then re-forming into the Moon, linking the two bodies chemically.",
+      "transition_to_next": "A broader look at the implications of this theory.",
+      "continuity_notes": "Reinforce the concept of a single, violent origin point."
+    },
+    {
+      "beat_index": 10,
+      "start_seconds": 90.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 100.0,
+      "title": "Cosmic Scale",
+      "narrative_role": "Synthesis/Implication",
+      "narration_intent": "Place the event in the grand context of planetary evolution, showing how such massive events shape entire solar systems.",
+      "visual_intent": "Wide-angle view of the entire solar system, with the Earth-Moon system highlighted, emphasizing its place in cosmic history.",
+      "transition_to_next": "Final reflection and conclusion.",
+      "continuity_notes": "Broaden the scope from a single event to universal processes."
+    },
+    {
+      "beat_index": 11,
+      "start_seconds": 100.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 110.0,
+      "title": "The Theory's Legacy",
+      "narrative_role": "Conclusion/Takeaway",
+      "narration_intent": "Summarize the Giant Impact Theory as the leading explanation, acknowledging the power of scientific inquiry.",
+      "visual_intent": "Return to the cinematic, beautiful imagery of the Moon, now viewed with a deeper understanding of its violent past.",
+      "transition_to_next": "Final fade out.",
+      "continuity_notes": "Resolve the initial mystery with a sense of profound scientific understanding."
+    },
+    {
+      "beat_index": 12,
+      "start_seconds": 110.0,
+      "duration_seconds": 10.0,
+      "end_seconds": 120.0,
+      "title": "The Cosmic Dance Continues",
+      "narrative_role": "Final Reflection/Call to Wonder",
+      "narration_intent": "Conclude by emphasizing that while the Giant Impact Theory is the leading model, the universe remains full of profound mysteries, fueling the ongoing quest for knowledge.",
+      "visual_intent": "A slow, majestic zoom out from the Earth-Moon system into the vastness of the Milky Way, emphasizing the scale of cosmic time and space.",
+      "transition_to_next": "Fade to black/End of documentary.",
+      "continuity_notes": "Maintain the grand, awe-inspiring, and reflective tone established in the previous beats. The final image should be one of profound beauty and endless possibility."
+    }
+  ],
+  "factual_content_policy": {
+    "research_performed": false,
+    "claims_approved": false,
+    "research_required_before_script_lock": true,
+    "note": "Story structure only; factual claims must be extracted and researched in later stages."
+  },
+  "unresolved_items": [
+    {
+      "item": "What is the desired level of scientific complexity (e.g., should orbital mechanics be simplified or detailed)?",
+      "handling": "Later stages must decide on the level of simplification for orbital mechanics, prioritizing accessibility for the general audience unless a specific scientific focus is mandated."
+    },
+    {
+      "item": "Are there specific expert voices or types of interviews required for the narration?",
+      "handling": "Later stages must determine if the narration requires voice-over from specific scientific experts or if a purely authoritative, omniscient narrator is sufficient."
+    },
+    {
+      "item": "What is the desired emotional arc or narrative hook for the 2-minute runtime?",
+      "handling": "The current arc is Mystery -> Conflict -> Resolution. This should be confirmed or adjusted based on final creative direction."
+    }
+  ],
+  "provenance": {
+    "input_stage_id": "01_understand_request",
+    "input_stage_version": "0.1.1",
+    "input_project_brief_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_01/20261205_162639_011386_02032df3/01_project_brief.json",
+    "input_project_brief_sha256": "e4b159a530cb9b51a58623f2ede734f7eb77ee5327a364697d9611e2b237be99",
+    "input_project_id": "how-the-moon-formed-the-giant-impact-theory",
+    "model": "gemma4:e4b",
+    "ollama_version": "0.40.21",
+    "model_response_sha256": "f817af58a5db743971109c30778003ad02666cecc2e4387dcb4233a3121b2dd0"
+  },
+  "created_at_utc": "2026-12-05T16:29:58.553673+00:00"
+}
