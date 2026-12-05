@@ -1,0 +1,95 @@
+{
+  "claims": [
+    {
+      "beat_index": 2,
+      "source_span": "the early Earth was a volatile, molten, and rapidly forming planet",
+      "subject": "the early Earth",
+      "predicate": "was a volatile, molten, and rapidly forming planet",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "scientific",
+      "research_priority": "high"
+    },
+    {
+      "beat_index": 3,
+      "source_span": "the impactor is a large, rogue body",
+      "subject": "the impactor",
+      "predicate": "is a large, rogue body",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "scientific",
+      "research_priority": "high"
+    },
+    {
+      "beat_index": 5,
+      "source_span": "a vast, orbiting ring of superheated, ejected material formed surrounding the Earth",
+      "subject": "a vast, orbiting ring of superheated, ejected material",
+      "predicate": "formed surrounding the Earth",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "scientific",
+      "research_priority": "high"
+    },
+    {
+      "beat_index": 7,
+      "source_span": "the newly formed Moon stabilized in orbit",
+      "subject": "the newly formed Moon",
+      "predicate": "stabilized in orbit",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "scientific",
+      "research_priority": "high"
+    },
+    {
+      "beat_index": 8,
+      "source_span": "there are remarkable isotopic similarities between lunar and terrestrial rocks",
+      "subject": "isotopic similarities between lunar and terrestrial rocks",
+      "predicate": "are remarkable",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "scientific",
+      "research_priority": "high"
+    },
+    {
+      "beat_index": 9,
+      "source_span": "the shared composition strongly supports the idea that the Moon formed from material ejected from the Earth itself",
+      "subject": "the shared composition",
+      "predicate": "strongly supports the idea that the Moon formed from material ejected from the Earth itself",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "causal",
+      "research_priority": "high"
+    },
+    {
+      "beat_index": 11,
+      "source_span": "the Giant Impact Theory is the leading explanation",
+      "subject": "the Giant Impact Theory",
+      "predicate": "is the leading explanation",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "scientific",
+      "research_priority": "medium"
+    }
+  ],
+  "non_factual_framing": [
+    {
+      "beat_index": 1,
+      "text": "The Silent Sentinel",
+      "reason": "This beat introduces the Moon as a mysterious object, serving as an opening hook, not stating a verifiable fact."
+    },
+    {
+      "beat_index": 4,
+      "text": "The Giant Collision",
+      "reason": "This beat is an instruction to describe the catastrophic impact event (energy release, vaporization, ejection), rather than stating a specific, atomic factual claim."
+    }
+  ],
+  "questions": [],
+  "unclassified_items": []
+}
