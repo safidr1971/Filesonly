@@ -1,0 +1,134 @@
+{
+  "stage_id": "03_atomic_claims",
+  "stage_version": "0.1.8",
+  "schema_version": "ude.atomic_claims.v1",
+  "run_id": "20261205_174613_905575_763543ac",
+  "started_at_utc": "2026-12-05T17:46:13.905741+00:00",
+  "status": "passed",
+  "execution_status": "passed",
+  "structural_validation_status": "passed",
+  "evidence_sufficiency_status": "not_applicable",
+  "human_approval_status": "not_requested",
+  "current_operation": "completed",
+  "last_completed_operation": "output_verified",
+  "scope": {
+    "research_performed": false,
+    "evidence_extracted": false,
+    "claims_approved": false
+  },
+  "completed_at_utc": "2026-12-05T17:47:30.805664+00:00",
+  "input": {
+    "stage_02_plan_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261205_162910_824299_5cb17cb6/02_story_plan.json",
+    "stage_02_plan_sha256": "17e974ab5e52bf0017f878e0467a05b8a3e43364c00ff05bd3aedb5375282af1",
+    "stage_02_manifest_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261205_162910_824299_5cb17cb6/stage_02_manifest.json",
+    "stage_02_manifest_sha256": "4b016835983d5b9c9572b805e4fdb0cdb4f5d6ca155e429ab42d4c3335736970",
+    "project_id": "how-the-moon-formed-the-giant-impact-theory"
+  },
+  "runtime": {
+    "ollama_version": "0.40.21",
+    "model": "gemma4:e4b",
+    "num_ctx": 16384,
+    "keep_alive": "24h",
+    "resident_models": [
+      "gemma4:e4b"
+    ]
+  },
+  "model_metrics": {
+    "initial_extraction": {
+      "done_reason": "stop",
+      "prompt_tokens": 2246,
+      "generated_tokens": 4461,
+      "response_chars": 4674,
+      "response_sha256": "dac62a3b2e45b6afeff5b8f4f7a482f873e5fe3498d35f5095bc13b2e5bb2386",
+      "attempt_count": 1
+    },
+    "focused_recovery": {
+      "done_reason": "stop",
+      "prompt_tokens": 1134,
+      "generated_tokens": 1802,
+      "response_chars": 2096,
+      "response_sha256": "8776f1f868f2002eb9594b61503222e9312a6bb4246d53dbcc761c2ee00fee70"
+    },
+    "attempt_count": 2,
+    "response_sha256": "dfb488fe0828cf1472c83cbde8fa9e14189dfe789a47c9932dc6b4f84c6a5bdb"
+  },
+  "model_attempts": [
+    {
+      "attempt": 1,
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_174613_905575_763543ac/stage_03_model_response_attempt_1.txt",
+      "response_sha256": "dac62a3b2e45b6afeff5b8f4f7a482f873e5fe3498d35f5095bc13b2e5bb2386",
+      "response_chars": 4674,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2246,
+        "generated_tokens": 4461,
+        "response_chars": 4674,
+        "response_sha256": "dac62a3b2e45b6afeff5b8f4f7a482f873e5fe3498d35f5095bc13b2e5bb2386",
+        "attempt_count": 1
+      },
+      "validation_status": "passed"
+    },
+    {
+      "attempt": "focused_recovery",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_174613_905575_763543ac/stage_03_model_response_recovery.txt",
+      "response_sha256": "8776f1f868f2002eb9594b61503222e9312a6bb4246d53dbcc761c2ee00fee70",
+      "response_chars": 2096,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 1134,
+        "generated_tokens": 1802,
+        "response_chars": 2096,
+        "response_sha256": "8776f1f868f2002eb9594b61503222e9312a6bb4246d53dbcc761c2ee00fee70"
+      },
+      "validation_status": "passed",
+      "rejected_candidates": [],
+      "rejected_candidate_count": 0
+    }
+  ],
+  "outputs": {
+    "atomic_claims": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_174613_905575_763543ac/03_atomic_claims.json",
+    "atomic_claims_sha256": "f7a45adfdae6ce41390bef36b81df7022b2b17c6e04eb2171906874e8e392dd9",
+    "test_report": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_174613_905575_763543ac/stage_03_test_report.json",
+    "test_report_sha256": "532127d26fe84cbe75f19653b49118666c8b33a2791ca4a0c48db5118b3e4e1a"
+  },
+  "artifact_inventory": [
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_174613_905575_763543ac/03_atomic_claims.json",
+      "sha256": "f7a45adfdae6ce41390bef36b81df7022b2b17c6e04eb2171906874e8e392dd9",
+      "bytes": 11904
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_174613_905575_763543ac/stage_03_test_report.json",
+      "sha256": "532127d26fe84cbe75f19653b49118666c8b33a2791ca4a0c48db5118b3e4e1a",
+      "bytes": 4914
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_174613_905575_763543ac/stage_03_model_response_attempt_1.txt",
+      "sha256": "dac62a3b2e45b6afeff5b8f4f7a482f873e5fe3498d35f5095bc13b2e5bb2386",
+      "bytes": 4686
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_174613_905575_763543ac/stage_03_model_response_recovery.txt",
+      "sha256": "8776f1f868f2002eb9594b61503222e9312a6bb4246d53dbcc761c2ee00fee70",
+      "bytes": 2108
+    }
+  ],
+  "validation": {
+    "claim_count": 6,
+    "beat_count": 12,
+    "non_factual_framing_count": 1,
+    "question_count": 0,
+    "unclassified_count": 6,
+    "focused_recovery_beats": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      11
+    ],
+    "focused_recovery_performed": true,
+    "all_claims_unapproved": true,
+    "research_performed": false
+  }
+}

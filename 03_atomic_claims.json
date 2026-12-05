@@ -1,0 +1,307 @@
+{
+  "schema_version": "ude.atomic_claims.v1",
+  "stage_id": "03_atomic_claims",
+  "stage_version": "0.1.8",
+  "status": "passed",
+  "project_id": "how-the-moon-formed-the-giant-impact-theory",
+  "topic": "How the Moon Formed: The Giant Impact Theory",
+  "claims": [
+    {
+      "claim_id": "clm_b10088211d5df3e7",
+      "beat_index": 6,
+      "proposition": "how gravity pulls the fine dust and rock fragments together to form a cohesive, solid body.",
+      "subject": "gravity",
+      "predicate": "pulls the fine dust and rock fragments together to form a cohesive, solid body.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "scientific",
+      "research_priority": "high",
+      "source_text": "how gravity pulls the fine dust and rock fragments together to form a cohesive, solid body.",
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_5463136c1a450525",
+      "beat_index": 7,
+      "proposition": "the newly formed Moon stabilizing in orbit, completing the formation process and establishing the Earth-Moon system.",
+      "subject": "the newly formed Moon",
+      "predicate": "stabilizing in orbit, completing the formation process and establishing the Earth-Moon system.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "scientific",
+      "research_priority": "high",
+      "source_text": "the newly formed Moon stabilizing in orbit, completing the formation process and establishing the Earth-Moon system.",
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_8a3203f409fb6b95",
+      "beat_index": 9,
+      "proposition": "the shared composition strongly supports the idea that the Moon formed from material ejected from the Earth itself.",
+      "subject": "the shared composition",
+      "predicate": "strongly supports the idea that the Moon formed from material ejected from the Earth itself.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "scientific",
+      "research_priority": "high",
+      "source_text": "the shared composition strongly supports the idea that the Moon formed from material ejected from the Earth itself.",
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_b6fc8d6801226c28",
+      "beat_index": 10,
+      "proposition": "how such massive events shape entire solar systems.",
+      "subject": "such massive events",
+      "predicate": "shape entire solar systems.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "scientific",
+      "research_priority": "high",
+      "source_text": "how such massive events shape entire solar systems.",
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_2c790a8e0c2bf431",
+      "beat_index": 12,
+      "proposition": "the Giant Impact Theory is the leading model",
+      "subject": "the Giant Impact Theory",
+      "predicate": "is the leading model",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "scientific",
+      "research_priority": "high",
+      "source_text": "the Giant Impact Theory is the leading model",
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_5f2fa86b98bf9c90",
+      "beat_index": 12,
+      "proposition": "the universe remains full of profound mysteries",
+      "subject": "the universe",
+      "predicate": "remains full of profound mysteries",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "other_factual",
+      "research_priority": "medium",
+      "source_text": "the universe remains full of profound mysteries",
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    }
+  ],
+  "non_factual_framing": [
+    {
+      "beat_index": 1,
+      "text": "The Silent Sentinel",
+      "reason": "The title serves as an opening hook and establishes a mysterious tone, functioning as editorial framing."
+    }
+  ],
+  "questions": [],
+  "unclassified_items": [
+    {
+      "beat_index": 2,
+      "text": "Describe the early Earth—a volatile, molten, and rapidly forming planet—to establish the environment for the collision.",
+      "reason": "The embedded description ('a volatile, molten, and rapidly forming planet') is a noun phrase lacking a finite predicate."
+    },
+    {
+      "beat_index": 3,
+      "text": "Introduce the hypothetical impactor—a large, rogue body—and describe its trajectory toward the nascent Earth.",
+      "reason": "The embedded descriptions ('a large, rogue body,' 'its trajectory toward the nascent Earth') are noun phrases/phrases lacking a finite predicate."
+    },
+    {
+      "beat_index": 4,
+      "text": "Describe the catastrophic impact event itself—the immense energy release, the vaporization, and the massive ejection of material.",
+      "reason": "The embedded list ('the immense energy release, the vaporization, and the massive ejection of material') consists of noun phrases/gerunds, not a complete factual assertion."
+    },
+    {
+      "beat_index": 5,
+      "text": "Explain the immediate aftermath: the formation of a vast, orbiting ring of superheated, ejected material surrounding the Earth.",
+      "reason": "The embedded assertion ('the formation of a vast, orbiting ring...') is a gerund phrase acting as a subject, but lacks a finite predicate."
+    },
+    {
+      "beat_index": 8,
+      "text": "Introduce the key scientific evidence—the remarkable isotopic similarities between lunar and terrestrial rocks.",
+      "reason": "The embedded evidence ('the remarkable isotopic similarities between lunar and terrestrial rocks') is a noun phrase lacking a finite predicate."
+    },
+    {
+      "beat_index": 11,
+      "text": "Summarize the Giant Impact Theory as the leading explanation, acknowledging the power of scientific inquiry.",
+      "reason": "The embedded assertion ('the Giant Impact Theory as the leading explanation') is a noun phrase/appositive phrase lacking a finite predicate."
+    }
+  ],
+  "beat_traceability": [
+    {
+      "beat_index": 1,
+      "title": "The Silent Sentinel",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        0
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 2,
+      "title": "A Young Earth",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        0
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 3,
+      "title": "The Cosmic Visitor",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        1
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 4,
+      "title": "The Giant Collision",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        2
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 5,
+      "title": "The Debris Ring",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        3
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 6,
+      "title": "Accretion and Growth",
+      "candidate_claim_ids": [
+        "clm_b10088211d5df3e7"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 7,
+      "title": "The New Satellite",
+      "candidate_claim_ids": [
+        "clm_5463136c1a450525"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 8,
+      "title": "The Evidence of Similarity",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        4
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 9,
+      "title": "A Shared Origin",
+      "candidate_claim_ids": [
+        "clm_8a3203f409fb6b95"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 10,
+      "title": "Cosmic Scale",
+      "candidate_claim_ids": [
+        "clm_b6fc8d6801226c28"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 11,
+      "title": "The Theory's Legacy",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        5
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 12,
+      "title": "The Cosmic Dance Continues",
+      "candidate_claim_ids": [
+        "clm_2c790a8e0c2bf431",
+        "clm_5f2fa86b98bf9c90"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    }
+  ],
+  "policy": {
+    "research_performed": false,
+    "sources_discovered": false,
+    "evidence_extracted": false,
+    "claims_approved": false,
+    "script_locked": false,
+    "note": "These are candidate propositions extracted from story-plan text, not verified facts."
+  },
+  "provenance": {
+    "input_stage_id": "02_story_planning",
+    "input_stage_version": "0.1.5",
+    "input_story_plan_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261205_162910_824299_5cb17cb6/02_story_plan.json",
+    "input_story_plan_sha256": "17e974ab5e52bf0017f878e0467a05b8a3e43364c00ff05bd3aedb5375282af1",
+    "input_stage_02_manifest_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261205_162910_824299_5cb17cb6/stage_02_manifest.json",
+    "input_stage_02_manifest_sha256": "4b016835983d5b9c9572b805e4fdb0cdb4f5d6ca155e429ab42d4c3335736970",
+    "model": "gemma4:e4b",
+    "ollama_version": "0.40.21",
+    "model_response_sha256": "dfb488fe0828cf1472c83cbde8fa9e14189dfe789a47c9932dc6b4f84c6a5bdb"
+  },
+  "created_at_utc": "2026-12-05T17:47:30.798181+00:00"
+}
