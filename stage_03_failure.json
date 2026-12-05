@@ -1,0 +1,67 @@
+{
+  "stage_id": "03_atomic_claims",
+  "stage_version": "0.1.3",
+  "schema_version": "ude.atomic_claims.v1",
+  "run_id": "20261205_142914_845055_830058d8",
+  "started_at_utc": "2026-12-05T14:29:14.845578+00:00",
+  "status": "failed",
+  "execution_status": "failed",
+  "structural_validation_status": "pending",
+  "evidence_sufficiency_status": "not_applicable",
+  "human_approval_status": "not_requested",
+  "current_operation": "model_extraction",
+  "last_completed_operation": "discover_and_verify_stage_02",
+  "scope": {
+    "research_performed": false,
+    "evidence_extracted": false,
+    "claims_approved": false
+  },
+  "completed_at_utc": "2026-12-05T14:30:49.890740+00:00",
+  "error": "ValueError: Claim 1 proposition must match source_text exactly (case/punctuation-insensitive); paraphrase or added wording rejected.",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/ipykernel_50/1505198456.py\", line 849, in main\n    validate_claim_payload(payload, plan)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/tmp/ipykernel_50/1505198456.py\", line 253, in validate_claim_payload\n    require(norm_prop == normalized_source,\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            f\"Claim {idx} proposition must match source_text exactly (case/punctuation-insensitive); paraphrase or added wording rejected.\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/ipykernel_50/1505198456.py\", line 46, in require\n    raise ValueError(message)\nValueError: Claim 1 proposition must match source_text exactly (case/punctuation-insensitive); paraphrase or added wording rejected.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/ipykernel_50/1505198456.py\", line 867, in main\n    validate_claim_payload(payload, plan)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/tmp/ipykernel_50/1505198456.py\", line 253, in validate_claim_payload\n    require(norm_prop == normalized_source,\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            f\"Claim {idx} proposition must match source_text exactly (case/punctuation-insensitive); paraphrase or added wording rejected.\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/ipykernel_50/1505198456.py\", line 46, in require\n    raise ValueError(message)\nValueError: Claim 1 proposition must match source_text exactly (case/punctuation-insensitive); paraphrase or added wording rejected.\n",
+  "model_attempts": [
+    {
+      "attempt": 1,
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_142914_845055_830058d8/stage_03_model_response_attempt_1.txt",
+      "response_sha256": "a6cfc0e782b937f91278726e14676d4692a3a1d4c424745c40a4774c8c1a8e1a",
+      "response_chars": 5205,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2173,
+        "generated_tokens": 3782,
+        "response_chars": 5205,
+        "response_sha256": "a6cfc0e782b937f91278726e14676d4692a3a1d4c424745c40a4774c8c1a8e1a"
+      },
+      "validation_status": "failed",
+      "validation_error": "ValueError: Claim 1 proposition must match source_text exactly (case/punctuation-insensitive); paraphrase or added wording rejected."
+    },
+    {
+      "attempt": 2,
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_142914_845055_830058d8/stage_03_model_response_attempt_2.txt",
+      "response_sha256": "004fd16edf2b7354cd197aab120c280644655809a3480100d95771d14ec8a57a",
+      "response_chars": 5167,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2289,
+        "generated_tokens": 4002,
+        "response_chars": 5167,
+        "response_sha256": "004fd16edf2b7354cd197aab120c280644655809a3480100d95771d14ec8a57a"
+      },
+      "validation_status": "failed",
+      "validation_error": "ValueError: Claim 1 proposition must match source_text exactly (case/punctuation-insensitive); paraphrase or added wording rejected."
+    }
+  ],
+  "diagnostic_response_files": [
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_142914_845055_830058d8/stage_03_model_response_attempt_1.txt",
+      "sha256": "a6cfc0e782b937f91278726e14676d4692a3a1d4c424745c40a4774c8c1a8e1a",
+      "bytes": 5205
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261205_142914_845055_830058d8/stage_03_model_response_attempt_2.txt",
+      "sha256": "004fd16edf2b7354cd197aab120c280644655809a3480100d95771d14ec8a57a",
+      "bytes": 5167
+    }
+  ],
+  "elapsed_seconds": 95.048
+}
