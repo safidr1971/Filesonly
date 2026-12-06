@@ -1,0 +1,2978 @@
+{
+  "schema_version": "ude.atomic_claims.v1",
+  "stage_id": "03_atomic_claims",
+  "stage_version": "0.1.12",
+  "status": "passed",
+  "project_id": "how-do-humans-taste-food-explore-the-science-of-taste-and-flavor-expla-2dc6432e66a0b469",
+  "topic": "How do humans taste food? Explore the science of taste and flavor, explaining how taste buds detect sweet, sour, salty, bitter, and umami sensations, how the sense of smell contributes to flavor, how the brain combines sensory signals to create the experience of eating, and why different foods taste different to different people. Present the subject as an engaging, visually rich, scientifically accurate documentary for a general audience, using current scientific evidence and accessible explanations.",
+  "claims": [
+    {
+      "claim_id": "clm_7470115f770dac0d",
+      "beat_index": 28,
+      "proposition": "detailing how the limbic system processes these experiences.",
+      "subject": "the limbic system",
+      "predicate": "processes these experiences",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Causal Mechanism (Taste/Memory)",
+      "research_priority": "high",
+      "source_text": "detailing how the limbic system processes these experiences.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The fragment asserts a specific biological function (processing) by the limbic system."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_819f9fe96b08b310",
+      "beat_index": 29,
+      "proposition": "why certain tastes (like bitter) are linked to survival and defense mechanisms.",
+      "subject": "certain tastes (like bitter)",
+      "predicate": "are linked to survival and defense mechanisms",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Evolutionary Adaptation (Taste)",
+      "research_priority": "high",
+      "source_text": "why certain tastes (like bitter) are linked to survival and defense mechanisms.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The fragment asserts a biological relationship (linkage) between taste and survival."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_19ba6e349c18633e",
+      "beat_index": 30,
+      "proposition": "how culture, environment, and learned preferences shape what we perceive as 'good' or 'delicious.'",
+      "subject": "culture, environment, and learned preferences",
+      "predicate": "shape what we perceive as 'good' or 'delicious.'",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Sociological Influence (Flavor Perception)",
+      "research_priority": "medium",
+      "source_text": "how culture, environment, and learned preferences shape what we perceive as 'good' or 'delicious.'",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The fragment asserts a causal influence (shaping) on subjective perception."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_886540493c03f72e",
+      "beat_index": 32,
+      "proposition": "how the tongue and taste buds adapt to continuous exposure to certain flavors (e.g., saltiness, sweetness).",
+      "subject": "the tongue and taste buds",
+      "predicate": "adapt to continuous exposure to certain flavors (e.g., saltiness, sweetness).",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Physiological Dynamics (Taste Adaptation)",
+      "research_priority": "high",
+      "source_text": "how the tongue and taste buds adapt to continuous exposure to certain flavors (e.g., saltiness, sweetness).",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The fragment describes a specific physiological process (adaptation) in taste receptors."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_96836a07c2c09613",
+      "beat_index": 33,
+      "proposition": "how hydration and saliva composition affect taste perception and the efficiency of taste transduction.",
+      "subject": "hydration and saliva composition",
+      "predicate": "affect taste perception and the efficiency of taste transduction.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Physiological Modulator (Taste Transduction)",
+      "research_priority": "high",
+      "source_text": "how hydration and saliva composition affect taste perception and the efficiency of taste transduction.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The fragment asserts a causal relationship (affect) between physical factors and sensory processes."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_df6ef94cd8173f8b",
+      "beat_index": 34,
+      "proposition": "molecule $\rightarrow$ receptor $\rightarrow$ nerve $\rightarrow$ brain $\rightarrow$ flavor.",
+      "subject": "molecule",
+      "predicate": "$\rightarrow$ receptor $\rightarrow$ nerve $\rightarrow$ brain $\rightarrow$ flavor.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Process/Mechanism (Integrated Sensory Loop)",
+      "research_priority": "high",
+      "source_text": "molecule $\rightarrow$ receptor $\rightarrow$ nerve $\rightarrow$ brain $\rightarrow$ flavor.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The fragment outlines a sequential causal pathway from chemical input to final perception."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_52cfe6f424ac907b",
+      "beat_index": 37,
+      "proposition": "flavor is a complex, orchestrated symphony of chemical signals, not just a simple sum of inputs.",
+      "subject": "flavor",
+      "predicate": "is a complex, orchestrated symphony of chemical signals, not just a simple sum of inputs.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Definition/Mechanism (Flavor Complexity)",
+      "research_priority": "high",
+      "source_text": "flavor is a complex, orchestrated symphony of chemical signals, not just a simple sum of inputs.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The fragment asserts the nature and complexity of flavor perception."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_566000b726dd272c",
+      "beat_index": 38,
+      "proposition": "the brain translates these chemical signals into a unique 'language' of sensation, which is the basis of perception.",
+      "subject": "the brain",
+      "predicate": "translates these chemical signals into a unique 'language' of sensation, which is the basis of perception.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Neurobiological Mechanism (Signal Translation)",
+      "research_priority": "high",
+      "source_text": "the brain translates these chemical signals into a unique 'language' of sensation, which is the basis of perception.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The fragment asserts a specific function (translation) performed by the brain on chemical inputs."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_d8f852e13ab981e5",
+      "beat_index": 40,
+      "proposition": "the gut microbiome's influence on taste and flavor perception, linking digestion to sensation.",
+      "subject": "the gut microbiome's influence",
+      "predicate": "on taste and flavor perception, linking digestion to sensation.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Emerging Science (Gut-Brain Axis)",
+      "research_priority": "medium",
+      "source_text": "the gut microbiome's influence on taste and flavor perception, linking digestion to sensation.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The fragment asserts a causal link (influence) between the microbiome and sensory perception."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_203228351a48e652",
+      "beat_index": 41,
+      "proposition": "gut bacteria can produce compounds that affect the taste and aroma of food, or even modulate brain signals.",
+      "subject": "gut bacteria",
+      "predicate": "can produce compounds that affect the taste and aroma of food, or even modulate brain signals.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Mechanism Detail (Gut)",
+      "research_priority": "high",
+      "source_text": "gut bacteria can produce compounds that affect the taste and aroma of food, or even modulate brain signals.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The intent describes a causal biological mechanism."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_6c1bf6be8184c353",
+      "beat_index": 42,
+      "proposition": "saliva in breaking down food, dissolving molecules, and facilitating the initial chemical interaction with taste buds.",
+      "subject": "saliva",
+      "predicate": "in breaking down food, dissolving molecules, and facilitating the initial chemical interaction with taste buds.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Physiological Modulator Detail",
+      "research_priority": "high",
+      "source_text": "saliva in breaking down food, dissolving molecules, and facilitating the initial chemical interaction with taste buds.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The intent details the physiological function of saliva."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_27420462b6bc635c",
+      "beat_index": 45,
+      "proposition": "cultural exposure, diet, and environment modify the baseline perception of flavor, creating regional and personal preferences.",
+      "subject": "cultural exposure, diet, and environment",
+      "predicate": "modify the baseline perception of flavor, creating regional and personal preferences.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Sociological Context Reinforcement",
+      "research_priority": "medium",
+      "source_text": "cultural exposure, diet, and environment modify the baseline perception of flavor, creating regional and personal preferences.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The intent describes how external factors influence perception."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_798fac9dfc1a9532",
+      "beat_index": 46,
+      "proposition": "how the tongue becomes less sensitive to constant stimuli.",
+      "subject": "the tongue",
+      "predicate": "becomes less sensitive to constant stimuli.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Physiological Dynamics Detail",
+      "research_priority": "high",
+      "source_text": "how the tongue becomes less sensitive to constant stimuli.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The intent explains the physiological process of taste adaptation."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_87055b8815fce3f0",
+      "beat_index": 47,
+      "proposition": "the brain doesn't just react to food, but actively predicts and anticipates flavor based on past experiences.",
+      "subject": "the brain",
+      "predicate": "doesn't just react to food, but actively predicts and anticipates flavor based on past experiences.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Neurobiological Deep Dive",
+      "research_priority": "high",
+      "source_text": "the brain doesn't just react to food, but actively predicts and anticipates flavor based on past experiences.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The intent describes a specific neurobiological function."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_024f78b3cecf2e38",
+      "beat_index": 48,
+      "proposition": "specific neural pathways (dopamine release, reward centers) that link flavor perception to feelings of pleasure and satisfaction.",
+      "subject": "specific neural pathways (dopamine release, reward centers)",
+      "predicate": "link flavor perception to feelings of pleasure and satisfaction.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Emotional Connection Detail",
+      "research_priority": "high",
+      "source_text": "specific neural pathways (dopamine release, reward centers) that link flavor perception to feelings of pleasure and satisfaction.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The intent details the neural pathways involved in reward."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_23c5a815ddc87349",
+      "beat_index": 50,
+      "proposition": "chefs and food scientists intentionally pair flavors (e.g., sweet and sour, salty and bitter) to create synergistic effects.",
+      "subject": "chefs and food scientists",
+      "predicate": "intentionally pair flavors (e.g., sweet and sour, salty and bitter) to create synergistic effects.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Application/Culinary Science",
+      "research_priority": "low",
+      "source_text": "chefs and food scientists intentionally pair flavors (e.g., sweet and sour, salty and bitter) to create synergistic effects.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The intent describes a culinary technique and its intended outcome."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_f780477c8b95fdaa",
+      "beat_index": 61,
+      "proposition": "flavor is not just a list of tastes, but a dynamic, invisible chemical interaction occurring in real-time.",
+      "subject": "flavor",
+      "predicate": "is not just a list of tastes, but a dynamic, invisible chemical interaction occurring in real-time.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Process/Mechanism",
+      "research_priority": "high",
+      "source_text": "flavor is not just a list of tastes, but a dynamic, invisible chemical interaction occurring in real-time.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The statement asserts a definition of flavor using a finite verb ('is')."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_18c37af639d09ad6",
+      "beat_index": 63,
+      "proposition": "the pleasure response not just as a luxury, but as an ancient, survival-driven mechanism for seeking necessary nutrients.",
+      "subject": "the pleasure response",
+      "predicate": "not just as a luxury, but as an ancient, survival-driven mechanism for seeking necessary nutrients.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Causality",
+      "research_priority": "high",
+      "source_text": "the pleasure response not just as a luxury, but as an ancient, survival-driven mechanism for seeking necessary nutrients.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The statement asserts the function and origin of the pleasure response."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_c611c8c84f77e623",
+      "beat_index": 64,
+      "proposition": "human societies have collectively refined and adapted their palate over millennia, creating global culinary diversity.",
+      "subject": "human societies",
+      "predicate": "have collectively refined and adapted their palate over millennia, creating global culinary diversity.",
+      "qualifiers": null,
+      "temporal_scope": "over millennia",
+      "geographic_scope": null,
+      "claim_type": "Consistency and Variability",
+      "research_priority": "medium",
+      "source_text": "human societies have collectively refined and adapted their palate over millennia, creating global culinary diversity.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The statement asserts a historical process of adaptation and resulting diversity."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_0306bd6c274eed15",
+      "beat_index": 65,
+      "proposition": "scientists are attempting to synthesize or modify flavors for health or sensory enhancement.",
+      "subject": "scientists",
+      "predicate": "are attempting to synthesize or modify flavors for health or sensory enhancement.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Process/Mechanism",
+      "research_priority": "medium",
+      "source_text": "scientists are attempting to synthesize or modify flavors for health or sensory enhancement.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The statement describes a current, ongoing research activity."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_6e546c48ef0306e2",
+      "beat_index": 67,
+      "proposition": "the final 'flavor' is less a chemical fact and more a subjective, constructed reality within the brain.",
+      "subject": "the final 'flavor'",
+      "predicate": "is less a chemical fact and more a subjective, constructed reality within the brain.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Process/Mechanism",
+      "research_priority": "high",
+      "source_text": "the final 'flavor' is less a chemical fact and more a subjective, constructed reality within the brain.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The statement asserts a relationship between flavor, chemistry, and brain processing."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_dc31005300d998f9",
+      "beat_index": 72,
+      "proposition": "acknowledging that the ultimate experience is unique to each person.",
+      "subject": "the ultimate experience",
+      "predicate": "is unique to each person.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Consistency and Variability",
+      "research_priority": "medium",
+      "source_text": "acknowledging that the ultimate experience is unique to each person.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The statement asserts a characteristic of the sensory experience (uniqueness)."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    },
+    {
+      "claim_id": "clm_832530a78d6c5b18",
+      "beat_index": 75,
+      "proposition": "the underlying biological mechanisms are universally shared by humanity.",
+      "subject": "the underlying biological mechanisms",
+      "predicate": "are universally shared by humanity.",
+      "qualifiers": null,
+      "temporal_scope": null,
+      "geographic_scope": null,
+      "claim_type": "Consistency and Variability",
+      "research_priority": "high",
+      "source_text": "the underlying biological mechanisms are universally shared by humanity.",
+      "linguistic_assessment": {
+        "language": "English",
+        "clause_status": "complete_declarative_assertion",
+        "predicate_status": "finite_or_language_equivalent_present",
+        "semantic_status": "factual_assertion",
+        "reason": "The statement asserts a universal characteristic of biological processes."
+      },
+      "duplicate_of": null,
+      "approval_status": "not_approved"
+    }
+  ],
+  "non_factual_framing": [
+    {
+      "beat_index": 1,
+      "text": "To establish the subject matter by presenting the fundamental, shared human experience of enjoying food.",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 2,
+      "text": "To introduce the scientific definition of taste (gustation) and differentiate it from the broader concept of flavor.",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 3,
+      "text": "To introduce the taste bud as the primary detection site, setting the stage for the detailed physiological explanation.",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 4,
+      "text": "To explain the simplest taste mechanisms (salty and sour) involving ion channels.",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 5,
+      "text": "To explain how sweet and umami are detected using G-protein coupled receptors (GPCRs).",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 6,
+      "text": "To explain the detection of bitterness, often linked to protective biological functions.",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 7,
+      "text": "To summarize the five basic tastes, confirming the initial chemical detection phase is complete.",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 9,
+      "text": "To define olfaction and explain its critical role in transforming basic taste into complex flavor.",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 10,
+      "text": "To explain the structure and function of the olfactory receptors in the nose.",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 11,
+      "text": "To explain that smell is not a single sense, but a complex map of thousands of specific chemical interactions.",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 12,
+      "text": "To explain how the smell of food enters the brain not just through the nose, but through the back of the throat while chewing.",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 13,
+      "text": "To introduce the concept of the brain as the ultimate interpreter, receiving signals from multiple sources.",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 14,
+      "text": "To trace the neural signal from the tongue receptors up to the brain's gustatory cortex.",
+      "reason": "This is a narrative intent statement, not a factual assertion."
+    },
+    {
+      "beat_index": 15,
+      "text": "To trace the neural signal from the nasal receptors to the brain's olfactory bulb and cortex.",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 16,
+      "text": "To explain how the brain doesn't just register taste and smell separately, but actively combines them into a single, unified 'flavor' experience.",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 17,
+      "text": "To introduce the idea that the physical mechanism is universal, but the perception is highly individual.",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 18,
+      "text": "To explain how genetic polymorphisms affect the function or sensitivity of taste receptors.",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 19,
+      "text": "To use a specific example (like sensitivity to bitter compounds) to illustrate genetic differences in perception.",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 20,
+      "text": "To explain that individual differences also exist in how we process and perceive airborne molecules.",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 21,
+      "text": "To provide a final, clear summary of the difference between the initial chemical detection (taste) and the integrated experience (flavor).",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 22,
+      "text": "To summarize the entire journey: from simple molecules to complex neurological interpretation.",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 23,
+      "text": "To leave the audience with an enthusiastic and profound appreciation for the biological marvel of human perception.",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 24,
+      "text": "To expand the definition of flavor beyond the simple addition of taste and smell, introducing the concept of complex chemical interactions.",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 25,
+      "text": "To explain how tactile sensations (texture, viscosity, crunch) are processed by the brain and contribute significantly to the overall eating experience.",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 26,
+      "text": "To detail how temperature changes are perceived and how they modulate the perception of taste and flavor.",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 27,
+      "text": "To focus on the higher cortical functions—how the brain doesn't just combine signals, but actively constructs the subjective experience of 'flavor.'",
+      "reason": "This is a narrative intent/goal statement, not a complete declarative factual assertion with a finite predicate."
+    },
+    {
+      "beat_index": 28,
+      "text": "To explain the powerful link between taste/flavor and memory, detailing how the limbic system processes these experiences.",
+      "reason": "This is the narrative intent, not a factual assertion."
+    },
+    {
+      "beat_index": 29,
+      "text": "To provide an evolutionary perspective on why certain tastes (like bitter) are linked to survival and defense mechanisms.",
+      "reason": "This is the narrative intent, not a factual assertion."
+    },
+    {
+      "beat_index": 30,
+      "text": "To discuss how culture, environment, and learned preferences shape what we perceive as 'good' or 'delicious.'",
+      "reason": "This is the narrative intent, not a factual assertion."
+    },
+    {
+      "beat_index": 31,
+      "text": "To show how understanding taste and flavor science is used in modern food science and culinary arts.",
+      "reason": "This is the narrative intent, not a factual assertion."
+    },
+    {
+      "beat_index": 32,
+      "text": "To explain how the tongue and taste buds adapt to continuous exposure to certain flavors (e.g., saltiness, sweetness).",
+      "reason": "This is the narrative intent, not a factual assertion."
+    },
+    {
+      "beat_index": 33,
+      "text": "To briefly address how hydration and saliva composition affect taste perception and the efficiency of taste transduction.",
+      "reason": "This is the narrative intent, not a factual assertion."
+    },
+    {
+      "beat_index": 34,
+      "text": "To provide a final, high-level summary of the entire process: molecule $\rightarrow$ receptor $\rightarrow$ nerve $\rightarrow$ brain $\rightarrow$ flavor.",
+      "reason": "This is the narrative intent, not a factual assertion."
+    },
+    {
+      "beat_index": 35,
+      "text": "To offer a final, awe-inspiring statement about the complexity and elegance of the human sensory system.",
+      "reason": "This is a reflective conclusion/editorial direction, not a factual assertion."
+    },
+    {
+      "beat_index": 36,
+      "text": "To encourage the audience to pay closer attention to the subtle, complex experiences of eating.",
+      "reason": "This is a final thought/call to reflection, not a factual assertion."
+    },
+    {
+      "beat_index": 52,
+      "text": "To briefly touch upon ongoing research, such as synthetic flavor creation or personalized nutrition based on taste profiles.",
+      "reason": "This is a forward-looking statement about research, not a verifiable current mechanism."
+    },
+    {
+      "beat_index": 53,
+      "text": "To elevate the discussion beyond pure biology, touching on the cultural and emotional significance of food in human society.",
+      "reason": "This is a philosophical reflection and editorial direction, not an atomic factual claim."
+    },
+    {
+      "beat_index": 54,
+      "text": "To provide a final, concise summary of the entire journey: from molecule to receptor to integrated, subjective flavor.",
+      "reason": "This is a narrative intent, not a factual assertion."
+    },
+    {
+      "beat_index": 55,
+      "text": "To deliver a final, awe-inspiring statement about the complexity and wonder of the human sensory apparatus.",
+      "reason": "This is a rhetorical intent, not a specific factual assertion."
+    },
+    {
+      "beat_index": 56,
+      "text": "To provide a final, concise summary of the entire journey: from molecule to receptor to integrated, subjective flavor.",
+      "reason": "This is a narrative intent, not a factual assertion."
+    },
+    {
+      "beat_index": 57,
+      "text": "To offer a final, awe-inspiring statement about the complexity and elegance of the human sensory system.",
+      "reason": "This is a rhetorical intent, not a specific factual assertion."
+    },
+    {
+      "beat_index": 58,
+      "text": "To encourage the audience to pay closer attention to the subtle, complex experiences of eating.",
+      "reason": "This is a call to action, not a factual assertion."
+    },
+    {
+      "beat_index": 59,
+      "text": "To elevate the discussion beyond pure biology, touching on the cultural and emotional significance of food in human society.",
+      "reason": "This is a scope definition/intent, not a factual assertion."
+    },
+    {
+      "beat_index": 60,
+      "text": "To provide a final, concise summary of the entire journey: from molecule to receptor to integrated, subjective flavor.",
+      "reason": "This is a narrative intent, not a factual assertion."
+    },
+    {
+      "beat_index": 62,
+      "text": "To detail the role of the reward system (dopamine) when we experience a pleasurable flavor, linking biology to satisfaction.",
+      "reason": "This is an intent to detail, not the factual detail itself."
+    },
+    {
+      "beat_index": 66,
+      "text": "To discuss how genetic and microbiome data could eventually lead to customized food recommendations based on individual taste profiles.",
+      "reason": "This is a discussion of a future possibility ('could eventually lead'), making it conditional rather than a current factual assertion."
+    },
+    {
+      "beat_index": 68,
+      "text": "To explore the deep, non-biological connection between food, memory, and personal identity—the emotional weight of a meal.",
+      "reason": "This is a statement of narrative intent (to explore), not a factual assertion."
+    },
+    {
+      "beat_index": 69,
+      "text": "To encourage the audience to slow down, pay attention, and truly engage with the sensory experience of eating.",
+      "reason": "This is a call to action/instruction."
+    },
+    {
+      "beat_index": 70,
+      "text": "To deliver a final, powerful metaphor summarizing the entire journey: the taste experience is a perfectly orchestrated symphony of biology, chemistry, and consciousness.",
+      "reason": "This is explicitly stated as a 'powerful metaphor.'"
+    },
+    {
+      "beat_index": 71,
+      "text": "To summarize the journey from the initial molecular interaction to the final, subjective perception, emphasizing the complexity of the process.",
+      "reason": "This is a statement of narrative intent (to summarize)."
+    },
+    {
+      "beat_index": 73,
+      "text": "To offer a moment of awe, framing the entire sensory system as a masterpiece of evolutionary and biological engineering.",
+      "reason": "This is a reflective framing/opinion, not a strict factual claim."
+    },
+    {
+      "beat_index": 74,
+      "text": "To encourage the audience to practice 'conscious eating'—to slow down and truly appreciate the sensory input of their meals.",
+      "reason": "This is a call to action/instruction."
+    },
+    {
+      "beat_index": 76,
+      "text": "To briefly mention the ongoing research into personalized nutrition and flavor modification, suggesting the science is always evolving.",
+      "reason": "This is a forward-looking statement of intent, not a core factual claim."
+    },
+    {
+      "beat_index": 77,
+      "text": "To acknowledge that despite scientific understanding, the full depth of human sensory experience remains a beautiful, ongoing mystery.",
+      "reason": "This is a philosophical acknowledgment, not a strict factual claim."
+    },
+    {
+      "beat_index": 78,
+      "text": "To deliver the final, powerful, and memorable statement about the sheer wonder of the human ability to taste and feel.",
+      "reason": "This is a statement of intent/wonder, not a factual claim."
+    },
+    {
+      "beat_index": 79,
+      "text": "To signal the end of the narrative content and transition into the production credits.",
+      "reason": "This is a production instruction."
+    },
+    {
+      "beat_index": 80,
+      "text": "The UDE Signature",
+      "reason": "This is a title/branding element, not a factual assertion."
+    },
+    {
+      "beat_index": 80,
+      "text": "Branding/End Card",
+      "reason": "This describes the narrative role/format, not a factual assertion."
+    },
+    {
+      "beat_index": 80,
+      "text": "To provide a final, clean visual signature for the production engine.",
+      "reason": "This is a production intent/instruction, not a factual assertion."
+    }
+  ],
+  "questions": [
+    {
+      "beat_index": 8,
+      "text": "If taste is only five sensations, how do we experience the complex 'flavor' of a dish?"
+    }
+  ],
+  "unclassified_items": [
+    {
+      "beat_index": 1,
+      "text": "The Universal Act of Eating",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 1,
+      "text": "Hook/Introduction",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 2,
+      "text": "What is 'Taste'?",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 2,
+      "text": "Definition/Scope Setting",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 3,
+      "text": "The Taste Bud Microcosm",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 3,
+      "text": "Mechanism Introduction",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 4,
+      "text": "Salty and Sour Signals",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 4,
+      "text": "Basic Taste Mechanism (Ion Channels)",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 5,
+      "text": "Sweetness and Umami Detection",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 5,
+      "text": "Basic Taste Mechanism (GPCRs)",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 6,
+      "text": "The Bitter Alarm",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 6,
+      "text": "Basic Taste Mechanism (Bitter)",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 7,
+      "text": "The Five Basic Signals",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 7,
+      "text": "Synthesis/Transition",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 8,
+      "text": "The Missing Dimension",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 8,
+      "text": "Problem Statement/Transition",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 8,
+      "text": "To pose the question:",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 9,
+      "text": "The Power of Olfaction",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 9,
+      "text": "Introducing Olfaction",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 10,
+      "text": "The Olfactory Epithelium",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 10,
+      "text": "Mechanism Detail (Smell)",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 11,
+      "text": "Aromatic Mapping",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 11,
+      "text": "Mechanism Detail (Smell)",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 12,
+      "text": "The Retronasal Connection",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 12,
+      "text": "Integration Mechanism",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 13,
+      "text": "The Sensory Relay Station",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 13,
+      "text": "Neurobiology Introduction",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 14,
+      "text": "Taste Pathway Tracing",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 14,
+      "text": "Neural Pathway Detail (Taste)",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 15,
+      "text": "Olfactory Pathway Tracing",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 15,
+      "text": "Neural Pathway Detail (Smell)",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 16,
+      "text": "The Brain's Synthesis Engine",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 16,
+      "text": "Integration/Perception",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 17,
+      "text": "The Subjectivity of Sensation",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 17,
+      "text": "Transition to Variability",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 18,
+      "text": "Genetic Blueprint and Taste",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 18,
+      "text": "Variability Mechanism (Genetics)",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 19,
+      "text": "The Bitter Gene Example",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 19,
+      "text": "Specific Variability Example",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 20,
+      "text": "Individual Olfactory Differences",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 20,
+      "text": "Variability Mechanism (Smell)",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 21,
+      "text": "Taste vs. Flavor: A Final Distinction",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 21,
+      "text": "Recap/Policy Reinforcement",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 22,
+      "text": "The Complexity of the Palate",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 22,
+      "text": "Conclusion/Synthesis",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 23,
+      "text": "The Science of Savoring",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 23,
+      "text": "Closing Statement",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 24,
+      "text": "Beyond the Basics: The Flavor Matrix",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 24,
+      "text": "Deepening the Scope",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 25,
+      "text": "The Role of Texture and Mouthfeel",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 25,
+      "text": "Introducing Non-Chemical Senses",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 26,
+      "text": "Temperature and Thermal Perception",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 26,
+      "text": "Expanding Sensory Input",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 27,
+      "text": "The Brain as a Flavor Architect",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 27,
+      "text": "Neurobiological Deep Dive",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 28,
+      "text": "Taste and Memory: The Hedonic Link",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 28,
+      "text": "Emotional Connection",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 29,
+      "text": "Evolutionary Roots of Taste",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 29,
+      "text": "Biological Context",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 30,
+      "text": "The Cultural Palate",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 30,
+      "text": "Sociological Context",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 31,
+      "text": "The Science of Food Development",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 31,
+      "text": "Application/Industry Insight",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 32,
+      "text": "Taste Modification and Adaptation",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 32,
+      "text": "Physiological Dynamics",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 33,
+      "text": "The Role of Water and Hydration",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 33,
+      "text": "Physiological Modulator",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 34,
+      "text": "The Integrated Sensory Loop",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 34,
+      "text": "Synthesis/Recap",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 35,
+      "text": "The Marvel of Biological Engineering",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 35,
+      "text": "Reflective Conclusion",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 36,
+      "text": "The Enduring Quest for Flavor",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 36,
+      "text": "Final Thought/Call to Reflection",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 37,
+      "text": "The Molecular Symphony",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 37,
+      "text": "Synthesis/Refinement",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 37,
+      "text": "To re-emphasize that",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 38,
+      "text": "The Neural Language",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 38,
+      "text": "Neurobiological Deep Dive",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 38,
+      "text": "To explain that",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 39,
+      "text": "The Spectrum of Taste",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 39,
+      "text": "Conceptual Expansion",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 39,
+      "text": "To move beyond the five basic tastes and acknowledge the vast, continuous spectrum of chemical sensations that exist.",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 40,
+      "text": "The Gut-Brain Axis Connection",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 40,
+      "text": "Expanding Scope (Emerging Science)",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 40,
+      "text": "To introduce the emerging science of",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 41,
+      "text": "The Microbiome's Influence",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 41,
+      "text": "Mechanism Detail (Gut)",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 41,
+      "text": "To explain how",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 42,
+      "text": "The Role of Saliva",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 42,
+      "text": "Physiological Modulator Detail",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 42,
+      "text": "To detail the critical role of",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 43,
+      "text": "The Speed of Sensation",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 43,
+      "text": "Physiological Dynamics",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 43,
+      "text": "To discuss the rapid, millisecond timing of taste detection and how quickly the brain processes this information.",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 44,
+      "text": "Evolutionary Imperatives",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 44,
+      "text": "Biological Context Reinforcement",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 44,
+      "text": "To reinforce the evolutionary pressure behind taste mechanisms, particularly the strong aversion to bitter compounds.",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 45,
+      "text": "Culture and Palate Shaping",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 45,
+      "text": "Sociological Context Reinforcement",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 45,
+      "text": "To elaborate on how",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 46,
+      "text": "The Interaction of Habituation",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 46,
+      "text": "Physiological Dynamics Detail",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 46,
+      "text": "To explain the concept of taste adaptation (habituation) and",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 47,
+      "text": "The Brain's Predictive Model",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 47,
+      "text": "Neurobiological Deep Dive",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 47,
+      "text": "To introduce the idea that",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 48,
+      "text": "The Pleasure Circuitry",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 48,
+      "text": "Emotional Connection Detail",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 48,
+      "text": "To detail the",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 49,
+      "text": "The Chemistry of Umami Deep Dive",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 49,
+      "text": "Mechanism Detail (Umami)",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 49,
+      "text": "To provide a deeper look at umami, explaining its role in savory depth and its connection to glutamates and amino acids.",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 50,
+      "text": "The Art of Flavor Pairing",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 50,
+      "text": "Application/Culinary Science",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 50,
+      "text": "To explain how",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 51,
+      "text": "The Science of Balance",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 51,
+      "text": "Conceptual Synthesis",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 51,
+      "text": "To define 'balance' in flavor—the harmonious interplay of all sensory inputs (sweet, sour, salty, bitter, umami, texture, aroma).",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 52,
+      "text": "The Future of Flavor Science",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 52,
+      "text": "Forward Look/Conclusion Setup",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 53,
+      "text": "The Human Connection to Food",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 53,
+      "text": "Philosophical Reflection",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 54,
+      "text": "The Sensory Journey Complete",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 54,
+      "text": "Final Summary",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 55,
+      "text": "A Universe in a Bite",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 55,
+      "text": "Grand Conclusion",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 56,
+      "text": "The Sensory Journey Complete",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 56,
+      "text": "Final Summary",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 57,
+      "text": "The Marvel of Biological Engineering",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 57,
+      "text": "Reflective Conclusion",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 58,
+      "text": "The Enduring Quest for Flavor",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 58,
+      "text": "Final Thought/Call to Reflection",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 59,
+      "text": "The Human Connection to Food",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 59,
+      "text": "Philosophical Reflection",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 60,
+      "text": "The Sensory Journey Complete",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 60,
+      "text": "Final Summary",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 61,
+      "text": "The Unseen Chemistry",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 61,
+      "text": "Synthesis/Refinement",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 61,
+      "text": "To reiterate that",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 62,
+      "text": "The Reward Pathway Activation",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 62,
+      "text": "Neurobiological Deep Dive",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 63,
+      "text": "The Evolution of Enjoyment",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 63,
+      "text": "Biological Context Reinforcement",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 63,
+      "text": "To frame",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 64,
+      "text": "Culture and Culinary Evolution",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 64,
+      "text": "Sociological Context Reinforcement",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 64,
+      "text": "To explore how",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 65,
+      "text": "The Future of Flavor Engineering",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 65,
+      "text": "Forward Look/Innovation",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 65,
+      "text": "To introduce cutting-edge research: how",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 66,
+      "text": "Personalized Palates",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 66,
+      "text": "Application/Personalization",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 67,
+      "text": "The Mind's Culinary Canvas",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 67,
+      "text": "Neurobiological Deep Dive",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 67,
+      "text": "To emphasize that",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 68,
+      "text": "Food as Memory and Identity",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 68,
+      "text": "Philosophical Reflection",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 69,
+      "text": "The Art of Conscious Eating",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 69,
+      "text": "Call to Action/Reflection",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 70,
+      "text": "The Symphony of Sensation",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 70,
+      "text": "Grand Conclusion",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 71,
+      "text": "The Unfolding Narrative",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 71,
+      "text": "Final Synthesis",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 72,
+      "text": "The Personal Palate",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 72,
+      "text": "Personal Reflection",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 72,
+      "text": "To bring the grand scientific concepts back down to the individual,",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 73,
+      "text": "The Elegance of Biology",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 73,
+      "text": "Reflective Conclusion",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 74,
+      "text": "A Moment of Awareness",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 74,
+      "text": "Call to Action",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 75,
+      "text": "The Universal Language of Flavor",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 75,
+      "text": "Final Conceptual Statement",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 75,
+      "text": "To conclude that while the experience is personal,",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 76,
+      "text": "The Future of Taste",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 76,
+      "text": "Forward Look",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 77,
+      "text": "The Enduring Mystery",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 77,
+      "text": "Philosophical Closing",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 78,
+      "text": "The Final Bite",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 78,
+      "text": "Visual Climax",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 79,
+      "text": "Fade to Black",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    },
+    {
+      "beat_index": 79,
+      "text": "Closure/Outro Setup",
+      "reason": "Exact source occurrence was not assigned to another category by extraction; preserved verbatim for downstream review. No proposition was inferred."
+    }
+  ],
+  "beat_traceability": [
+    {
+      "beat_index": 1,
+      "title": "The Universal Act of Eating",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        0
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        0,
+        1
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 2,
+      "title": "What is 'Taste'?",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        1
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        2,
+        3
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 3,
+      "title": "The Taste Bud Microcosm",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        2
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        4,
+        5
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 4,
+      "title": "Salty and Sour Signals",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        3
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        6,
+        7
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 5,
+      "title": "Sweetness and Umami Detection",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        4
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        8,
+        9
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 6,
+      "title": "The Bitter Alarm",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        5
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        10,
+        11
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 7,
+      "title": "The Five Basic Signals",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        6
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        12,
+        13
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 8,
+      "title": "The Missing Dimension",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [],
+      "question_item_indexes": [
+        0
+      ],
+      "unclassified_item_indexes": [
+        14,
+        15,
+        16
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 9,
+      "title": "The Power of Olfaction",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        7
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        17,
+        18
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 10,
+      "title": "The Olfactory Epithelium",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        8
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        19,
+        20
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 11,
+      "title": "Aromatic Mapping",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        9
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        21,
+        22
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 12,
+      "title": "The Retronasal Connection",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        10
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        23,
+        24
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 13,
+      "title": "The Sensory Relay Station",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        11
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        25,
+        26
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 14,
+      "title": "Taste Pathway Tracing",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        12
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        27,
+        28
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 15,
+      "title": "Olfactory Pathway Tracing",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        13
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        29,
+        30
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 16,
+      "title": "The Brain's Synthesis Engine",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        14
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        31,
+        32
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 17,
+      "title": "The Subjectivity of Sensation",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        15
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        33,
+        34
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 18,
+      "title": "Genetic Blueprint and Taste",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        16
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        35,
+        36
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 19,
+      "title": "The Bitter Gene Example",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        17
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        37,
+        38
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 20,
+      "title": "Individual Olfactory Differences",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        18
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        39,
+        40
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 21,
+      "title": "Taste vs. Flavor: A Final Distinction",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        19
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        41,
+        42
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 22,
+      "title": "The Complexity of the Palate",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        20
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        43,
+        44
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 23,
+      "title": "The Science of Savoring",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        21
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        45,
+        46
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 24,
+      "title": "Beyond the Basics: The Flavor Matrix",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        22
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        47,
+        48
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 25,
+      "title": "The Role of Texture and Mouthfeel",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        23
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        49,
+        50
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 26,
+      "title": "Temperature and Thermal Perception",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        24
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        51,
+        52
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 27,
+      "title": "The Brain as a Flavor Architect",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        25
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        53,
+        54
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 28,
+      "title": "Taste and Memory: The Hedonic Link",
+      "candidate_claim_ids": [
+        "clm_7470115f770dac0d"
+      ],
+      "framing_item_indexes": [
+        26
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        55,
+        56
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 29,
+      "title": "Evolutionary Roots of Taste",
+      "candidate_claim_ids": [
+        "clm_819f9fe96b08b310"
+      ],
+      "framing_item_indexes": [
+        27
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        57,
+        58
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 30,
+      "title": "The Cultural Palate",
+      "candidate_claim_ids": [
+        "clm_19ba6e349c18633e"
+      ],
+      "framing_item_indexes": [
+        28
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        59,
+        60
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 31,
+      "title": "The Science of Food Development",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        29
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        61,
+        62
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 32,
+      "title": "Taste Modification and Adaptation",
+      "candidate_claim_ids": [
+        "clm_886540493c03f72e"
+      ],
+      "framing_item_indexes": [
+        30
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        63,
+        64
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 33,
+      "title": "The Role of Water and Hydration",
+      "candidate_claim_ids": [
+        "clm_96836a07c2c09613"
+      ],
+      "framing_item_indexes": [
+        31
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        65,
+        66
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 34,
+      "title": "The Integrated Sensory Loop",
+      "candidate_claim_ids": [
+        "clm_df6ef94cd8173f8b"
+      ],
+      "framing_item_indexes": [
+        32
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        67,
+        68
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 35,
+      "title": "The Marvel of Biological Engineering",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        33
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        69,
+        70
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 36,
+      "title": "The Enduring Quest for Flavor",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        34
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        71,
+        72
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 37,
+      "title": "The Molecular Symphony",
+      "candidate_claim_ids": [
+        "clm_52cfe6f424ac907b"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        73,
+        74,
+        75
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 38,
+      "title": "The Neural Language",
+      "candidate_claim_ids": [
+        "clm_566000b726dd272c"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        76,
+        77,
+        78
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 39,
+      "title": "The Spectrum of Taste",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        79,
+        80,
+        81
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 40,
+      "title": "The Gut-Brain Axis Connection",
+      "candidate_claim_ids": [
+        "clm_d8f852e13ab981e5"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        82,
+        83,
+        84
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 41,
+      "title": "The Microbiome's Influence",
+      "candidate_claim_ids": [
+        "clm_203228351a48e652"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        85,
+        86,
+        87
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 42,
+      "title": "The Role of Saliva",
+      "candidate_claim_ids": [
+        "clm_6c1bf6be8184c353"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        88,
+        89,
+        90
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 43,
+      "title": "The Speed of Sensation",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        91,
+        92,
+        93
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 44,
+      "title": "Evolutionary Imperatives",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        94,
+        95,
+        96
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 45,
+      "title": "Culture and Palate Shaping",
+      "candidate_claim_ids": [
+        "clm_27420462b6bc635c"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        97,
+        98,
+        99
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 46,
+      "title": "The Interaction of Habituation",
+      "candidate_claim_ids": [
+        "clm_798fac9dfc1a9532"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        100,
+        101,
+        102
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 47,
+      "title": "The Brain's Predictive Model",
+      "candidate_claim_ids": [
+        "clm_87055b8815fce3f0"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        103,
+        104,
+        105
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 48,
+      "title": "The Pleasure Circuitry",
+      "candidate_claim_ids": [
+        "clm_024f78b3cecf2e38"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        106,
+        107,
+        108
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 49,
+      "title": "The Chemistry of Umami Deep Dive",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        109,
+        110,
+        111
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 50,
+      "title": "The Art of Flavor Pairing",
+      "candidate_claim_ids": [
+        "clm_23c5a815ddc87349"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        112,
+        113,
+        114
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 51,
+      "title": "The Science of Balance",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        115,
+        116,
+        117
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 52,
+      "title": "The Future of Flavor Science",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        35
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        118,
+        119
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 53,
+      "title": "The Human Connection to Food",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        36
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        120,
+        121
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 54,
+      "title": "The Sensory Journey Complete",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        37
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        122,
+        123
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 55,
+      "title": "A Universe in a Bite",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        38
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        124,
+        125
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 56,
+      "title": "The Sensory Journey Complete",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        39
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        126,
+        127
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 57,
+      "title": "The Marvel of Biological Engineering",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        40
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        128,
+        129
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 58,
+      "title": "The Enduring Quest for Flavor",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        41
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        130,
+        131
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 59,
+      "title": "The Human Connection to Food",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        42
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        132,
+        133
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 60,
+      "title": "The Sensory Journey Complete",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        43
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        134,
+        135
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 61,
+      "title": "The Unseen Chemistry",
+      "candidate_claim_ids": [
+        "clm_f780477c8b95fdaa"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        136,
+        137,
+        138
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 62,
+      "title": "The Reward Pathway Activation",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        44
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        139,
+        140
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 63,
+      "title": "The Evolution of Enjoyment",
+      "candidate_claim_ids": [
+        "clm_18c37af639d09ad6"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        141,
+        142,
+        143
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 64,
+      "title": "Culture and Culinary Evolution",
+      "candidate_claim_ids": [
+        "clm_c611c8c84f77e623"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        144,
+        145,
+        146
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 65,
+      "title": "The Future of Flavor Engineering",
+      "candidate_claim_ids": [
+        "clm_0306bd6c274eed15"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        147,
+        148,
+        149
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 66,
+      "title": "Personalized Palates",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        45
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        150,
+        151
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 67,
+      "title": "The Mind's Culinary Canvas",
+      "candidate_claim_ids": [
+        "clm_6e546c48ef0306e2"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        152,
+        153,
+        154
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 68,
+      "title": "Food as Memory and Identity",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        46
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        155,
+        156
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 69,
+      "title": "The Art of Conscious Eating",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        47
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        157,
+        158
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 70,
+      "title": "The Symphony of Sensation",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        48
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        159,
+        160
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 71,
+      "title": "The Unfolding Narrative",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        49
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        161,
+        162
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 72,
+      "title": "The Personal Palate",
+      "candidate_claim_ids": [
+        "clm_dc31005300d998f9"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        163,
+        164,
+        165
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 73,
+      "title": "The Elegance of Biology",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        50
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        166,
+        167
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 74,
+      "title": "A Moment of Awareness",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        51
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        168,
+        169
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 75,
+      "title": "The Universal Language of Flavor",
+      "candidate_claim_ids": [
+        "clm_832530a78d6c5b18"
+      ],
+      "framing_item_indexes": [],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        170,
+        171,
+        172
+      ],
+      "has_factual_candidate": true,
+      "no_claim_reason": null
+    },
+    {
+      "beat_index": 76,
+      "title": "The Future of Taste",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        52
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        173,
+        174
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 77,
+      "title": "The Enduring Mystery",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        53
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        175,
+        176
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 78,
+      "title": "The Final Bite",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        54
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        177,
+        178
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 79,
+      "title": "Fade to Black",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        55
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [
+        179,
+        180
+      ],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    },
+    {
+      "beat_index": 80,
+      "title": "The UDE Signature",
+      "candidate_claim_ids": [],
+      "framing_item_indexes": [
+        56,
+        57,
+        58
+      ],
+      "question_item_indexes": [],
+      "unclassified_item_indexes": [],
+      "has_factual_candidate": false,
+      "no_claim_reason": "No explicit factual proposition identified in allowed narrative text; review framing/questions separately."
+    }
+  ],
+  "policy": {
+    "research_performed": false,
+    "sources_discovered": false,
+    "evidence_extracted": false,
+    "claims_approved": false,
+    "script_locked": false,
+    "note": "These are candidate propositions extracted from story-plan text, not verified facts."
+  },
+  "provenance": {
+    "implementation_revision": "profile-bound-adaptive-batched-extraction-recovery-1",
+    "profile_id": "profile-81cd076fdd8ef7ad4f270742",
+    "profile_hash": "174e82bba252fbf0341cfa12a77160f128b7702096fe4cb3245b34f7c6d6b065",
+    "profile_schema_version": "ude.domain_profile.v1",
+    "domain_profile_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_01/20261206_120130_211671_51dbe509/domain_profile.json",
+    "domain_profile_artifact_sha256": "2f34c5e5af46c9c6653c2d65c8fc0542442a61e98bc389fb60bf96028268375f",
+    "input_stage_id": "02_story_planning",
+    "input_stage_version": "0.2.3",
+    "input_story_plan_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261206_133037_953418_c876863f/02_story_plan.json",
+    "input_story_plan_sha256": "fb47878c386681652f175731d9ed3d3f1308ec09c15bcbe2d57e50e4669148d9",
+    "input_stage_02_manifest_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261206_133037_953418_c876863f/stage_02_manifest.json",
+    "input_stage_02_manifest_sha256": "0fce9ed94c1ddc61bc6713eb153336d3aff6482df1456c6dfeed3fe6a823dea5",
+    "model": "gemma4:e4b",
+    "ollama_version": "0.40.21",
+    "model_response_sha256": null
+  },
+  "created_at_utc": "2026-12-06T14:13:17.447315+00:00"
+}
