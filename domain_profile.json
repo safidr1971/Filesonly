@@ -1,0 +1,83 @@
+{
+  "project_id": "how-do-humans-taste-food-explore-the-science-of-taste-and-flavor-expla-2dc6432e66a0b469",
+  "topic": "Physiology and Neuroscience of Taste and Flavor Perception",
+  "domain_labels": [
+    "Biology",
+    "Neuroscience",
+    "Chemical Sensory Science"
+  ],
+  "language": "English",
+  "audience": "General Public (Casual Science Interest)",
+  "geographic_jurisdiction": "Global",
+  "time_scope": "Contemporary (Current Scientific Evidence)",
+  "risk_level": "Low to Moderate",
+  "high_stakes_contexts": [],
+  "evidence_requirements": [
+    {
+      "class": "Empirical Physiological Studies (Taste/Smell Receptors)",
+      "required_checks": [
+        "Receptor specificity checks (Does mechanism X detect molecule Y?)",
+        "Signal pathway tracing checks (Does signal flow from A to B to C?)",
+        "Correlational validity checks (Is observed perception consistent with physical mechanism?)"
+      ],
+      "rationale": "The fundamental claims are rooted in precise biological mechanisms, requiring validation against established experimental findings in gustation and olfaction."
+    }
+  ],
+  "source_preferences": [
+    {
+      "class": "Peer-Reviewed Scientific Journals (Neurobiology, Sensory Physiology)",
+      "priority_rationale": "Highest necessary authority to ensure mechanisms are accurately represented.",
+      "limitations": [
+        "Potential for excessive jargon requiring careful simplification and analogy.",
+        "Focus may be highly reductionist, potentially overlooking holistic human perception."
+      ]
+    }
+  ],
+  "claim_dimensions": [
+    {
+      "dimension": "Causality",
+      "required": true,
+      "rationale": "The project must explain the causal links: chemical input $\rightarrow$ receptor activation $\rightarrow$ neural signal $\rightarrow$ perception."
+    },
+    {
+      "dimension": "Process/Mechanism",
+      "required": true,
+      "rationale": "The core requirement is to detail the step-by-step biological mechanisms (from taste bud to brain)."
+    },
+    {
+      "dimension": "Consistency and Variability",
+      "required": true,
+      "rationale": "The project must address the variability in human response, linking it to biological/genetic factors."
+    }
+  ],
+  "terminology": [
+    {
+      "term": "Taste",
+      "aliases": [
+        "Gustation"
+      ],
+      "meaning_in_context": "The detection of the five basic chemical sensations (Sweet, Sour, Salty, Bitter, Umami) via specific taste receptors on the tongue."
+    },
+    {
+      "term": "Flavor",
+      "aliases": [
+        "Aroma"
+      ],
+      "meaning_in_context": "The comprehensive, integrated sensory experience derived from the combined input of taste (gustation), smell (olfaction), and neural interpretation."
+    },
+    {
+      "term": "Olfaction",
+      "aliases": [
+        "Sense of Smell"
+      ],
+      "meaning_in_context": "The biological process and perception associated with detecting airborne chemical molecules, which contributes significantly to flavor perception."
+    }
+  ],
+  "policy_rationale": "Scientific accuracy is paramount. The policy must enforce a strict distinction between 'taste' (the initial chemical detection on the tongue) and 'flavor' (the complex, integrated experience in the brain). All claims regarding biological function must be traceable to established, peer-reviewed physiological models, avoiding sensationalism or overly simplistic metaphors that distort the underlying science.",
+  "unresolved_profile_questions": [],
+  "profile_schema_version": "ude.domain_profile.v1",
+  "approval_status": "pending_user_review",
+  "approved_by_user": false,
+  "profile_id": "profile-81cd076fdd8ef7ad4f270742",
+  "profile_hash": "174e82bba252fbf0341cfa12a77160f128b7702096fe4cb3245b34f7c6d6b065"
+}
