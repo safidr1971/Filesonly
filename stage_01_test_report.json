@@ -1,0 +1,29 @@
+{
+  "stage_id": "01_understand_request",
+  "stage_version": "0.2.3",
+  "status": "passed",
+  "created_at_utc": "2026-12-06T08:59:40.935027+00:00",
+  "offline_tests": [
+    "PASS: dynamic request normalization",
+    "PASS: topic-only request is valid; omitted settings remain model-derived",
+    "PASS: model-derived settings resolve and explicit user overrides take precedence",
+    "PASS: missing, empty, zero, and non-finite request values rejected",
+    "PASS: domain profile sealing, validation, and project/hash binding",
+    "PASS: profile tampering rejected",
+    "PASS: combined single-response brief/profile structure validates",
+    "PASS: one-call prompt requests both outputs and global invariants",
+    "PASS: shared contract and both provider adapters are embedded in the Stage 01 cell",
+    "PASS: early failure record handles an uninitialized run ID"
+  ],
+  "live_model_call": {
+    "passed": true,
+    "provider": "ollama",
+    "model": "gemma4:e4b",
+    "elapsed_seconds": 37.305,
+    "call_count": 1
+  },
+  "cell0_handoff_verified": true,
+  "request_sha256": "88a377875e989987169cdb415586ab5d46d49ca5b1442c0cf4242b30fc9460d5",
+  "project_brief_sha256": "cfbd84cf227e0396e073f1adb47bc2a5abf79519360bc82b4455f6fc38f134a3",
+  "domain_profile_sha256": "fed66bc2d33b0018781bdc5cdf7d307fec353c00327b729a6b341a833c2a681b"
+}
