@@ -1,0 +1,223 @@
+{
+  "story_arc": {
+    "The Chemical Detection System (Gustation)": "To establish the foundational biological hardware—the taste buds and their specific receptor mechanisms—and explain how the five basic tastes are chemically detected by the tongue.",
+    "The Sensory Integration Network (Flavor Construction)": "To explain the critical partnership between gustation and olfaction, detailing the complex neural pathways through which disparate sensory signals are combined and interpreted by the brain to create the unified experience of 'flavor.'",
+    "The Subjectivity of Experience (Perceptual Variability)": "To address the final layer of complexity: why individuals perceive the same food differently, exploring the roles of genetics, memory, and environmental exposure in shaping unique taste profiles."
+  },
+  "planning_decisions": [
+    {
+      "decision": "The narrative will prioritize the mechanistic explanation (how receptors work) over the historical or cultural context, aligning with the 'Highly Informative' tone and the domain profile's focus on 'Bio-Chemistry' and 'Sensory Neuroscience'."
+    },
+    {
+      "decision": "The discussion of neural signal integration will be handled in two parts: first, the physical transmission (S8/S9), and second, the psychological influence (S10/S11), ensuring accessibility by separating the hardware from the software."
+    },
+    {
+      "decision": "The unresolved question regarding neuroplasticity and taste memory will be addressed in a dedicated section (S10), framing it as a dynamic aspect of the sensory system rather than a static fact."
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "section_01",
+      "section_index": 1,
+      "beat_start": 1,
+      "beat_end": 12,
+      "section_name": "The Universal Quest for Flavor",
+      "narrative_phase": "Introduction and Hook",
+      "purpose": "To introduce the central mystery: the profound, yet often misunderstood, complexity of human flavor. This sets the stage for a scientific exploration.",
+      "development_goal": "To transition the audience from a simple understanding of 'taste' to the complex concept of 'flavor.'",
+      "exit_condition": "The audience understands that flavor is not just a single sensation, but a multi-layered sensory event.",
+      "distinct_content_boundary": "The philosophical and experiential definition of food and flavor.",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_02",
+      "section_index": 2,
+      "beat_start": 13,
+      "beat_end": 24,
+      "section_name": "The Tongue's Chemical Detectors",
+      "narrative_phase": "Gustation Fundamentals",
+      "purpose": "To introduce the physical mechanism of taste detection: the taste buds, papillae, and the concept of chemical interaction.",
+      "development_goal": "To establish the basic physiological unit (the taste bud) that initiates the gustatory process.",
+      "exit_condition": "The audience understands that taste is a chemical reaction, not a purely neurological one.",
+      "distinct_content_boundary": "Anatomy of the tongue and taste buds; the concept of chemical binding.",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_03",
+      "section_index": 3,
+      "beat_start": 25,
+      "beat_end": 36,
+      "section_name": "The Five Pillars of Taste",
+      "narrative_phase": "Basic Taste Mechanisms",
+      "purpose": "To detail the specific molecular mechanisms of the five basic tastes (sweet, sour, salty, bitter, umami).",
+      "development_goal": "To explain the difference between ion channels (salty/sour) and receptor-mediated signaling (sweet/bitter/umami).",
+      "exit_condition": "The audience can differentiate between the detection mechanisms of the primary taste sensations.",
+      "distinct_content_boundary": "Specific chemical interactions for the five basic tastes (e.g., sodium ion flux, glutamate binding).",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_04",
+      "section_index": 4,
+      "beat_start": 37,
+      "beat_end": 48,
+      "section_name": "The Savory Signal: Umami's Unique Role",
+      "narrative_phase": "Deep Dive: Umami",
+      "purpose": "To focus specifically on umami, explaining its unique detection mechanism (glutamates) and its importance in food richness.",
+      "development_goal": "To provide a detailed, yet accessible, explanation of the fifth taste's chemical signature.",
+      "exit_condition": "The audience understands that umami is a distinct, receptor-mediated sensation crucial for savory depth.",
+      "distinct_content_boundary": "The specific role and detection of glutamates and other savory compounds.",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_05",
+      "section_index": 5,
+      "beat_start": 49,
+      "beat_end": 60,
+      "section_name": "The Hidden Architect: Olfaction's Power",
+      "narrative_phase": "Olfactory Introduction",
+      "purpose": "To transition the focus from the tongue to the nose, establishing the critical role of smell in defining flavor.",
+      "development_goal": "To introduce the concept of volatile organic compounds and the olfactory system's ability to detect thousands of chemicals.",
+      "exit_condition": "The audience recognizes that smell provides the vast majority of the information that constitutes 'flavor.'",
+      "distinct_content_boundary": "The chemical nature of aroma; the difference between taste and aroma.",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_06",
+      "section_index": 6,
+      "beat_start": 61,
+      "beat_end": 72,
+      "section_name": "The Retronasal Journey",
+      "narrative_phase": "Olfactory Mechanism",
+      "purpose": "To explain the specific physiological process of retronasal olfaction—how smells reach the brain when we chew and swallow.",
+      "development_goal": "To illustrate the physical pathway that links the act of eating (gustation) with the perception of aroma (olfaction).",
+      "exit_condition": "The audience understands the mechanics of how food smells reach the olfactory receptors during consumption.",
+      "distinct_content_boundary": "The specific anatomical pathway (nasal cavity to olfactory bulb) during mastication.",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_07",
+      "section_index": 7,
+      "beat_start": 73,
+      "beat_end": 84,
+      "section_name": "The Convergence: Taste Meets Aroma",
+      "narrative_phase": "Synergy and Flavor Definition",
+      "purpose": "To synthesize the two systems, explaining how the brain combines the basic taste signals (tongue) with the complex aroma signals (nose) to create the holistic experience of flavor.",
+      "development_goal": "To define 'flavor' as the integrated output of gustation and olfaction.",
+      "exit_condition": "The audience grasps that flavor is a composite, not a single input.",
+      "distinct_content_boundary": "The conceptual model of flavor as a combined sensory output.",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_08",
+      "section_index": 8,
+      "beat_start": 85,
+      "beat_end": 96,
+      "section_name": "The Neural Highway: Signal Transmission",
+      "narrative_phase": "Neurobiology of Sensation",
+      "purpose": "To trace the physical journey of the sensory signals from the taste buds and olfactory receptors into the central nervous system.",
+      "development_goal": "To introduce the concept of neural firing and signal transduction in a simplified, high-level manner.",
+      "exit_condition": "The audience understands that chemical detection translates into electrical signals that travel to the brain.",
+      "distinct_content_boundary": "The peripheral nerve pathways (cranial nerves) carrying gustatory and olfactory information.",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_09",
+      "section_index": 9,
+      "beat_start": 97,
+      "beat_end": 108,
+      "section_name": "The Brain's Flavor Factory",
+      "narrative_phase": "Sensory Integration and Perception",
+      "purpose": "To explain how the brain's various regions (gustatory cortex, olfactory cortex, etc.) process and integrate these signals into a coherent, meaningful perception.",
+      "development_goal": "To illustrate the complex, non-linear process of sensory integration that defines 'liking' or 'disliking.'",
+      "exit_condition": "The audience understands that the brain is the final arbiter of flavor, not just the receptors.",
+      "distinct_content_boundary": "The role of the cortex and limbic system in interpreting sensory data.",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_10",
+      "section_index": 10,
+      "beat_start": 109,
+      "beat_end": 120,
+      "section_name": "The Memory and Emotion Loop",
+      "narrative_phase": "Psychological Influence",
+      "purpose": "To address the influence of memory and emotion on taste perception, touching upon the unresolved question of neuroplasticity.",
+      "development_goal": "To show that taste is not purely objective; it is filtered through personal history and emotional state.",
+      "exit_condition": "The audience recognizes the dynamic, plastic nature of the taste experience.",
+      "distinct_content_boundary": "The interaction between the taste/smell centers and the limbic system (memory/emotion).",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_11",
+      "section_index": 11,
+      "beat_start": 121,
+      "beat_end": 132,
+      "section_name": "The Genetic Blueprint of Taste",
+      "narrative_phase": "Individual Variability: Genetics",
+      "purpose": "To explore how genetic variations (e.g., receptor gene polymorphisms) dictate individual differences in sensitivity to specific tastes (e.g., bitterness).",
+      "development_goal": "To provide a scientific basis for why some people are genetically more sensitive to certain compounds.",
+      "exit_condition": "The audience understands that biological hardware differences lead to varied sensory thresholds.",
+      "distinct_content_boundary": "Specific genetic factors influencing receptor function and sensitivity.",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_12",
+      "section_index": 12,
+      "beat_start": 133,
+      "beat_end": 144,
+      "section_name": "Culture, Habit, and Preference",
+      "narrative_phase": "Individual Variability: Environment",
+      "purpose": "To explore the environmental and cultural factors that shape taste preference, such as early exposure and learned associations.",
+      "development_goal": "To balance the genetic discussion by showing how experience modifies the innate sensory system.",
+      "exit_condition": "The audience understands that taste is a product of both nature (genes) and nurture (environment).",
+      "distinct_content_boundary": "The role of diet, culture, and learned associations in modifying flavor preference.",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_13",
+      "section_index": 13,
+      "beat_start": 145,
+      "beat_end": 156,
+      "section_name": "The Modifiers: Texture, Temperature, and pH",
+      "narrative_phase": "Expanding the Sensory Scope",
+      "purpose": "To briefly expand the definition of 'flavor' beyond the five basic tastes, incorporating tactile and thermal inputs.",
+      "development_goal": "To show that the overall eating experience involves more than just chemical detection.",
+      "exit_condition": "The audience recognizes that texture (mouthfeel) and temperature are integral components of the flavor profile.",
+      "distinct_content_boundary": "The role of somatosensory input (touch, temperature) in the overall perception of food.",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_14",
+      "section_index": 14,
+      "beat_start": 157,
+      "beat_end": 168,
+      "section_name": "The Frontier of Flavor Science",
+      "narrative_phase": "Future Research and Limitations",
+      "purpose": "To acknowledge the current limitations of scientific knowledge and highlight areas of ongoing research (e.g., personalized nutrition, advanced receptor mapping).",
+      "development_goal": "To maintain the 'Inquisitive' tone by showing that the field is constantly evolving.",
+      "exit_condition": "The audience is aware that the science of taste is still a developing field.",
+      "distinct_content_boundary": "Current research gaps regarding flavor perception and genetic mapping.",
+      "closure_permitted": false
+    },
+    {
+      "section_id": "section_15",
+      "section_index": 15,
+      "beat_start": 169,
+      "beat_end": 180,
+      "section_name": "The Symphony of Sensation",
+      "narrative_phase": "Conclusion and Synthesis",
+      "purpose": "To provide a final, powerful synthesis of all concepts—from the molecular receptor to the complex neural interpretation—to leave the audience with a sense of wonder.",
+      "development_goal": "To resolve the narrative arc by demonstrating the astonishing complexity of the human sensory system.",
+      "exit_condition": "The audience has a comprehensive, integrated understanding of how taste and flavor are created.",
+      "distinct_content_boundary": "Final summary of the interconnectedness of gustation, olfaction, and neurobiology.",
+      "closure_permitted": true
+    }
+  ],
+  "unresolved_items": [
+    {
+      "item": "How deep should the discussion of neuroplasticity and taste memory be, balancing scientific richness with accessibility?",
+      "handling": "Addressed in Section 10 ('The Memory and Emotion Loop'), framing it as a dynamic, influential factor rather than a detailed biological mechanism."
+    }
+  ],
+  "expected_beat_count": 180,
+  "section_count": 15
+}

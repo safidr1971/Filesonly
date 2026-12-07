@@ -1,0 +1,134 @@
+{
+  "stage_id": "02_story_planning",
+  "stage_version": "0.3.1",
+  "created_at_utc": "2026-12-07T18:20:35.647348+00:00",
+  "offline_tests": [
+    {
+      "name": "schedule creates 12 contiguous 10-second slots for 120 seconds",
+      "status": "passed"
+    },
+    {
+      "name": "schedule handles a final partial slot without exceeding duration",
+      "status": "passed"
+    },
+    {
+      "name": "stage 01 validation rejects missing authoritative topic",
+      "status": "passed"
+    },
+    {
+      "name": "Ollama host normalization adds http scheme when omitted",
+      "status": "passed"
+    },
+    {
+      "name": "Ollama host normalization preserves explicit https scheme",
+      "status": "passed"
+    },
+    {
+      "name": "Python envelope ignores model-supplied project ID and metadata",
+      "status": "passed"
+    },
+    {
+      "name": "Python envelope generates exact beat indices and timings",
+      "status": "passed"
+    },
+    {
+      "name": "project-specific narrative architecture is preserved without fixed arc keys",
+      "status": "passed"
+    },
+    {
+      "name": "narrative validator rejects 11 instead of 12 beats",
+      "status": "passed"
+    },
+    {
+      "name": "narrative validator rejects duplicate/missing narrative fields",
+      "status": "passed"
+    },
+    {
+      "name": "narrative validator rejects malformed unresolved-item structures",
+      "status": "passed"
+    },
+    {
+      "name": "assembled plan rejects corrupted Python-generated timing",
+      "status": "passed"
+    },
+    {
+      "name": "assembled plan accepts a structurally valid fixture",
+      "status": "passed"
+    },
+    {
+      "name": "Stage 01 bundle accepts distinct profile label while verifying all hashes and manifest links",
+      "status": "passed"
+    },
+    {
+      "name": "domain profile canonical hash and content-derived identity are verified",
+      "status": "passed"
+    },
+    {
+      "name": "domain profile hash tampering is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "domain profile bound to a different project is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "domain profile identity tampering is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "Stage 02 review receipt must match exact profile and settings hashes",
+      "status": "passed"
+    },
+    {
+      "name": "pending or absent review approval is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "review approval is bound to the exact verified brief hash",
+      "status": "passed"
+    },
+    {
+      "name": "explicit review refusal stops before approval is recorded",
+      "status": "passed"
+    },
+    {
+      "name": "notebook entrypoint exits cleanly on success and raises on failure",
+      "status": "passed"
+    },
+    {
+      "name": "blueprint prompt explicitly matches the minimum story-arc validator contract",
+      "status": "passed"
+    },
+    {
+      "name": "blueprint allocates every timed position exactly once and reserves final closure",
+      "status": "passed"
+    },
+    {
+      "name": "blueprint rejects early closure permission",
+      "status": "passed"
+    },
+    {
+      "name": "section-bound generation rejects wrong section and premature closure",
+      "status": "passed"
+    },
+    {
+      "name": "quality gate rejects premature conclusion followed by repetitive filler",
+      "status": "passed"
+    },
+    {
+      "name": "quality gate rejects a low-novelty section",
+      "status": "passed"
+    },
+    {
+      "name": "beat batch prompt binds exact positions to the whole-story blueprint",
+      "status": "passed"
+    },
+    {
+      "name": "mocked blueprint-first pipeline completes, audits and persists all artifacts",
+      "status": "passed"
+    }
+  ],
+  "passed": 31,
+  "failed": 0,
+  "status": "passed"
+}
