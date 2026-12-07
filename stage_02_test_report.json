@@ -1,0 +1,130 @@
+{
+  "stage_id": "02_story_planning",
+  "stage_version": "0.2.3",
+  "created_at_utc": "2026-12-07T13:55:21.776533+00:00",
+  "offline_tests": [
+    {
+      "name": "schedule creates 12 contiguous 10-second slots for 120 seconds",
+      "status": "passed"
+    },
+    {
+      "name": "schedule handles a final partial slot without exceeding duration",
+      "status": "passed"
+    },
+    {
+      "name": "stage 01 validation rejects missing authoritative topic",
+      "status": "passed"
+    },
+    {
+      "name": "Ollama host normalization adds http scheme when omitted",
+      "status": "passed"
+    },
+    {
+      "name": "Ollama host normalization preserves explicit https scheme",
+      "status": "passed"
+    },
+    {
+      "name": "Python envelope ignores model-supplied project ID and metadata",
+      "status": "passed"
+    },
+    {
+      "name": "Python envelope generates exact beat indices and timings",
+      "status": "passed"
+    },
+    {
+      "name": "project-specific narrative architecture is preserved without fixed arc keys",
+      "status": "passed"
+    },
+    {
+      "name": "narrative validator rejects 11 instead of 12 beats",
+      "status": "passed"
+    },
+    {
+      "name": "narrative validator rejects duplicate/missing narrative fields",
+      "status": "passed"
+    },
+    {
+      "name": "narrative validator rejects malformed unresolved-item structures",
+      "status": "passed"
+    },
+    {
+      "name": "assembled plan rejects corrupted Python-generated timing",
+      "status": "passed"
+    },
+    {
+      "name": "bounded narrative recovery repairs one invalid model response",
+      "status": "passed"
+    },
+    {
+      "name": "11 valid beats are preserved and only the missing final beat is requested",
+      "status": "passed"
+    },
+    {
+      "name": "targeted continuation rejects duplicate or excess beats",
+      "status": "passed"
+    },
+    {
+      "name": "large partial narratives recover iteratively across multiple short continuation batches",
+      "status": "passed"
+    },
+    {
+      "name": "continuation with no valid progress stops after bounded consecutive failures",
+      "status": "passed"
+    },
+    {
+      "name": "failed narrative attempts retain per-attempt diagnostics",
+      "status": "passed"
+    },
+    {
+      "name": "bounded narrative recovery stops after two invalid responses",
+      "status": "passed"
+    },
+    {
+      "name": "assembled plan accepts a structurally valid fixture",
+      "status": "passed"
+    },
+    {
+      "name": "Stage 01 bundle accepts distinct profile label while verifying all hashes and manifest links",
+      "status": "passed"
+    },
+    {
+      "name": "domain profile canonical hash and content-derived identity are verified",
+      "status": "passed"
+    },
+    {
+      "name": "domain profile hash tampering is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "domain profile bound to a different project is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "domain profile identity tampering is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "Stage 02 review receipt must match exact profile and settings hashes",
+      "status": "passed"
+    },
+    {
+      "name": "pending or absent review approval is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "review approval is bound to the exact verified brief hash",
+      "status": "passed"
+    },
+    {
+      "name": "explicit review refusal stops before approval is recorded",
+      "status": "passed"
+    },
+    {
+      "name": "notebook entrypoint exits cleanly on success and raises on failure",
+      "status": "passed"
+    }
+  ],
+  "passed": 30,
+  "failed": 0,
+  "status": "passed"
+}

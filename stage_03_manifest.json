@@ -1,0 +1,3378 @@
+{
+  "stage_id": "03_atomic_claims",
+  "stage_version": "0.1.12",
+  "implementation_revision": "profile-bound-adaptive-batched-extraction-recovery-1",
+  "schema_version": "ude.atomic_claims.v1",
+  "run_id": "20261207_140555_843853_8384debc",
+  "started_at_utc": "2026-12-07T14:05:55.844097+00:00",
+  "status": "passed",
+  "execution_status": "passed",
+  "structural_validation_status": "passed",
+  "evidence_sufficiency_status": "not_applicable",
+  "human_approval_status": "stage_02_profile_settings_approval_verified",
+  "current_operation": "completed",
+  "last_completed_operation": "output_verified",
+  "scope": {
+    "research_performed": false,
+    "evidence_extracted": false,
+    "claims_approved": false
+  },
+  "profile_id": "profile-10a84a806d6f45b4cb746c42",
+  "profile_hash": "d9971062eaa684563f3b4f7c9d5c9816d970eefe2f18bde087300e55f035c650",
+  "completed_at_utc": "2026-12-07T14:24:13.698642+00:00",
+  "input": {
+    "stage_02_plan_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_135521_764266_b4209595/02_story_plan.json",
+    "stage_02_plan_sha256": "029170670c5f001fab0ceb50edab236a4690b542af3bc6e429056e349b3479cf",
+    "stage_02_manifest_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_135521_764266_b4209595/stage_02_manifest.json",
+    "stage_02_manifest_sha256": "789b5f5818ce49b8a68663d3a957f257b6449cfc49e8208939540c40c2ea22ba",
+    "project_id": "how-do-humans-taste-food-explore-the-science-of-taste-and-flavor-expla-2dc6432e66a0b469",
+    "profile_id": "profile-10a84a806d6f45b4cb746c42",
+    "profile_hash": "d9971062eaa684563f3b4f7c9d5c9816d970eefe2f18bde087300e55f035c650",
+    "profile_schema_version": "ude.domain_profile.v1",
+    "domain_profile_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_01/20261207_135405_336282_831ecab2/domain_profile.json",
+    "domain_profile_artifact_sha256": "7f07f81e01e6d92df6650913a6767e9c6f534142f35e73095dd3a29ecb1bd29a"
+  },
+  "runtime": {
+    "ollama_version": "0.40.21",
+    "model": "gemma4:e4b",
+    "num_ctx": 16384,
+    "keep_alive": "24h",
+    "resident_models": [
+      "gemma4:e4b"
+    ]
+  },
+  "model_metrics": {
+    "initial_extraction": {
+      "batch_count": 13,
+      "batches": [
+        {
+          "lineage": "initial_001",
+          "beat_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 3182,
+            "generated_tokens": 4435,
+            "response_chars": 10628,
+            "response_sha256": "4fdf49dbfd776fab48440e567ba5524595dcc95f278c9d9576838fa459557d76",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "initial_002",
+          "beat_indices": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 3249,
+            "generated_tokens": 5571,
+            "response_chars": 13946,
+            "response_sha256": "3fd30458ac7dbc76e04a0e43420be8a6374bcd63d756d89490f426aae303786c",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "initial_003",
+          "beat_indices": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 3152,
+            "generated_tokens": 3373,
+            "response_chars": 9628,
+            "response_sha256": "157195ff2d76404f82b421407eebb959ca72f91d5e86bf8191e99f6aefe63602",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "initial_004",
+          "beat_indices": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 3155,
+            "generated_tokens": 5166,
+            "response_chars": 12227,
+            "response_sha256": "22282d3b66fa1b06f86f043c9bb94b0b854d78f433ae2d05e78033e774655475",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "initial_005",
+          "beat_indices": [
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 3218,
+            "generated_tokens": 5230,
+            "response_chars": 12204,
+            "response_sha256": "66fec8152088d629cd4ed3b860f72fa68e676c927b95644b23cf10ef8e0ff267",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "initial_006",
+          "beat_indices": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 3211,
+            "generated_tokens": 3789,
+            "response_chars": 9639,
+            "response_sha256": "d2f3389aebfe4ad404ca0a4d2734b7490f62bf0ab3f69da5a6e005fb746c21e7",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "initial_007",
+          "beat_indices": [
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 3233,
+            "generated_tokens": 5231,
+            "response_chars": 14251,
+            "response_sha256": "fdd54c7ef5bf41896d340ef97c2d997e7916e78b2245be3744a4e83c5ac0a245",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "initial_008",
+          "beat_indices": [
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 3193,
+            "generated_tokens": 4725,
+            "response_chars": 12212,
+            "response_sha256": "6b0bdb2211dffcf65ef4308cef33fea17f06684b669e0b54c84b06834b5e4bf1",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "initial_009",
+          "beat_indices": [
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 3233,
+            "generated_tokens": 3869,
+            "response_chars": 8417,
+            "response_sha256": "122e01cb55698ffa91319c81f15bba2d6c455937bff24550d4ce95b84a8cedc5",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "initial_010",
+          "beat_indices": [
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 3150,
+            "generated_tokens": 3151,
+            "response_chars": 8333,
+            "response_sha256": "b169a6c11cc6d50e8a372dd023fce74264b1703a927acf23ddef45fe4a9b8b47",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "initial_011",
+          "beat_indices": [
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 3146,
+            "generated_tokens": 1856,
+            "response_chars": 3523,
+            "response_sha256": "d66989b861489480666594ce9618be69d5538f28cb91a66390c2af5d8d658888",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "initial_012",
+          "beat_indices": [
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 3222,
+            "generated_tokens": 1930,
+            "response_chars": 3697,
+            "response_sha256": "121a4e8273c2be7179fb65b081932282696c4ecb15542dba0c494b056a348c8c",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "initial_013",
+          "beat_indices": [
+            157,
+            158,
+            159,
+            160
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 2224,
+            "generated_tokens": 1405,
+            "response_chars": 2190,
+            "response_sha256": "d636df1b3519c61ebb439820b80590267e976e19d42b02af9b81a0b6c0835aec",
+            "truncated": false
+          }
+        }
+      ],
+      "output_budget_ratio": 0.55
+    },
+    "focused_recovery": {
+      "batch_count": 12,
+      "batches": [
+        {
+          "lineage": "001",
+          "beat_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 2478,
+            "generated_tokens": 3576,
+            "response_chars": 9389,
+            "response_sha256": "846afd9c671b51784b72814027e815044094f40c70427f1b1e6c9c8a30edb87c",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "002",
+          "beat_indices": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 2504,
+            "generated_tokens": 523,
+            "response_chars": 18,
+            "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "003",
+          "beat_indices": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 2452,
+            "generated_tokens": 265,
+            "response_chars": 18,
+            "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "004",
+          "beat_indices": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 2486,
+            "generated_tokens": 320,
+            "response_chars": 18,
+            "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "005",
+          "beat_indices": [
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 2519,
+            "generated_tokens": 443,
+            "response_chars": 18,
+            "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "006",
+          "beat_indices": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 2507,
+            "generated_tokens": 377,
+            "response_chars": 18,
+            "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "007",
+          "beat_indices": [
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 2516,
+            "generated_tokens": 361,
+            "response_chars": 18,
+            "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "008",
+          "beat_indices": [
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 2484,
+            "generated_tokens": 524,
+            "response_chars": 18,
+            "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "009",
+          "beat_indices": [
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 2517,
+            "generated_tokens": 328,
+            "response_chars": 18,
+            "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "010",
+          "beat_indices": [
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 2476,
+            "generated_tokens": 483,
+            "response_chars": 18,
+            "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "011",
+          "beat_indices": [
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 2507,
+            "generated_tokens": 479,
+            "response_chars": 18,
+            "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+            "truncated": false
+          }
+        },
+        {
+          "lineage": "012",
+          "beat_indices": [
+            157,
+            158,
+            159,
+            160
+          ],
+          "metrics": {
+            "done_reason": "stop",
+            "prompt_tokens": 1841,
+            "generated_tokens": 241,
+            "response_chars": 18,
+            "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+            "truncated": false
+          }
+        }
+      ]
+    },
+    "attempt_count": 33,
+    "rejected_recovery_candidates": [
+      {
+        "category": "claims",
+        "index": 1,
+        "beat_index": 2,
+        "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+      },
+      {
+        "category": "claims",
+        "index": 2,
+        "beat_index": 3,
+        "reason": "ValueError: Claim 1 predicate is not anchored in source_text."
+      },
+      {
+        "category": "claims",
+        "index": 3,
+        "beat_index": 4,
+        "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+      },
+      {
+        "category": "claims",
+        "index": 4,
+        "beat_index": 5,
+        "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+      },
+      {
+        "category": "claims",
+        "index": 5,
+        "beat_index": 6,
+        "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+      },
+      {
+        "category": "claims",
+        "index": 6,
+        "beat_index": 7,
+        "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+      },
+      {
+        "category": "claims",
+        "index": 7,
+        "beat_index": 8,
+        "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+      },
+      {
+        "category": "claims",
+        "index": 8,
+        "beat_index": 9,
+        "reason": "ValueError: Claim 1 predicate is not anchored in source_text."
+      },
+      {
+        "category": "claims",
+        "index": 9,
+        "beat_index": 10,
+        "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+      },
+      {
+        "category": "claims",
+        "index": 10,
+        "beat_index": 11,
+        "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+      },
+      {
+        "category": "claims",
+        "index": 11,
+        "beat_index": 12,
+        "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+      },
+      {
+        "category": "claims",
+        "index": 12,
+        "beat_index": 13,
+        "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+      },
+      {
+        "category": "claims",
+        "index": 13,
+        "beat_index": 14,
+        "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+      }
+    ]
+  },
+  "model_attempts": [
+    {
+      "attempt": "initial_001",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_001_001.txt",
+      "response_sha256": "4fdf49dbfd776fab48440e567ba5524595dcc95f278c9d9576838fa459557d76",
+      "response_chars": 10628,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3182,
+        "generated_tokens": 4435,
+        "response_chars": 10628,
+        "response_sha256": "4fdf49dbfd776fab48440e567ba5524595dcc95f278c9d9576838fa459557d76",
+        "truncated": false
+      },
+      "beat_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "validation_status": "correction_required",
+      "validation_error": "ValueError: Claim 1 predicate is not anchored in source_text."
+    },
+    {
+      "attempt": "initial_001_correction",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_001_correction_002.txt",
+      "response_sha256": "d6586bf4cca1ebcc466a27253ea02ff3803d556df3b7876068c328ab19894dca",
+      "response_chars": 3413,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3280,
+        "generated_tokens": 1856,
+        "response_chars": 3413,
+        "response_sha256": "d6586bf4cca1ebcc466a27253ea02ff3803d556df3b7876068c328ab19894dca",
+        "truncated": false
+      },
+      "beat_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "validation_status": "passed",
+      "rejected_candidates": [],
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "initial_002",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_002_003.txt",
+      "response_sha256": "3fd30458ac7dbc76e04a0e43420be8a6374bcd63d756d89490f426aae303786c",
+      "response_chars": 13946,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3249,
+        "generated_tokens": 5571,
+        "response_chars": 13946,
+        "response_sha256": "3fd30458ac7dbc76e04a0e43420be8a6374bcd63d756d89490f426aae303786c",
+        "truncated": false
+      },
+      "beat_indices": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "validation_status": "correction_required",
+      "validation_error": "ValueError: Claim 2 predicate is not anchored in source_text."
+    },
+    {
+      "attempt": "initial_002_correction",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_002_correction_004.txt",
+      "response_sha256": "c351710c9b68a632ab1961783e8f11bcb6070c138c83f3a54fa7eb7072b8c4bc",
+      "response_chars": 9297,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3347,
+        "generated_tokens": 4488,
+        "response_chars": 9297,
+        "response_sha256": "c351710c9b68a632ab1961783e8f11bcb6070c138c83f3a54fa7eb7072b8c4bc",
+        "truncated": false
+      },
+      "beat_indices": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "validation_status": "passed",
+      "rejected_candidates": [],
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "initial_003",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_003_005.txt",
+      "response_sha256": "157195ff2d76404f82b421407eebb959ca72f91d5e86bf8191e99f6aefe63602",
+      "response_chars": 9628,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3152,
+        "generated_tokens": 3373,
+        "response_chars": 9628,
+        "response_sha256": "157195ff2d76404f82b421407eebb959ca72f91d5e86bf8191e99f6aefe63602",
+        "truncated": false
+      },
+      "beat_indices": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "validation_status": "passed"
+    },
+    {
+      "attempt": "initial_004",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_004_006.txt",
+      "response_sha256": "22282d3b66fa1b06f86f043c9bb94b0b854d78f433ae2d05e78033e774655475",
+      "response_chars": 12227,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3155,
+        "generated_tokens": 5166,
+        "response_chars": 12227,
+        "response_sha256": "22282d3b66fa1b06f86f043c9bb94b0b854d78f433ae2d05e78033e774655475",
+        "truncated": false
+      },
+      "beat_indices": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "validation_status": "correction_required",
+      "validation_error": "ValueError: Claim 8 predicate is not anchored in source_text."
+    },
+    {
+      "attempt": "initial_004_correction",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_004_correction_007.txt",
+      "response_sha256": "0c84b8f563c4387064158340d40f082428810cdce6363dbf0e179fd32a67a00f",
+      "response_chars": 3736,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3253,
+        "generated_tokens": 2322,
+        "response_chars": 3736,
+        "response_sha256": "0c84b8f563c4387064158340d40f082428810cdce6363dbf0e179fd32a67a00f",
+        "truncated": false
+      },
+      "beat_indices": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "validation_status": "passed",
+      "rejected_candidates": [],
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "initial_005",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_005_008.txt",
+      "response_sha256": "66fec8152088d629cd4ed3b860f72fa68e676c927b95644b23cf10ef8e0ff267",
+      "response_chars": 12204,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3218,
+        "generated_tokens": 5230,
+        "response_chars": 12204,
+        "response_sha256": "66fec8152088d629cd4ed3b860f72fa68e676c927b95644b23cf10ef8e0ff267",
+        "truncated": false
+      },
+      "beat_indices": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "validation_status": "correction_required",
+      "validation_error": "ValueError: Claim 1 missing non-empty predicate."
+    },
+    {
+      "attempt": "initial_005_correction",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_005_correction_009.txt",
+      "response_sha256": "8b2571cce7918c08b98477cafaa432d5247e5c166a84f3402b927b6be0492a1e",
+      "response_chars": 14725,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3313,
+        "generated_tokens": 5515,
+        "response_chars": 14725,
+        "response_sha256": "8b2571cce7918c08b98477cafaa432d5247e5c166a84f3402b927b6be0492a1e",
+        "truncated": false
+      },
+      "beat_indices": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "validation_status": "passed_with_rejections",
+      "rejected_candidates": [
+        {
+          "category": "claims",
+          "index": 1,
+          "beat_index": 54,
+          "reason": "ValueError: Claim 1 predicate is not anchored in source_text."
+        },
+        {
+          "category": "claims",
+          "index": 4,
+          "beat_index": 57,
+          "reason": "ValueError: Claim 1 predicate is not anchored in source_text."
+        },
+        {
+          "category": "claims",
+          "index": 7,
+          "beat_index": 60,
+          "reason": "ValueError: Claim 1 predicate is not anchored in source_text."
+        },
+        {
+          "category": "claims",
+          "index": 8,
+          "beat_index": 61,
+          "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+        },
+        {
+          "category": "claims",
+          "index": 9,
+          "beat_index": 62,
+          "reason": "ValueError: Claim 1 predicate is not anchored in source_text."
+        },
+        {
+          "category": "claims",
+          "index": 10,
+          "beat_index": 63,
+          "reason": "ValueError: Claim 1 predicate is not anchored in source_text."
+        },
+        {
+          "category": "claims",
+          "index": 13,
+          "beat_index": 66,
+          "reason": "ValueError: Claim 1 predicate is not anchored in source_text."
+        }
+      ],
+      "rejected_candidate_count": 7
+    },
+    {
+      "attempt": "initial_006",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_006_010.txt",
+      "response_sha256": "d2f3389aebfe4ad404ca0a4d2734b7490f62bf0ab3f69da5a6e005fb746c21e7",
+      "response_chars": 9639,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3211,
+        "generated_tokens": 3789,
+        "response_chars": 9639,
+        "response_sha256": "d2f3389aebfe4ad404ca0a4d2734b7490f62bf0ab3f69da5a6e005fb746c21e7",
+        "truncated": false
+      },
+      "beat_indices": [
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "validation_status": "correction_required",
+      "validation_error": "ValueError: Model claim 8 source_span is not an exact contiguous substring of allowed beat text."
+    },
+    {
+      "attempt": "initial_006_correction",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_006_correction_011.txt",
+      "response_sha256": "e79bdc40e0b3888c6136ca7d4250e644b64acc14629d6595e4e271f8e9576a34",
+      "response_chars": 11446,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3315,
+        "generated_tokens": 4977,
+        "response_chars": 11446,
+        "response_sha256": "e79bdc40e0b3888c6136ca7d4250e644b64acc14629d6595e4e271f8e9576a34",
+        "truncated": false
+      },
+      "beat_indices": [
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "validation_status": "passed_with_rejections",
+      "rejected_candidates": [
+        {
+          "category": "claims",
+          "index": 7,
+          "beat_index": 73,
+          "reason": "ValueError: Claim 1 subject/predicate must be exact phrases in the source span."
+        },
+        {
+          "category": "claims",
+          "index": 9,
+          "beat_index": 75,
+          "reason": "Candidate was demoted as rhetorical framing."
+        },
+        {
+          "category": "claims",
+          "index": 10,
+          "beat_index": 76,
+          "reason": "Candidate was demoted as rhetorical framing."
+        },
+        {
+          "category": "claims",
+          "index": 13,
+          "beat_index": 79,
+          "reason": "Candidate was demoted as rhetorical framing."
+        }
+      ],
+      "rejected_candidate_count": 4
+    },
+    {
+      "attempt": "initial_007",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_007_012.txt",
+      "response_sha256": "fdd54c7ef5bf41896d340ef97c2d997e7916e78b2245be3744a4e83c5ac0a245",
+      "response_chars": 14251,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3233,
+        "generated_tokens": 5231,
+        "response_chars": 14251,
+        "response_sha256": "fdd54c7ef5bf41896d340ef97c2d997e7916e78b2245be3744a4e83c5ac0a245",
+        "truncated": false
+      },
+      "beat_indices": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "validation_status": "correction_required",
+      "validation_error": "ValueError: Claim 10 missing non-empty subject."
+    },
+    {
+      "attempt": "initial_007_correction",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_007_correction_013.txt",
+      "response_sha256": "c05a6f0d4fab54aa49eb085ddaf7a6d8da65444c2e07160daf4f51e3c23adae8",
+      "response_chars": 14934,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3329,
+        "generated_tokens": 4026,
+        "response_chars": 14934,
+        "response_sha256": "c05a6f0d4fab54aa49eb085ddaf7a6d8da65444c2e07160daf4f51e3c23adae8",
+        "truncated": false
+      },
+      "beat_indices": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "validation_status": "passed_with_rejections",
+      "rejected_candidates": [
+        {
+          "category": "claims",
+          "index": 10,
+          "beat_index": 89,
+          "reason": "ValueError: Claim 1 subject is not anchored in source_text."
+        }
+      ],
+      "rejected_candidate_count": 1
+    },
+    {
+      "attempt": "initial_008",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_008_014.txt",
+      "response_sha256": "6b0bdb2211dffcf65ef4308cef33fea17f06684b669e0b54c84b06834b5e4bf1",
+      "response_chars": 12212,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3193,
+        "generated_tokens": 4725,
+        "response_chars": 12212,
+        "response_sha256": "6b0bdb2211dffcf65ef4308cef33fea17f06684b669e0b54c84b06834b5e4bf1",
+        "truncated": false
+      },
+      "beat_indices": [
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "validation_status": "correction_required",
+      "validation_error": "ValueError: Model claim 6 source_span is not an exact contiguous substring of allowed beat text."
+    },
+    {
+      "attempt": "initial_008_correction",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_008_correction_015.txt",
+      "response_sha256": "ac3a7568cd746b45862e8f0de9c3ff05d77a019ad4b1c05de60cb27b4d65cedd",
+      "response_chars": 14314,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3297,
+        "generated_tokens": 5869,
+        "response_chars": 14314,
+        "response_sha256": "ac3a7568cd746b45862e8f0de9c3ff05d77a019ad4b1c05de60cb27b4d65cedd",
+        "truncated": false
+      },
+      "beat_indices": [
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "validation_status": "passed_with_rejections",
+      "rejected_candidates": [
+        {
+          "category": "claims",
+          "index": 4,
+          "beat_index": 96,
+          "reason": "ValueError: Model claim 1 source_span is not an exact contiguous substring of allowed beat text."
+        },
+        {
+          "category": "claims",
+          "index": 6,
+          "beat_index": 98,
+          "reason": "ValueError: Model claim 1 source_span is not an exact contiguous substring of allowed beat text."
+        },
+        {
+          "category": "claims",
+          "index": 7,
+          "beat_index": 99,
+          "reason": "ValueError: Model claim 1 source_span is not an exact contiguous substring of allowed beat text."
+        },
+        {
+          "category": "claims",
+          "index": 9,
+          "beat_index": 101,
+          "reason": "ValueError: Model claim 1 source_span is not an exact contiguous substring of allowed beat text."
+        },
+        {
+          "category": "claims",
+          "index": 10,
+          "beat_index": 102,
+          "reason": "ValueError: Model claim 1 source_span is not an exact contiguous substring of allowed beat text."
+        },
+        {
+          "category": "claims",
+          "index": 11,
+          "beat_index": 103,
+          "reason": "ValueError: Model claim 1 source_span is not an exact contiguous substring of allowed beat text."
+        },
+        {
+          "category": "claims",
+          "index": 13,
+          "beat_index": 104,
+          "reason": "ValueError: Model claim 1 source_span is not an exact contiguous substring of allowed beat text."
+        }
+      ],
+      "rejected_candidate_count": 7
+    },
+    {
+      "attempt": "initial_009",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_009_016.txt",
+      "response_sha256": "122e01cb55698ffa91319c81f15bba2d6c455937bff24550d4ce95b84a8cedc5",
+      "response_chars": 8417,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3233,
+        "generated_tokens": 3869,
+        "response_chars": 8417,
+        "response_sha256": "122e01cb55698ffa91319c81f15bba2d6c455937bff24550d4ce95b84a8cedc5",
+        "truncated": false
+      },
+      "beat_indices": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "validation_status": "correction_required",
+      "validation_error": "ValueError: Claim 2 predicate is not anchored in source_text."
+    },
+    {
+      "attempt": "initial_009_correction",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_009_correction_017.txt",
+      "response_sha256": "da3bd238fbc3c85e835b267960b3116ee005e79afb7ad73a507c7642ace31420",
+      "response_chars": 7103,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3331,
+        "generated_tokens": 3357,
+        "response_chars": 7103,
+        "response_sha256": "da3bd238fbc3c85e835b267960b3116ee005e79afb7ad73a507c7642ace31420",
+        "truncated": false
+      },
+      "beat_indices": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "validation_status": "passed_with_rejections",
+      "rejected_candidates": [
+        {
+          "category": "claims",
+          "index": 5,
+          "beat_index": 115,
+          "reason": "ValueError: Claim 1 missing non-empty subject."
+        }
+      ],
+      "rejected_candidate_count": 1
+    },
+    {
+      "attempt": "initial_010",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_010_018.txt",
+      "response_sha256": "b169a6c11cc6d50e8a372dd023fce74264b1703a927acf23ddef45fe4a9b8b47",
+      "response_chars": 8333,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3150,
+        "generated_tokens": 3151,
+        "response_chars": 8333,
+        "response_sha256": "b169a6c11cc6d50e8a372dd023fce74264b1703a927acf23ddef45fe4a9b8b47",
+        "truncated": false
+      },
+      "beat_indices": [
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "validation_status": "passed"
+    },
+    {
+      "attempt": "initial_011",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_011_019.txt",
+      "response_sha256": "d66989b861489480666594ce9618be69d5538f28cb91a66390c2af5d8d658888",
+      "response_chars": 3523,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3146,
+        "generated_tokens": 1856,
+        "response_chars": 3523,
+        "response_sha256": "d66989b861489480666594ce9618be69d5538f28cb91a66390c2af5d8d658888",
+        "truncated": false
+      },
+      "beat_indices": [
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143
+      ],
+      "validation_status": "passed"
+    },
+    {
+      "attempt": "initial_012",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_012_020.txt",
+      "response_sha256": "121a4e8273c2be7179fb65b081932282696c4ecb15542dba0c494b056a348c8c",
+      "response_chars": 3697,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 3222,
+        "generated_tokens": 1930,
+        "response_chars": 3697,
+        "response_sha256": "121a4e8273c2be7179fb65b081932282696c4ecb15542dba0c494b056a348c8c",
+        "truncated": false
+      },
+      "beat_indices": [
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156
+      ],
+      "validation_status": "passed"
+    },
+    {
+      "attempt": "initial_013",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_013_021.txt",
+      "response_sha256": "d636df1b3519c61ebb439820b80590267e976e19d42b02af9b81a0b6c0835aec",
+      "response_chars": 2190,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2224,
+        "generated_tokens": 1405,
+        "response_chars": 2190,
+        "response_sha256": "d636df1b3519c61ebb439820b80590267e976e19d42b02af9b81a0b6c0835aec",
+        "truncated": false
+      },
+      "beat_indices": [
+        157,
+        158,
+        159,
+        160
+      ],
+      "validation_status": "passed"
+    },
+    {
+      "attempt": "focused_recovery_001",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_001_001.txt",
+      "response_sha256": "846afd9c671b51784b72814027e815044094f40c70427f1b1e6c9c8a30edb87c",
+      "response_chars": 9389,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2478,
+        "generated_tokens": 3576,
+        "response_chars": 9389,
+        "response_sha256": "846afd9c671b51784b72814027e815044094f40c70427f1b1e6c9c8a30edb87c",
+        "truncated": false
+      },
+      "beat_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "validation_status": "passed_with_rejections",
+      "rejected_candidate_count": 13
+    },
+    {
+      "attempt": "focused_recovery_002",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_002_002.txt",
+      "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "response_chars": 18,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2504,
+        "generated_tokens": 523,
+        "response_chars": 18,
+        "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+        "truncated": false
+      },
+      "beat_indices": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "validation_status": "passed",
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "focused_recovery_003",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_003_003.txt",
+      "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "response_chars": 18,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2452,
+        "generated_tokens": 265,
+        "response_chars": 18,
+        "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+        "truncated": false
+      },
+      "beat_indices": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "validation_status": "passed",
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "focused_recovery_004",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_004_004.txt",
+      "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "response_chars": 18,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2486,
+        "generated_tokens": 320,
+        "response_chars": 18,
+        "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+        "truncated": false
+      },
+      "beat_indices": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "validation_status": "passed",
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "focused_recovery_005",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_005_005.txt",
+      "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "response_chars": 18,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2519,
+        "generated_tokens": 443,
+        "response_chars": 18,
+        "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+        "truncated": false
+      },
+      "beat_indices": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "validation_status": "passed",
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "focused_recovery_006",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_006_006.txt",
+      "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "response_chars": 18,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2507,
+        "generated_tokens": 377,
+        "response_chars": 18,
+        "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+        "truncated": false
+      },
+      "beat_indices": [
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "validation_status": "passed",
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "focused_recovery_007",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_007_007.txt",
+      "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "response_chars": 18,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2516,
+        "generated_tokens": 361,
+        "response_chars": 18,
+        "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+        "truncated": false
+      },
+      "beat_indices": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "validation_status": "passed",
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "focused_recovery_008",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_008_008.txt",
+      "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "response_chars": 18,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2484,
+        "generated_tokens": 524,
+        "response_chars": 18,
+        "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+        "truncated": false
+      },
+      "beat_indices": [
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "validation_status": "passed",
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "focused_recovery_009",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_009_009.txt",
+      "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "response_chars": 18,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2517,
+        "generated_tokens": 328,
+        "response_chars": 18,
+        "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+        "truncated": false
+      },
+      "beat_indices": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "validation_status": "passed",
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "focused_recovery_010",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_010_010.txt",
+      "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "response_chars": 18,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2476,
+        "generated_tokens": 483,
+        "response_chars": 18,
+        "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+        "truncated": false
+      },
+      "beat_indices": [
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143
+      ],
+      "validation_status": "passed",
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "focused_recovery_011",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_011_011.txt",
+      "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "response_chars": 18,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 2507,
+        "generated_tokens": 479,
+        "response_chars": 18,
+        "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+        "truncated": false
+      },
+      "beat_indices": [
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156
+      ],
+      "validation_status": "passed",
+      "rejected_candidate_count": 0
+    },
+    {
+      "attempt": "focused_recovery_012",
+      "response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_012_012.txt",
+      "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "response_chars": 18,
+      "metrics": {
+        "done_reason": "stop",
+        "prompt_tokens": 1841,
+        "generated_tokens": 241,
+        "response_chars": 18,
+        "response_sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+        "truncated": false
+      },
+      "beat_indices": [
+        157,
+        158,
+        159,
+        160
+      ],
+      "validation_status": "passed",
+      "rejected_candidate_count": 0
+    }
+  ],
+  "outputs": {
+    "atomic_claims": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/03_atomic_claims.json",
+    "atomic_claims_sha256": "8032d07da6717cde7bd43e5dc09b1a0b119ff9537f9d7fc80bb7e0e32e0b2114",
+    "test_report": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_test_report.json",
+    "test_report_sha256": "1e23a186d323337f88d0095daff94f4f8b69fbb1967a5afec06546f10771ea5d"
+  },
+  "artifact_inventory": [
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/03_atomic_claims.json",
+      "sha256": "8032d07da6717cde7bd43e5dc09b1a0b119ff9537f9d7fc80bb7e0e32e0b2114",
+      "bytes": 249189
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_test_report.json",
+      "sha256": "1e23a186d323337f88d0095daff94f4f8b69fbb1967a5afec06546f10771ea5d",
+      "bytes": 7192
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_001_001.txt",
+      "sha256": "4fdf49dbfd776fab48440e567ba5524595dcc95f278c9d9576838fa459557d76",
+      "bytes": 10630
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_001_correction_002.txt",
+      "sha256": "d6586bf4cca1ebcc466a27253ea02ff3803d556df3b7876068c328ab19894dca",
+      "bytes": 3415
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_002_003.txt",
+      "sha256": "3fd30458ac7dbc76e04a0e43420be8a6374bcd63d756d89490f426aae303786c",
+      "bytes": 13946
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_002_correction_004.txt",
+      "sha256": "c351710c9b68a632ab1961783e8f11bcb6070c138c83f3a54fa7eb7072b8c4bc",
+      "bytes": 9297
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_003_005.txt",
+      "sha256": "157195ff2d76404f82b421407eebb959ca72f91d5e86bf8191e99f6aefe63602",
+      "bytes": 9634
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_004_006.txt",
+      "sha256": "22282d3b66fa1b06f86f043c9bb94b0b854d78f433ae2d05e78033e774655475",
+      "bytes": 12229
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_004_correction_007.txt",
+      "sha256": "0c84b8f563c4387064158340d40f082428810cdce6363dbf0e179fd32a67a00f",
+      "bytes": 3738
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_005_008.txt",
+      "sha256": "66fec8152088d629cd4ed3b860f72fa68e676c927b95644b23cf10ef8e0ff267",
+      "bytes": 12204
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_005_correction_009.txt",
+      "sha256": "8b2571cce7918c08b98477cafaa432d5247e5c166a84f3402b927b6be0492a1e",
+      "bytes": 14729
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_006_010.txt",
+      "sha256": "d2f3389aebfe4ad404ca0a4d2734b7490f62bf0ab3f69da5a6e005fb746c21e7",
+      "bytes": 9639
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_006_correction_011.txt",
+      "sha256": "e79bdc40e0b3888c6136ca7d4250e644b64acc14629d6595e4e271f8e9576a34",
+      "bytes": 11450
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_007_012.txt",
+      "sha256": "fdd54c7ef5bf41896d340ef97c2d997e7916e78b2245be3744a4e83c5ac0a245",
+      "bytes": 14263
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_007_correction_013.txt",
+      "sha256": "c05a6f0d4fab54aa49eb085ddaf7a6d8da65444c2e07160daf4f51e3c23adae8",
+      "bytes": 14948
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_008_014.txt",
+      "sha256": "6b0bdb2211dffcf65ef4308cef33fea17f06684b669e0b54c84b06834b5e4bf1",
+      "bytes": 12212
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_008_correction_015.txt",
+      "sha256": "ac3a7568cd746b45862e8f0de9c3ff05d77a019ad4b1c05de60cb27b4d65cedd",
+      "bytes": 14314
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_009_016.txt",
+      "sha256": "122e01cb55698ffa91319c81f15bba2d6c455937bff24550d4ce95b84a8cedc5",
+      "bytes": 8419
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_009_correction_017.txt",
+      "sha256": "da3bd238fbc3c85e835b267960b3116ee005e79afb7ad73a507c7642ace31420",
+      "bytes": 7107
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_010_018.txt",
+      "sha256": "b169a6c11cc6d50e8a372dd023fce74264b1703a927acf23ddef45fe4a9b8b47",
+      "bytes": 8335
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_011_019.txt",
+      "sha256": "d66989b861489480666594ce9618be69d5538f28cb91a66390c2af5d8d658888",
+      "bytes": 3525
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_012_020.txt",
+      "sha256": "121a4e8273c2be7179fb65b081932282696c4ecb15542dba0c494b056a348c8c",
+      "bytes": 3701
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_initial_013_021.txt",
+      "sha256": "d636df1b3519c61ebb439820b80590267e976e19d42b02af9b81a0b6c0835aec",
+      "bytes": 2190
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_001_001.txt",
+      "sha256": "846afd9c671b51784b72814027e815044094f40c70427f1b1e6c9c8a30edb87c",
+      "bytes": 9389
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_002_002.txt",
+      "sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "bytes": 18
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_003_003.txt",
+      "sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "bytes": 18
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_004_004.txt",
+      "sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "bytes": 18
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_005_005.txt",
+      "sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "bytes": 18
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_006_006.txt",
+      "sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "bytes": 18
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_007_007.txt",
+      "sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "bytes": 18
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_008_008.txt",
+      "sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "bytes": 18
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_009_009.txt",
+      "sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "bytes": 18
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_010_010.txt",
+      "sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "bytes": 18
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_011_011.txt",
+      "sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "bytes": 18
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_03/20261207_140555_843853_8384debc/stage_03_model_response_recovery_012_012.txt",
+      "sha256": "6444b058caac899bc32137dbae452f289d3a887ac1bc1257378aa0ef806fdb81",
+      "bytes": 18
+    }
+  ],
+  "validation": {
+    "claim_count": 56,
+    "beat_count": 160,
+    "non_factual_framing_count": 163,
+    "question_count": 0,
+    "unclassified_count": 314,
+    "focused_recovery_beats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+    ],
+    "focused_recovery_performed": true,
+    "all_claims_unapproved": true,
+    "research_performed": false,
+    "profile_id": "profile-10a84a806d6f45b4cb746c42",
+    "profile_hash": "d9971062eaa684563f3b4f7c9d5c9816d970eefe2f18bde087300e55f035c650",
+    "linguistic_assessment_method": "profile_language_model_assessment_plus_python_exact_span_checks",
+    "source_coverage": {
+      "source_token_count": 3976,
+      "covered_token_count": 3976,
+      "uncovered_token_count": 0,
+      "preserved_unclassified_segment_count": 0,
+      "per_beat": [
+        {
+          "beat_index": 1,
+          "source_token_count": 20,
+          "covered_token_count": 20,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 2,
+          "source_token_count": 17,
+          "covered_token_count": 17,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 3,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 4,
+          "source_token_count": 19,
+          "covered_token_count": 19,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 5,
+          "source_token_count": 19,
+          "covered_token_count": 19,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 6,
+          "source_token_count": 19,
+          "covered_token_count": 19,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 7,
+          "source_token_count": 19,
+          "covered_token_count": 19,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 8,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 9,
+          "source_token_count": 20,
+          "covered_token_count": 20,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 10,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 11,
+          "source_token_count": 18,
+          "covered_token_count": 18,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 12,
+          "source_token_count": 20,
+          "covered_token_count": 20,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 13,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 14,
+          "source_token_count": 18,
+          "covered_token_count": 18,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 15,
+          "source_token_count": 19,
+          "covered_token_count": 19,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 16,
+          "source_token_count": 19,
+          "covered_token_count": 19,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 17,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 18,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 19,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 20,
+          "source_token_count": 18,
+          "covered_token_count": 18,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 21,
+          "source_token_count": 18,
+          "covered_token_count": 18,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 22,
+          "source_token_count": 28,
+          "covered_token_count": 28,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 23,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 24,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 25,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 26,
+          "source_token_count": 20,
+          "covered_token_count": 20,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 27,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 28,
+          "source_token_count": 20,
+          "covered_token_count": 20,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 29,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 30,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 31,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 32,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 33,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 34,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 35,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 36,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 37,
+          "source_token_count": 20,
+          "covered_token_count": 20,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 38,
+          "source_token_count": 20,
+          "covered_token_count": 20,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 39,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 40,
+          "source_token_count": 20,
+          "covered_token_count": 20,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 41,
+          "source_token_count": 31,
+          "covered_token_count": 31,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 42,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 43,
+          "source_token_count": 29,
+          "covered_token_count": 29,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 44,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 45,
+          "source_token_count": 28,
+          "covered_token_count": 28,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 46,
+          "source_token_count": 29,
+          "covered_token_count": 29,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 47,
+          "source_token_count": 29,
+          "covered_token_count": 29,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 48,
+          "source_token_count": 32,
+          "covered_token_count": 32,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 49,
+          "source_token_count": 28,
+          "covered_token_count": 28,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 50,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 51,
+          "source_token_count": 28,
+          "covered_token_count": 28,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 52,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 53,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 54,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 55,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 56,
+          "source_token_count": 30,
+          "covered_token_count": 30,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 57,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 58,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 59,
+          "source_token_count": 29,
+          "covered_token_count": 29,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 60,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 61,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 62,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 63,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 64,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 65,
+          "source_token_count": 30,
+          "covered_token_count": 30,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 66,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 67,
+          "source_token_count": 31,
+          "covered_token_count": 31,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 68,
+          "source_token_count": 28,
+          "covered_token_count": 28,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 69,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 70,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 71,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 72,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 73,
+          "source_token_count": 29,
+          "covered_token_count": 29,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 74,
+          "source_token_count": 28,
+          "covered_token_count": 28,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 75,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 76,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 77,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 78,
+          "source_token_count": 28,
+          "covered_token_count": 28,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 79,
+          "source_token_count": 31,
+          "covered_token_count": 31,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 80,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 81,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 82,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 83,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 84,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 85,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 86,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 87,
+          "source_token_count": 29,
+          "covered_token_count": 29,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 88,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 89,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 90,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 91,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 92,
+          "source_token_count": 30,
+          "covered_token_count": 30,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 93,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 94,
+          "source_token_count": 30,
+          "covered_token_count": 30,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 95,
+          "source_token_count": 32,
+          "covered_token_count": 32,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 96,
+          "source_token_count": 34,
+          "covered_token_count": 34,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 97,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 98,
+          "source_token_count": 31,
+          "covered_token_count": 31,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 99,
+          "source_token_count": 28,
+          "covered_token_count": 28,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 100,
+          "source_token_count": 30,
+          "covered_token_count": 30,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 101,
+          "source_token_count": 32,
+          "covered_token_count": 32,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 102,
+          "source_token_count": 32,
+          "covered_token_count": 32,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 103,
+          "source_token_count": 32,
+          "covered_token_count": 32,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 104,
+          "source_token_count": 28,
+          "covered_token_count": 28,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 105,
+          "source_token_count": 33,
+          "covered_token_count": 33,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 106,
+          "source_token_count": 30,
+          "covered_token_count": 30,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 107,
+          "source_token_count": 33,
+          "covered_token_count": 33,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 108,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 109,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 110,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 111,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 112,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 113,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 114,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 115,
+          "source_token_count": 20,
+          "covered_token_count": 20,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 116,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 117,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 118,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 119,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 120,
+          "source_token_count": 33,
+          "covered_token_count": 33,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 121,
+          "source_token_count": 29,
+          "covered_token_count": 29,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 122,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 123,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 124,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 125,
+          "source_token_count": 20,
+          "covered_token_count": 20,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 126,
+          "source_token_count": 19,
+          "covered_token_count": 19,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 127,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 128,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 129,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 130,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 131,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 132,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 133,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 134,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 135,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 136,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 137,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 138,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 139,
+          "source_token_count": 24,
+          "covered_token_count": 24,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 140,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 141,
+          "source_token_count": 23,
+          "covered_token_count": 23,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 142,
+          "source_token_count": 20,
+          "covered_token_count": 20,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 143,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 144,
+          "source_token_count": 29,
+          "covered_token_count": 29,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 145,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 146,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 147,
+          "source_token_count": 22,
+          "covered_token_count": 22,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 148,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 149,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 150,
+          "source_token_count": 21,
+          "covered_token_count": 21,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 151,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 152,
+          "source_token_count": 28,
+          "covered_token_count": 28,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 153,
+          "source_token_count": 28,
+          "covered_token_count": 28,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 154,
+          "source_token_count": 28,
+          "covered_token_count": 28,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 155,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 156,
+          "source_token_count": 27,
+          "covered_token_count": 27,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 157,
+          "source_token_count": 25,
+          "covered_token_count": 25,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 158,
+          "source_token_count": 32,
+          "covered_token_count": 32,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 159,
+          "source_token_count": 26,
+          "covered_token_count": 26,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        },
+        {
+          "beat_index": 160,
+          "source_token_count": 31,
+          "covered_token_count": 31,
+          "uncovered_token_count": 0,
+          "uncovered_segment_count": 0
+        }
+      ]
+    }
+  }
+}
