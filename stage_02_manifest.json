@@ -1,0 +1,726 @@
+{
+  "stage_id": "02_story_planning",
+  "stage_version": "0.2.4",
+  "schema_version": "ude.story_plan.v1",
+  "run_id": "20261207_173516_677118_1cf62aa3",
+  "started_at_utc": "2026-12-07T17:35:16.677345+00:00",
+  "status": "passed",
+  "human_approval_status": "approved_for_stage_02_story_planning",
+  "known_error_corrections": [
+    {
+      "id": "UDE-P2-STAGE02-OLLAMA-001",
+      "status": "corrected_in_this_version",
+      "cause": "OLLAMA_HOST environment value lacked an http:// or https:// scheme.",
+      "correction": "Normalize and validate the Ollama base URL before API calls.",
+      "prevention": "Offline tests cover host values with and without schemes."
+    },
+    {
+      "id": "UDE-P2-STAGE02-BEATCOUNT-001",
+      "status": "corrected_in_this_version",
+      "cause": "Continuation required one model response to return every remaining beat; a valid shorter continuation batch was rejected and the bounded two-call workflow failed.",
+      "wrong_assumption": "A single continuation response would reliably produce the entire remaining tail.",
+      "correction": "Preserve every validated beat and iteratively request the remaining tail; accept any positive validated batch up to the remaining count, while rejecting excess, duplicate, malformed, or zero-progress batches.",
+      "prevention": "Offline regressions simulate an 80-beat plan recovered as 26 + 30 + 24, reject excess beats, preserve order/content, and bound repeated zero-progress failures."
+    },
+    {
+      "id": "UDE-P2-CONTINUATION-SIZE-003",
+      "status": "corrected_in_this_version",
+      "cause": "Continuation prompts repeated the full original prompt and all prior beat text, then requested the entire remaining tail. Large plans exhausted output/context budgets and malformed/truncated responses were not durably preserved.",
+      "correction": "Request bounded continuation batches (default six beats), keep compact all-beat title/role history plus detailed recent continuity, reduce batch size after done_reason=length, and persist every raw response plus validated partial narrative after each accepted batch.",
+      "prevention": "Regression simulates a 180-beat plan, a truncated first continuation, adaptive batch reduction, complete ordered recovery, and checkpoint/raw-response persistence."
+    },
+    {
+      "id": "UDE-P2-STAGE02-PROFILE-001",
+      "status": "corrected_in_this_version",
+      "cause": "Stage 02 consumed only the brief, ignored domain_profile.json, and did not enforce Stage 01 pending-review states.",
+      "correction": "Verify the complete Stage 01 profile bundle and content-derived identity/hash; display profile and settings; require explicit user approval before model inference; propagate profile identity and approval receipt.",
+      "prevention": "Offline tests cover profile hash tampering, identity mismatch, missing profile, pending review, settings provenance, and approval binding to exact hashes."
+    },
+    {
+      "id": "UDE-P2-STAGE02-META-001",
+      "status": "corrected_in_this_version",
+      "cause": "The model was asked to reproduce project identity and authoritative metadata.",
+      "wrong_assumption": "The model would copy identifiers and settings exactly.",
+      "correction": "Stage 02 Python constructs the final envelope and schedule from the verified Stage 01 brief; only narrative fields are accepted from the model.",
+      "prevention": "Offline tests inject incorrect model metadata and verify that Python-generated values remain authoritative."
+    }
+  ],
+  "scope": {
+    "research_performed": false,
+    "factual_claims_approved": false,
+    "keyframes_generated": false,
+    "images_generated": false,
+    "videos_generated": false
+  },
+  "profile_review_status": "approved_for_stage_02_story_planning",
+  "settings_review_status": "approved_for_stage_02_story_planning",
+  "profile_id": "profile-9e6b0efe76cc139fd859635c",
+  "profile_hash": "7d6d8f4795487b8338307b18df6401533f215eb57738170a94d55195438c69a1",
+  "review_approval": {
+    "approval_status": "approved_for_stage_02_story_planning",
+    "approved_by_user": true,
+    "approval_method": "explicit_console_confirmation",
+    "approved_at_utc": "2026-12-07T17:35:27.339214+00:00",
+    "profile_id": "profile-9e6b0efe76cc139fd859635c",
+    "profile_hash": "7d6d8f4795487b8338307b18df6401533f215eb57738170a94d55195438c69a1",
+    "settings_sha256": "af3c733c5280b93ae079c7eae2a0bcc9fb32dbdcde34270f7254e6719ef168bb",
+    "project_brief_sha256": "b7380f7393851334e0e215da5c499bb9d11e4faf309723dc6d9e87397e698e8e",
+    "scope": "Stage 02 story planning only; no factual claim or evidence approval."
+  },
+  "completed_at_utc": "2026-12-07T17:49:40.071830+00:00",
+  "input": {
+    "stage_01_brief_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_01/20261207_165938_376538_ad0a446a/01_project_brief.json",
+    "stage_01_brief_sha256": "b7380f7393851334e0e215da5c499bb9d11e4faf309723dc6d9e87397e698e8e",
+    "stage_01_manifest_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_01/20261207_165938_376538_ad0a446a/stage_01_manifest.json",
+    "stage_01_manifest_sha256": "4a123be592e96d00262f4ddd89dc00db9e3c55b9aa07571c5ad62037de025f0d",
+    "project_id": "how-do-humans-taste-food-explore-the-science-of-taste-and-flavor-expla-2dc6432e66a0b469",
+    "profile_id": "profile-9e6b0efe76cc139fd859635c",
+    "profile_hash": "7d6d8f4795487b8338307b18df6401533f215eb57738170a94d55195438c69a1",
+    "domain_profile_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_01/20261207_165938_376538_ad0a446a/domain_profile.json",
+    "domain_profile_sha256": "175531939185a174df45c69684ed67bcbe164849e8af2033df4d7602248c584e",
+    "review_approval": {
+      "approval_status": "approved_for_stage_02_story_planning",
+      "approved_by_user": true,
+      "approval_method": "explicit_console_confirmation",
+      "approved_at_utc": "2026-12-07T17:35:27.339214+00:00",
+      "profile_id": "profile-9e6b0efe76cc139fd859635c",
+      "profile_hash": "7d6d8f4795487b8338307b18df6401533f215eb57738170a94d55195438c69a1",
+      "settings_sha256": "af3c733c5280b93ae079c7eae2a0bcc9fb32dbdcde34270f7254e6719ef168bb",
+      "project_brief_sha256": "b7380f7393851334e0e215da5c499bb9d11e4faf309723dc6d9e87397e698e8e",
+      "scope": "Stage 02 story planning only; no factual claim or evidence approval."
+    }
+  },
+  "runtime": {
+    "readiness_file": "/kaggle/working/UDE_OLLAMA_READY.json",
+    "readiness_file_sha256": "6b16ab040af186ec09101291d9d32708e03114788f22695db89be5685edda002",
+    "ollama_version": "0.40.21",
+    "installed_models": [
+      "qwen3:4b",
+      "gemma4:e4b"
+    ],
+    "resident_models": [
+      "gemma4:e4b"
+    ],
+    "model": "gemma4:e4b"
+  },
+  "model_metrics": {
+    "attempts": [
+      {
+        "elapsed_seconds": 69.815,
+        "prompt_tokens": 3158,
+        "generated_tokens": 4134,
+        "done_reason": "stop",
+        "response_chars": 15720,
+        "response_sha256": "2dbc8294c576ba17e58fe1b24bf741ec55faaf56770d6316b443673d1c37d64d",
+        "attempt": 1,
+        "mode": "full narrative",
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_1.txt"
+      },
+      {
+        "elapsed_seconds": 26.921,
+        "prompt_tokens": 4900,
+        "generated_tokens": 1455,
+        "done_reason": "stop",
+        "response_chars": 3605,
+        "response_sha256": "46c7022d372d1da3a7eb01d4965781103b5452e6b4703d324092998d79f7f6a8",
+        "attempt": 2,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 1,
+        "beats_before": 28,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_2.txt"
+      },
+      {
+        "elapsed_seconds": 28.627,
+        "prompt_tokens": 5141,
+        "generated_tokens": 1527,
+        "done_reason": "stop",
+        "response_chars": 3830,
+        "response_sha256": "116e1e3734eaff78d2f99a8529d1205ce6b03c2ceaedc4b3a6e445a3d6ec1200",
+        "attempt": 3,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 2,
+        "beats_before": 34,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_3.txt"
+      },
+      {
+        "elapsed_seconds": 29.853,
+        "prompt_tokens": 5318,
+        "generated_tokens": 1617,
+        "done_reason": "stop",
+        "response_chars": 4500,
+        "response_sha256": "7fe2b2aed9b23cc108bbc5bfdcdc8078bedc93dd06698e3fb8ba8254fce41a76",
+        "attempt": 4,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 3,
+        "beats_before": 40,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_4.txt"
+      },
+      {
+        "elapsed_seconds": 32.138,
+        "prompt_tokens": 5532,
+        "generated_tokens": 1708,
+        "done_reason": "stop",
+        "response_chars": 4440,
+        "response_sha256": "b1a2e59a815173f1cdcc496f2ad812ea729f4732be87687e1635d448215b0adc",
+        "attempt": 5,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 4,
+        "beats_before": 46,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_5.txt"
+      },
+      {
+        "elapsed_seconds": 27.798,
+        "prompt_tokens": 5693,
+        "generated_tokens": 1452,
+        "done_reason": "stop",
+        "response_chars": 3961,
+        "response_sha256": "0dfc90c1079bbf087ae147258156fe6286e096f3eecdcf94484708bddf6203a3",
+        "attempt": 6,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 5,
+        "beats_before": 52,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_6.txt"
+      },
+      {
+        "elapsed_seconds": 27.682,
+        "prompt_tokens": 5763,
+        "generated_tokens": 1519,
+        "done_reason": "stop",
+        "response_chars": 4071,
+        "response_sha256": "3031444c742c5d499282e78bd0d3b4b9ae08a9a50ce3218ba00dd1f52eca0ea0",
+        "attempt": 7,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 6,
+        "beats_before": 58,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_7.txt"
+      },
+      {
+        "elapsed_seconds": 27.641,
+        "prompt_tokens": 5940,
+        "generated_tokens": 1461,
+        "done_reason": "stop",
+        "response_chars": 3832,
+        "response_sha256": "ac7585a3f0ff5beaf4237c3ef9b30e5e3a641fcbec1099daf84a75caf9439d57",
+        "attempt": 8,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 7,
+        "beats_before": 64,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_8.txt"
+      },
+      {
+        "elapsed_seconds": 36.299,
+        "prompt_tokens": 6080,
+        "generated_tokens": 1973,
+        "done_reason": "stop",
+        "response_chars": 4320,
+        "response_sha256": "7a35117e8bedc7bb7fbe1f311a56de936343055d6f15ffd30a1527f7db790785",
+        "attempt": 9,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 8,
+        "beats_before": 70,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_9.txt"
+      },
+      {
+        "elapsed_seconds": 28.138,
+        "prompt_tokens": 6270,
+        "generated_tokens": 1517,
+        "done_reason": "stop",
+        "response_chars": 4106,
+        "response_sha256": "2ce1c33f82859914ff07765643fe825a8419bf5238a8f202dde6526e198068c5",
+        "attempt": 10,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 9,
+        "beats_before": 76,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_10.txt"
+      },
+      {
+        "elapsed_seconds": 28.939,
+        "prompt_tokens": 6382,
+        "generated_tokens": 1533,
+        "done_reason": "stop",
+        "response_chars": 3988,
+        "response_sha256": "c390bea04b31bec2f135d2868d09c8ff1e3920e7b530fc8b886e14ff9de6636f",
+        "attempt": 11,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 10,
+        "beats_before": 82,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_11.txt"
+      },
+      {
+        "elapsed_seconds": 29.513,
+        "prompt_tokens": 6532,
+        "generated_tokens": 1581,
+        "done_reason": "stop",
+        "response_chars": 4068,
+        "response_sha256": "73e6e4d9413813e32d9180426a080c74c985790fdc7713b5937eb0bc89d4fda6",
+        "attempt": 12,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 11,
+        "beats_before": 88,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_12.txt"
+      },
+      {
+        "elapsed_seconds": 27.818,
+        "prompt_tokens": 6675,
+        "generated_tokens": 1462,
+        "done_reason": "stop",
+        "response_chars": 4033,
+        "response_sha256": "2936843b2f5f92ef41d31e9cc1ce1a6de7a98378e01bc1a1034baefbd304bdf6",
+        "attempt": 13,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 12,
+        "beats_before": 94,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_13.txt"
+      },
+      {
+        "elapsed_seconds": 31.416,
+        "prompt_tokens": 6825,
+        "generated_tokens": 1593,
+        "done_reason": "stop",
+        "response_chars": 4464,
+        "response_sha256": "cb30be7b91429db56dfa81ed310986529e0003c43838d065e51edf73500e460d",
+        "attempt": 14,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 13,
+        "beats_before": 100,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_14.txt"
+      },
+      {
+        "elapsed_seconds": 28.114,
+        "prompt_tokens": 7049,
+        "generated_tokens": 1488,
+        "done_reason": "stop",
+        "response_chars": 4016,
+        "response_sha256": "63edd48bc30a035dc56a6920d2da3a7101ace5e31f9303443422f36f178e3d59",
+        "attempt": 15,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 14,
+        "beats_before": 106,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_15.txt"
+      },
+      {
+        "elapsed_seconds": 29.144,
+        "prompt_tokens": 7161,
+        "generated_tokens": 1532,
+        "done_reason": "stop",
+        "response_chars": 4167,
+        "response_sha256": "5daafea090530ccca250382497ccffff7a16edaa9c07ffe50289581090360f18",
+        "attempt": 16,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 15,
+        "beats_before": 112,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_16.txt"
+      },
+      {
+        "elapsed_seconds": 26.161,
+        "prompt_tokens": 7325,
+        "generated_tokens": 1391,
+        "done_reason": "stop",
+        "response_chars": 3828,
+        "response_sha256": "c0117b82caf573fe1f3f952f9d93acaf9e637cfea9a45e0b7661e72bf7369265",
+        "attempt": 17,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 16,
+        "beats_before": 118,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_17.txt"
+      },
+      {
+        "elapsed_seconds": 29.137,
+        "prompt_tokens": 7444,
+        "generated_tokens": 1507,
+        "done_reason": "stop",
+        "response_chars": 3800,
+        "response_sha256": "4ba8a279bffb2cf1d79b0411d3ffae80c5c8577946cbbf5cf6339dc7c0c846df",
+        "attempt": 18,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 17,
+        "beats_before": 124,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_18.txt"
+      },
+      {
+        "elapsed_seconds": 24.156,
+        "prompt_tokens": 7619,
+        "generated_tokens": 1401,
+        "done_reason": "stop",
+        "response_chars": 3888,
+        "response_sha256": "556a351ce94611a2828cfd75205743172b16914b92dfbae1c00eb3d29a0b7aa5",
+        "attempt": 19,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 18,
+        "beats_before": 130,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_19.txt"
+      },
+      {
+        "elapsed_seconds": 28.075,
+        "prompt_tokens": 7619,
+        "generated_tokens": 1590,
+        "done_reason": "stop",
+        "response_chars": 4182,
+        "response_sha256": "171ab2451af512edf71b456395517b41396a2bb87bc40c8e8b8f93806d04ebde",
+        "attempt": 20,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 19,
+        "beats_before": 130,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_20.txt"
+      },
+      {
+        "elapsed_seconds": 32.1,
+        "prompt_tokens": 7811,
+        "generated_tokens": 1627,
+        "done_reason": "stop",
+        "response_chars": 4290,
+        "response_sha256": "d12c9bf82a64e6ad6de45386e7acd6fa584507af868809dcc52ba5fb96309bf9",
+        "attempt": 21,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 20,
+        "beats_before": 136,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_21.txt"
+      },
+      {
+        "elapsed_seconds": 29.996,
+        "prompt_tokens": 7976,
+        "generated_tokens": 1486,
+        "done_reason": "stop",
+        "response_chars": 4320,
+        "response_sha256": "dfafbf55c0b37e271290ecf9067789d174165a8903639e6d1944990ac46b9b65",
+        "attempt": 22,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 21,
+        "beats_before": 142,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_22.txt"
+      },
+      {
+        "elapsed_seconds": 27.006,
+        "prompt_tokens": 8129,
+        "generated_tokens": 1365,
+        "done_reason": "stop",
+        "response_chars": 3765,
+        "response_sha256": "fa6671fa77f54ca98b81af8eb51eac1dd8e92f87e013acb1b25d26f0e5350a09",
+        "attempt": 23,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 22,
+        "beats_before": 148,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_23.txt"
+      },
+      {
+        "elapsed_seconds": 27.361,
+        "prompt_tokens": 8195,
+        "generated_tokens": 1390,
+        "done_reason": "stop",
+        "response_chars": 4056,
+        "response_sha256": "8700c0b67cbc1111ba8beff8813950b99ec7d2ccfb66d52b0c1dab6d835435d2",
+        "attempt": 24,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 23,
+        "beats_before": 154,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_24.txt"
+      },
+      {
+        "elapsed_seconds": 29.404,
+        "prompt_tokens": 8409,
+        "generated_tokens": 1516,
+        "done_reason": "stop",
+        "response_chars": 4083,
+        "response_sha256": "f30f89a3d0876f2839b625d4e1ba45d9487a5491b664e2ba4da8c40d9ae4ae18",
+        "attempt": 25,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 24,
+        "beats_before": 160,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_25.txt"
+      },
+      {
+        "elapsed_seconds": 35.488,
+        "prompt_tokens": 8555,
+        "generated_tokens": 1949,
+        "done_reason": "stop",
+        "response_chars": 3894,
+        "response_sha256": "b3e7563eaf96aaf0171815f91c5652e8d0add9d7e69dfde16591c4dd83aeb71e",
+        "attempt": 26,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 25,
+        "beats_before": 166,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_26.txt"
+      },
+      {
+        "elapsed_seconds": 35.819,
+        "prompt_tokens": 8681,
+        "generated_tokens": 2000,
+        "done_reason": "stop",
+        "response_chars": 3811,
+        "response_sha256": "f08fb2cd9e1017b75b74caa4094cd60447558a44012c80ee78a2e2a7ada960ff",
+        "attempt": 27,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 26,
+        "beats_before": 172,
+        "requested_batch_size": 6,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_27.txt"
+      },
+      {
+        "elapsed_seconds": 17.738,
+        "prompt_tokens": 8857,
+        "generated_tokens": 834,
+        "done_reason": "stop",
+        "response_chars": 1417,
+        "response_sha256": "f8d8576b3e57c96551f08967e73fb6e58c11545ea5ff6fbeba238e0c0564e306",
+        "attempt": 28,
+        "mode": "bounded targeted continuation",
+        "continuation_round": 27,
+        "beats_before": 178,
+        "requested_batch_size": 2,
+        "raw_response_path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_28.txt"
+      }
+    ],
+    "attempt_count": 28,
+    "elapsed_seconds_total": 852.297,
+    "response_chars": 122455,
+    "response_sha256": "4bde90fe6d8fb9982fdced04b0a3132b2b8dd8089674f190656444009e618855",
+    "generated_tokens_total": 45608,
+    "prompt_tokens_total": 191039,
+    "done_reason": "stop",
+    "recovery_strategy": "bounded_batches_with_adaptive_truncation_reduction",
+    "initial_validated_beat_count": 28,
+    "final_validated_beat_count": 180,
+    "recovered_beat_count": 152,
+    "continuation_rounds": 27
+  },
+  "outputs": {
+    "story_plan": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/02_story_plan.json",
+    "story_plan_sha256": "742993a560c749596c17964fc159c9f4c9d0f3d39971bfcb61b9c4abf0ed96d9",
+    "test_report": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_test_report.json",
+    "test_report_sha256": "60c18ad59e073c8a0c1552a41a9cdc97324e878071200b6977c59764185dcb01",
+    "checkpoint": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_checkpoint.json",
+    "checkpoint_sha256": "d90a5e549a796ac01b3f1a36f48dadaf2f9decf6ddc85546ba97245526d6588c",
+    "raw_model_responses": [
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_1.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_10.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_11.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_12.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_13.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_14.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_15.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_16.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_17.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_18.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_19.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_2.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_20.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_21.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_22.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_23.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_24.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_25.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_26.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_27.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_28.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_3.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_4.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_5.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_6.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_7.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_8.txt",
+      "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_9.txt"
+    ]
+  },
+  "artifact_inventory": [
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/02_story_plan.json",
+      "sha256": "742993a560c749596c17964fc159c9f4c9d0f3d39971bfcb61b9c4abf0ed96d9",
+      "bytes": 146530
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_test_report.json",
+      "sha256": "60c18ad59e073c8a0c1552a41a9cdc97324e878071200b6977c59764185dcb01",
+      "bytes": 3857
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_checkpoint.json",
+      "sha256": "d90a5e549a796ac01b3f1a36f48dadaf2f9decf6ddc85546ba97245526d6588c",
+      "bytes": 141453
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_1.txt",
+      "sha256": "2dbc8294c576ba17e58fe1b24bf741ec55faaf56770d6316b443673d1c37d64d",
+      "bytes": 15720
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_10.txt",
+      "sha256": "2ce1c33f82859914ff07765643fe825a8419bf5238a8f202dde6526e198068c5",
+      "bytes": 4112
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_11.txt",
+      "sha256": "c390bea04b31bec2f135d2868d09c8ff1e3920e7b530fc8b886e14ff9de6636f",
+      "bytes": 3990
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_12.txt",
+      "sha256": "73e6e4d9413813e32d9180426a080c74c985790fdc7713b5937eb0bc89d4fda6",
+      "bytes": 4068
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_13.txt",
+      "sha256": "2936843b2f5f92ef41d31e9cc1ce1a6de7a98378e01bc1a1034baefbd304bdf6",
+      "bytes": 4037
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_14.txt",
+      "sha256": "cb30be7b91429db56dfa81ed310986529e0003c43838d065e51edf73500e460d",
+      "bytes": 4472
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_15.txt",
+      "sha256": "63edd48bc30a035dc56a6920d2da3a7101ace5e31f9303443422f36f178e3d59",
+      "bytes": 4018
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_16.txt",
+      "sha256": "5daafea090530ccca250382497ccffff7a16edaa9c07ffe50289581090360f18",
+      "bytes": 4171
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_17.txt",
+      "sha256": "c0117b82caf573fe1f3f952f9d93acaf9e637cfea9a45e0b7661e72bf7369265",
+      "bytes": 3834
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_18.txt",
+      "sha256": "4ba8a279bffb2cf1d79b0411d3ffae80c5c8577946cbbf5cf6339dc7c0c846df",
+      "bytes": 3800
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_19.txt",
+      "sha256": "556a351ce94611a2828cfd75205743172b16914b92dfbae1c00eb3d29a0b7aa5",
+      "bytes": 3890
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_2.txt",
+      "sha256": "46c7022d372d1da3a7eb01d4965781103b5452e6b4703d324092998d79f7f6a8",
+      "bytes": 3605
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_20.txt",
+      "sha256": "171ab2451af512edf71b456395517b41396a2bb87bc40c8e8b8f93806d04ebde",
+      "bytes": 4186
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_21.txt",
+      "sha256": "d12c9bf82a64e6ad6de45386e7acd6fa584507af868809dcc52ba5fb96309bf9",
+      "bytes": 4292
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_22.txt",
+      "sha256": "dfafbf55c0b37e271290ecf9067789d174165a8903639e6d1944990ac46b9b65",
+      "bytes": 4320
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_23.txt",
+      "sha256": "fa6671fa77f54ca98b81af8eb51eac1dd8e92f87e013acb1b25d26f0e5350a09",
+      "bytes": 3771
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_24.txt",
+      "sha256": "8700c0b67cbc1111ba8beff8813950b99ec7d2ccfb66d52b0c1dab6d835435d2",
+      "bytes": 4062
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_25.txt",
+      "sha256": "f30f89a3d0876f2839b625d4e1ba45d9487a5491b664e2ba4da8c40d9ae4ae18",
+      "bytes": 4083
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_26.txt",
+      "sha256": "b3e7563eaf96aaf0171815f91c5652e8d0add9d7e69dfde16591c4dd83aeb71e",
+      "bytes": 3902
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_27.txt",
+      "sha256": "f08fb2cd9e1017b75b74caa4094cd60447558a44012c80ee78a2e2a7ada960ff",
+      "bytes": 3815
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_28.txt",
+      "sha256": "f8d8576b3e57c96551f08967e73fb6e58c11545ea5ff6fbeba238e0c0564e306",
+      "bytes": 1421
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_3.txt",
+      "sha256": "116e1e3734eaff78d2f99a8529d1205ce6b03c2ceaedc4b3a6e445a3d6ec1200",
+      "bytes": 3832
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_4.txt",
+      "sha256": "7fe2b2aed9b23cc108bbc5bfdcdc8078bedc93dd06698e3fb8ba8254fce41a76",
+      "bytes": 4504
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_5.txt",
+      "sha256": "b1a2e59a815173f1cdcc496f2ad812ea729f4732be87687e1635d448215b0adc",
+      "bytes": 4446
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_6.txt",
+      "sha256": "0dfc90c1079bbf087ae147258156fe6286e096f3eecdcf94484708bddf6203a3",
+      "bytes": 3969
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_7.txt",
+      "sha256": "3031444c742c5d499282e78bd0d3b4b9ae08a9a50ce3218ba00dd1f52eca0ea0",
+      "bytes": 4077
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_8.txt",
+      "sha256": "ac7585a3f0ff5beaf4237c3ef9b30e5e3a641fcbec1099daf84a75caf9439d57",
+      "bytes": 3834
+    },
+    {
+      "path": "/kaggle/working/UDE_DOCUMENTARIES/_stage_development/stage_02/20261207_173516_677118_1cf62aa3/stage_02_model_response_attempt_9.txt",
+      "sha256": "7a35117e8bedc7bb7fbe1f311a56de936343055d6f15ffd30a1527f7db790785",
+      "bytes": 4322
+    }
+  ],
+  "execution_status": "passed",
+  "structural_validation_status": "passed",
+  "evidence_sufficiency_status": "not_applicable",
+  "validation": {
+    "schema_valid": true,
+    "authoritative_settings_preserved": true,
+    "domain_profile_verified": true,
+    "profile_hash_verified": true,
+    "explicit_user_review_required_and_received": true,
+    "metadata_source": "python_from_verified_stage_01",
+    "beat_schedule_source": "python_from_authoritative_duration_and_shot_length",
+    "model_metadata_ignored": true,
+    "narrative_validated": true,
+    "narrative_generation_attempts": 28,
+    "beat_count": 180,
+    "total_duration_seconds": 720,
+    "research_performed": false,
+    "factual_claims_approved": false
+  },
+  "elapsed_seconds": 863.396
+}
